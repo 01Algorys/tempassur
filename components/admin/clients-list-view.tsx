@@ -18,7 +18,7 @@ import { DateRangeFilter, EMPTY_RANGE, applyRange, type DateRange } from "@/comp
 import { clientListColumns } from "@/lib/admin/export-columns"
 import { allEmails, allPhones, clientFullName, type ClientRecord } from "@/lib/admin/crm-types"
 import { dateFmt } from "@/lib/admin/labels"
-import { siteFilterOptions } from "@/lib/admin/sites"
+import { SourceSelectItems } from "@/components/admin/source-select-items"
 import { CONFORMITE_LABELS } from "@/lib/admin/conformite"
 
 const PAGE_SIZE = 25
@@ -139,13 +139,11 @@ export function ClientsListView({ statutRelation }: { statutRelation: "CLIENT" |
           </SelectContent>
         </Select>
         <Select value={site} onValueChange={resetPage(setSite)}>
-          <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-44" aria-label="Source"><SelectValue /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tous les sites</SelectItem>
-            {siteFilterOptions().map((o) => (
-              <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-            ))}
-            <SelectItem value="none">Sans site (saisie admin)</SelectItem>
+            <SelectItem value="all">Toutes les sources</SelectItem>
+            <SourceSelectItems keep={[site === "all" || site === "none" ? null : site]} />
+            <SelectItem value="none">Non renseignée</SelectItem>
           </SelectContent>
         </Select>
         <Select value={conformite} onValueChange={resetPage(setConformite)}>
@@ -178,7 +176,7 @@ export function ClientsListView({ statutRelation }: { statutRelation: "CLIENT" |
                   <th className="px-3 py-2.5 font-medium">Nom</th>
                   <th className="px-3 py-2.5 font-medium">Email</th>
                   <th className="px-3 py-2.5 font-medium">Téléphone</th>
-                  <th className="px-3 py-2.5 font-medium">Site</th>
+                  <th className="px-3 py-2.5 font-medium">Source</th>
                   <th className="px-3 py-2.5 font-medium">Ville</th>
                   <th className="px-3 py-2.5 font-medium">Devis</th>
                   <th className="px-3 py-2.5 font-medium">Contrats</th>

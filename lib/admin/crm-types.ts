@@ -40,7 +40,7 @@ export interface ClientRecord {
   dateObtentionPermis?: string | null
   notes?: string | null
   isVip?: boolean
-  // Site web d'où vient le client (null : saisi à la main dans l'admin).
+  // Source du client : code d'un site ou d'un canal hors site (null : non renseignée).
   siteOrigine?: string | null
   // Dernier contrôle Efficiale : AUCUNE_CORRESPONDANCE | ALERTE | A_REVERIFIER, null si jamais contrôlé.
   conformiteStatut?: string | null
@@ -67,8 +67,10 @@ interface DossierCommon {
   produitAutre?: string | null
   produitDistributeur?: string | null
   distributeurAutre?: string | null
-  // Site web d'origine (tempassur, assurtempo…) — voir lib/admin/sites.ts.
+  // Source : code d'un site ou d'un canal hors site — voir lib/admin/sites.ts.
   siteOrigine?: string | null
+  // Précision libre quand la source est « Autre ».
+  sourceAutre?: string | null
   natureRemuneration: string | null
   encaissement: number | null
   prime: number | null

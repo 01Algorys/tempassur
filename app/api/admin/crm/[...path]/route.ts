@@ -18,6 +18,7 @@ const ALLOWED_PREFIXES = [
   "stats",
   "statistiques",
   "reference-lists",
+  "sources",
   "documents",
   "clients",
   "factures",

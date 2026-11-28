@@ -15,6 +15,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { PERMISSIONS } from "@/lib/admin/permissions"
+import { SourcesSettings } from "@/components/admin/sources-settings"
 
 interface GeneralSettings {
   platformName?: string
@@ -103,7 +104,7 @@ function SettingsInner() {
     <div className="space-y-4">
       <div>
         <h1 className="font-heading text-xl font-semibold text-foreground">Paramètres</h1>
-        <p className="text-sm text-muted-foreground">Configuration générale, email, sécurité et comptes administrateurs</p>
+        <p className="text-sm text-muted-foreground">Configuration générale, email, sécurité, sources et comptes administrateurs</p>
       </div>
 
       {message ? <p className="text-sm text-muted-foreground">{message}</p> : null}
@@ -113,8 +114,13 @@ function SettingsInner() {
           <TabsTrigger value="general">Général</TabsTrigger>
           <TabsTrigger value="email">Email</TabsTrigger>
           <TabsTrigger value="security">Sécurité</TabsTrigger>
+          <TabsTrigger value="sources">Sources</TabsTrigger>
           {isSuper ? <TabsTrigger value="admins">Administrateurs</TabsTrigger> : null}
         </TabsList>
+
+        <TabsContent value="sources">
+          <SourcesSettings />
+        </TabsContent>
 
         <TabsContent value="general">
           <Card>

@@ -34,7 +34,8 @@ import {
   typeVehiculePourProduit,
   type Branche,
 } from "@/lib/admin/branches"
-import { siteFilterOptions } from "@/lib/admin/sites"
+import { SOURCE_AUTRE } from "@/lib/admin/sites"
+import { SourceSelectItems } from "@/components/admin/source-select-items"
 import { generateContratNumero } from "@/lib/admin/contrat-numero"
 import { dateInputValue } from "@/lib/admin/date-input"
 import type { ClientRecord, ContratRecord, DevisRecord, Reference } from "@/lib/admin/crm-types"
@@ -70,6 +71,7 @@ interface FormState {
   natureRemuneration: string
   note: string
   siteOrigine: string
+  sourceAutre: string
   // devis
   montantEstime: string
   probabilite: string
@@ -110,6 +112,7 @@ function initialState(kind: Kind, record?: Dossier | null, defaultClient?: Clien
     natureRemuneration: record?.natureRemuneration ?? "",
     note: (kind === "devis" ? d?.notes : c?.notesInternes) ?? "",
     siteOrigine: (record ? record.siteOrigine : defaultClient?.siteOrigine) ?? "",
+    sourceAutre: record?.sourceAutre ?? "",
     montantEstime: numStr(d?.montantEstime),
     probabilite: numStr(d?.probabilite),
     dateRelance: dateInput(d?.dateRelance),
@@ -194,7 +197,7 @@ export function DossierForm({
   const listHref = kind === "devis" ? "/admin-panel/quotes" : "/admin-panel/contracts"
   const cancelHref = retour ?? (record ? `${listHref}/${record.id}` : duplicateFrom ? `${listHref}/${duplicateFrom.id}` : listHref)
 
-  // Client choisi dans la liste : son site d'origine pré-remplit celui du dossier s'il est vide.
+  // Client choisi dans la liste : sa source pré-remplit celle du dossier si elle est vide.
   function pickClient(c: ClientRecord | null) {
     setClient(c)
     if (c?.siteOrigine) setState((s) => (s.siteOrigine ? s : { ...s, siteOrigine: c.siteOrigine ?? "" }))
@@ -298,6 +301,7 @@ export function DossierForm({
       prime,
       natureRemuneration: state.natureRemuneration || null,
       siteOrigine: state.siteOrigine || null,
+      sourceAutre: state.siteOrigine === SOURCE_AUTRE ? state.sourceAutre.trim() || null : null,
     }
     if (kind === "devis") {
       return {
@@ -484,17 +488,21 @@ export function DossierForm({
                 <Input maxLength={200} {...text("distributeurAutre")} />
               </Field>
             ) : null}
-            <Field label="Site d'origine">
+            <Field label="Source">
               <Select value={state.siteOrigine || "__none"} onValueChange={(v) => set("siteOrigine", v === "__none" ? "" : v)}>
                 <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="__none">Non renseigné</SelectItem>
-                  {siteFilterOptions(state.siteOrigine ? [state.siteOrigine] : []).map((o) => (
-                    <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-                  ))}
+                  <SelectItem value="__none">Non renseignée</SelectItem>
+                  {/* La valeur déjà enregistrée reste proposée, même si elle n'est plus dans la liste. */}
+                  <SourceSelectItems keep={[record?.siteOrigine, state.siteOrigine]} />
                 </SelectContent>
               </Select>
             </Field>
+            {state.siteOrigine === SOURCE_AUTRE ? (
+              <Field label="Précisez la source">
+                <Input maxLength={200} {...text("sourceAutre")} />
+              </Field>
+            ) : null}
             {kind === "devis" ? (
               <>
                 <Field label="Montant estimé (€)"><Input type="number" step="0.01" {...text("montantEstime")} /></Field>

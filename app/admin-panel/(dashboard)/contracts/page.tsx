@@ -20,7 +20,9 @@ import { contratColumns } from "@/lib/admin/export-columns"
 import { clientFullName, type ContratRecord, type Reference } from "@/lib/admin/crm-types"
 import { currencyFmt, dateFmt } from "@/lib/admin/labels"
 import { SiteBadge } from "@/components/admin/site-badge"
-import { siteFilterOptions, siteLabel, type SiteStat } from "@/lib/admin/sites"
+import { siteLabel, type SiteStat } from "@/lib/admin/sites"
+import { useSources } from "@/lib/admin/use-sources"
+import { SourceSelectItems } from "@/components/admin/source-select-items"
 import { brancheLabel } from "@/lib/admin/branches"
 
 const PAGE_SIZE = 25
@@ -41,6 +43,7 @@ export default function ContractsPage() {
   const [categorie, setCategorie] = useState("all")
   const [site, setSite] = useState("all")
   const [siteStats, setSiteStats] = useState<SiteStat[]>([])
+  const sources = useSources()
   const [createdAt, setCreatedAt] = useState<DateRange>(EMPTY_RANGE)
   const [page, setPage] = useState(1)
   const [reloadKey, setReloadKey] = useState(0)
@@ -141,13 +144,11 @@ export default function ContractsPage() {
           </SelectContent>
         </Select>
         <Select value={site} onValueChange={resetPage(setSite)}>
-          <SelectTrigger className="w-40"><SelectValue placeholder="Site" /></SelectTrigger>
+          <SelectTrigger className="w-44" aria-label="Source"><SelectValue placeholder="Source" /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tous les sites</SelectItem>
-            {siteFilterOptions(siteStats.map((s) => s.site)).map((o) => (
-              <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-            ))}
-            <SelectItem value="none">Non renseigné</SelectItem>
+            <SelectItem value="all">Toutes les sources</SelectItem>
+            <SourceSelectItems keep={siteStats.map((s) => s.site)} />
+            <SelectItem value="none">Non renseignée</SelectItem>
           </SelectContent>
         </Select>
         <Select value={statutId} onValueChange={resetPage(setStatutId)}>
@@ -172,7 +173,7 @@ export default function ContractsPage() {
       </div>
 
       {siteStats.length > 0 ? (
-        <div className="flex flex-wrap gap-2" aria-label="Contrats par site">
+        <div className="flex flex-wrap gap-2" aria-label="Contrats par source">
           {siteStats.map((s) => (
             <button
               key={s.site ?? "none"}
@@ -182,7 +183,7 @@ export default function ContractsPage() {
                 site === (s.site ?? "none") ? "border-primary bg-muted/50" : "border-border"
               }`}
             >
-              <span className="block font-medium text-foreground">{siteLabel(s.site)}</span>
+              <span className="block font-medium text-foreground">{siteLabel(s.site, sources)}</span>
               <span className="text-muted-foreground">
                 {s.count} contrat{s.count > 1 ? "s" : ""} · {currencyFmt(s.encaissement)}
               </span>
@@ -208,7 +209,7 @@ export default function ContractsPage() {
                   <th className="px-3 py-2.5 font-medium">Numéro</th>
                   <th className="px-3 py-2.5 font-medium">Client</th>
                   <th className="px-3 py-2.5 font-medium">Catégorie</th>
-                  <th className="px-3 py-2.5 font-medium">Site</th>
+                  <th className="px-3 py-2.5 font-medium">Source</th>
                   <th className="px-3 py-2.5 font-medium">Encaissement</th>
                   <th className="px-3 py-2.5 font-medium">Début</th>
                   <th className="px-3 py-2.5 font-medium">Fin</th>
@@ -230,7 +231,7 @@ export default function ContractsPage() {
                       {c.branche ? brancheLabel(c.branche, c.brancheAutre) : c.categorie ? CATEGORIE_LABELS[c.categorie as Categorie] : "—"}
                       {c.sousCategorie ? <span className="block text-xs">{sousCategorieLabel(c.categorie, c.sousCategorie)}</span> : null}
                     </td>
-                    <td className="px-3 py-2.5"><SiteBadge site={c.siteOrigine} /></td>
+                    <td className="px-3 py-2.5"><SiteBadge site={c.siteOrigine} autre={c.sourceAutre} /></td>
                     <td className="px-3 py-2.5 font-medium text-foreground">
                       {c.encaissement !== null ? currencyFmt(c.encaissement) : "—"}
                     </td>

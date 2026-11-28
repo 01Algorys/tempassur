@@ -80,7 +80,7 @@ function ClientInfo({ client }: { client: ClientRecord }) {
       <DetailField label="Pays du permis" value={d(client.paysPermis)} />
       <DetailField label="Obtenu le" value={dateFmt(client.dateObtentionPermis)} />
       <DetailSectionLabel>Suivi</DetailSectionLabel>
-      <DetailField label="Site d'origine" value={<SiteBadge site={client.siteOrigine} />} />
+      <DetailField label="Source" value={<SiteBadge site={client.siteOrigine} />} />
       <DetailField label="Conformité" value={<ConformiteBadge statut={client.conformiteStatut} />} />
       <DetailField label="Créé le" value={dateTimeFmt(client.createdAt)} />
       <DetailField label="Notes" value={d(client.notes)} full />

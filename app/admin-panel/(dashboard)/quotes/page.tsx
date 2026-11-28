@@ -19,7 +19,7 @@ import { devisColumns } from "@/lib/admin/export-columns"
 import { allPhones, clientFullName, type DevisRecord, type Reference } from "@/lib/admin/crm-types"
 import { DEVIS_PIPELINE_LABELS, DEVIS_PIPELINE_BADGE, currencyFmt, dateFmt } from "@/lib/admin/labels"
 import { SiteBadge } from "@/components/admin/site-badge"
-import { siteFilterOptions } from "@/lib/admin/sites"
+import { SourceSelectItems } from "@/components/admin/source-select-items"
 import { brancheLabel } from "@/lib/admin/branches"
 
 const PAGE_SIZE = 25
@@ -137,13 +137,11 @@ export default function QuotesPage() {
           </SelectContent>
         </Select>
         <Select value={site} onValueChange={resetPage(setSite)}>
-          <SelectTrigger className="w-40"><SelectValue placeholder="Site" /></SelectTrigger>
+          <SelectTrigger className="w-44" aria-label="Source"><SelectValue placeholder="Source" /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tous les sites</SelectItem>
-            {siteFilterOptions(sitesFound).map((o) => (
-              <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-            ))}
-            <SelectItem value="none">Non renseigné</SelectItem>
+            <SelectItem value="all">Toutes les sources</SelectItem>
+            <SourceSelectItems keep={sitesFound} />
+            <SelectItem value="none">Non renseignée</SelectItem>
           </SelectContent>
         </Select>
         <Select value={statut} onValueChange={resetPage(setStatut)}>
@@ -185,7 +183,7 @@ export default function QuotesPage() {
                   <th className="px-3 py-2.5 font-medium">Client</th>
                   <th className="px-3 py-2.5 font-medium">Contact</th>
                   <th className="px-3 py-2.5 font-medium">Catégorie</th>
-                  <th className="px-3 py-2.5 font-medium">Site</th>
+                  <th className="px-3 py-2.5 font-medium">Source</th>
                   <th className="px-3 py-2.5 font-medium">Montant</th>
                   <th className="px-3 py-2.5 font-medium">Statut</th>
                   <th className="px-3 py-2.5 font-medium">Créé le</th>
@@ -220,7 +218,7 @@ export default function QuotesPage() {
                       {d.branche ? brancheLabel(d.branche, d.brancheAutre) : d.categorie ? CATEGORIE_LABELS[d.categorie as Categorie] : "—"}
                       {d.sousCategorie ? <span className="block text-xs">{sousCategorieLabel(d.categorie, d.sousCategorie)}</span> : null}
                     </td>
-                    <td className="px-3 py-2.5"><SiteBadge site={d.siteOrigine} /></td>
+                    <td className="px-3 py-2.5"><SiteBadge site={d.siteOrigine} autre={d.sourceAutre} /></td>
                     <td className="px-3 py-2.5 font-medium text-foreground">{d.montantEstime ? currencyFmt(d.montantEstime) : "—"}</td>
                     <td className="px-3 py-2.5">
                       <StatusBadge label={DEVIS_PIPELINE_LABELS[d.statutPipeline] ?? d.statutPipeline} className={DEVIS_PIPELINE_BADGE[d.statutPipeline]} />
