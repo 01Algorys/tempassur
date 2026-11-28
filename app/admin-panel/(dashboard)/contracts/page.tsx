@@ -21,6 +21,7 @@ import { clientFullName, type ContratRecord, type Reference } from "@/lib/admin/
 import { currencyFmt, dateFmt } from "@/lib/admin/labels"
 import { SiteBadge } from "@/components/admin/site-badge"
 import { siteFilterOptions, siteLabel, type SiteStat } from "@/lib/admin/sites"
+import { brancheLabel } from "@/lib/admin/branches"
 
 const PAGE_SIZE = 25
 
@@ -226,7 +227,7 @@ export default function ContractsPage() {
                     <td className="px-3 py-2.5 font-mono text-xs font-medium text-foreground">{c.numero}</td>
                     <td className="px-3 py-2.5 text-muted-foreground">{clientFullName(c.client) || "—"}</td>
                     <td className="px-3 py-2.5 text-muted-foreground">
-                      {c.categorie ? CATEGORIE_LABELS[c.categorie as Categorie] : "—"}
+                      {c.branche ? brancheLabel(c.branche, c.brancheAutre) : c.categorie ? CATEGORIE_LABELS[c.categorie as Categorie] : "—"}
                       {c.sousCategorie ? <span className="block text-xs">{sousCategorieLabel(c.categorie, c.sousCategorie)}</span> : null}
                     </td>
                     <td className="px-3 py-2.5"><SiteBadge site={c.siteOrigine} /></td>

@@ -5,6 +5,8 @@ export interface Reference {
   id: string
   nom: string
   couleur?: string | null
+  // Produit : branche à laquelle il appartient.
+  branche?: string | null
 }
 
 export interface ClientRecord {
@@ -56,6 +58,15 @@ interface DossierCommon {
   categorie: "TEMPASSUR" | "VITRE_ASSUR" | "AUTRE" | null
   sousCategorie: string | null
   details: Record<string, unknown> | null
+  // Classement métier des nouveaux dossiers (vide sur les dossiers antérieurs).
+  branche?: string | null
+  brancheAutre?: string | null
+  produitIds?: string[]
+  // Produits du dossier, résolus par le CRM (nom et branche), dans l'ordre choisi.
+  produits?: Reference[]
+  produitAutre?: string | null
+  produitDistributeur?: string | null
+  distributeurAutre?: string | null
   // Site web d'origine (tempassur, assurtempo…) — voir lib/admin/sites.ts.
   siteOrigine?: string | null
   natureRemuneration: string | null

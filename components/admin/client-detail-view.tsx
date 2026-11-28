@@ -33,6 +33,7 @@ import {
   type DevisRecord,
   type DocumentRecord,
 } from "@/lib/admin/crm-types"
+import { brancheLabel } from "@/lib/admin/branches"
 
 interface ClientDetail extends ClientRecord {
   contrats: ContratRecord[]
@@ -320,7 +321,7 @@ export function ClientDetailView({ id }: { id: string }) {
                       <td className="px-3 py-2">{row.kind === "contrat" ? "Contrat" : "Devis"}</td>
                       <td className="px-3 py-2 font-mono text-xs">{row.record.numero ?? "—"}</td>
                       <td className="px-3 py-2 text-muted-foreground">
-                        {row.record.categorie ? CATEGORIE_LABELS[row.record.categorie as Categorie] : "—"}
+                        {row.record.branche ? brancheLabel(row.record.branche, row.record.brancheAutre) : row.record.categorie ? CATEGORIE_LABELS[row.record.categorie as Categorie] : "—"}
                         {row.record.sousCategorie ? (
                           <span className="block text-xs">{sousCategorieLabel(row.record.categorie, row.record.sousCategorie)}</span>
                         ) : null}

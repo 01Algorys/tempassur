@@ -20,6 +20,7 @@ import {
   type TacheRecord,
 } from "@/lib/admin/crm-types"
 import { tacheTypeAffiche } from "@/lib/admin/tache-types"
+import { brancheLabel, distributeurLabel, produitsLabels } from "@/lib/admin/branches"
 
 // Colonnes proposées dans la modale d'export. "Tout sélectionner" = toutes ces
 // colonnes, qui couvrent chaque champ de l'enregistrement : champs propres,
@@ -123,6 +124,7 @@ function financeColumns<T extends DevisRecord | ContratRecord>(): ExportColumn<T
 
 function categorieColumns<T extends DevisRecord | ContratRecord>(): ExportColumn<T>[] {
   return [
+    { key: "branche", label: "Branche", group: "Général", value: (r) => brancheLabel(r.branche, r.brancheAutre) },
     { key: "categorie", label: "Catégorie", group: "Général", value: (r) => (r.categorie ? CATEGORIE_LABELS[r.categorie as Categorie] : "") },
     { key: "sousCategorie", label: "Sous-catégorie", group: "Général", value: (r) => sousCategorieLabel(r.categorie, r.sousCategorie) },
     { key: "siteOrigine", label: "Site d'origine", group: "Général", value: (r) => (r.siteOrigine ? siteLabel(r.siteOrigine) : "") },
@@ -136,8 +138,9 @@ export function devisColumns(rows: DevisRecord[]): ExportColumn<DevisRecord>[] {
     { key: "statutPipeline", label: "Statut", group: "Général", value: (r) => DEVIS_PIPELINE_LABELS[r.statutPipeline] ?? r.statutPipeline },
     { key: "montantEstime", label: "Montant estimé", group: "Général", value: (r) => r.montantEstime ?? "" },
     { key: "probabilite", label: "Probabilité (%)", group: "Général", value: (r) => r.probabilite ?? "" },
-    { key: "produit", label: "Produit", group: "Général", value: (r) => r.produit?.nom ?? "" },
-    { key: "distributeur", label: "Distributeur", group: "Général", value: (r) => r.distributeur?.nom ?? "" },
+    { key: "produit", label: "Produits", group: "Général", value: (r) => produitsLabels(r).join(" / ") },
+    { key: "produitDistributeur", label: "Produit distributeur", group: "Général", value: (r) => r.produitDistributeur ?? "" },
+    { key: "distributeur", label: "Distributeur", group: "Général", value: (r) => distributeurLabel(r) },
     { key: "dateRelance", label: "Date de relance", group: "Général", value: (r) => date(r.dateRelance) },
     { key: "motifPerte", label: "Motif de perte", group: "Général", value: (r) => r.motifPerte ?? "" },
     { key: "contratId", label: "Transformé en contrat", group: "Général", value: (r) => yesNo(!!r.contratId) },
@@ -157,8 +160,9 @@ export function contratColumns(rows: ContratRecord[]): ExportColumn<ContratRecor
     { key: "numeroDemande", label: "N° de demande", group: "Général", value: (r) => r.numeroDemande ?? "" },
     ...categorieColumns<ContratRecord>(),
     { key: "statut", label: "Statut", group: "Général", value: (r) => r.statutRef?.nom ?? "" },
-    { key: "produit", label: "Produit", group: "Général", value: (r) => r.produitRef?.nom ?? "" },
-    { key: "distributeur", label: "Distributeur", group: "Général", value: (r) => r.distributeur?.nom ?? "" },
+    { key: "produit", label: "Produits", group: "Général", value: (r) => produitsLabels(r).join(" / ") },
+    { key: "produitDistributeur", label: "Produit distributeur", group: "Général", value: (r) => r.produitDistributeur ?? "" },
+    { key: "distributeur", label: "Distributeur", group: "Général", value: (r) => distributeurLabel(r) },
     { key: "marque", label: "Marque", group: "Général", value: (r) => r.marque ?? "" },
     { key: "modele", label: "Modèle", group: "Général", value: (r) => r.modele ?? "" },
     { key: "immatriculation", label: "Immatriculation", group: "Général", value: (r) => r.immatriculation ?? "" },

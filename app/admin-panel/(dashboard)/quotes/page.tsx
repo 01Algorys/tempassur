@@ -20,6 +20,7 @@ import { allPhones, clientFullName, type DevisRecord, type Reference } from "@/l
 import { DEVIS_PIPELINE_LABELS, DEVIS_PIPELINE_BADGE, currencyFmt, dateFmt } from "@/lib/admin/labels"
 import { SiteBadge } from "@/components/admin/site-badge"
 import { siteFilterOptions } from "@/lib/admin/sites"
+import { brancheLabel } from "@/lib/admin/branches"
 
 const PAGE_SIZE = 25
 
@@ -216,7 +217,7 @@ export default function QuotesPage() {
                       <div className="text-xs">{allPhones(d.client)[0] ?? ""}</div>
                     </td>
                     <td className="px-3 py-2.5 text-muted-foreground">
-                      {d.categorie ? CATEGORIE_LABELS[d.categorie as Categorie] : "—"}
+                      {d.branche ? brancheLabel(d.branche, d.brancheAutre) : d.categorie ? CATEGORIE_LABELS[d.categorie as Categorie] : "—"}
                       {d.sousCategorie ? <span className="block text-xs">{sousCategorieLabel(d.categorie, d.sousCategorie)}</span> : null}
                     </td>
                     <td className="px-3 py-2.5"><SiteBadge site={d.siteOrigine} /></td>

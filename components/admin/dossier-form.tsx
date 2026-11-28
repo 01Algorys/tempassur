@@ -15,16 +15,25 @@ import { FormActions, FormField as Field, FormGrid, FormPage, FormSection as Sec
 import { ClientPicker } from "@/components/admin/client-picker"
 import { ClientFields, toClientForm, toClientPayload, type ClientFormValues } from "@/components/admin/client-fields"
 import { CategoryFields } from "@/components/admin/dossier-fields"
+import { ProduitsPicker } from "@/components/admin/produits-picker"
 import { ConfirmDialog, ensureOk } from "@/components/admin/confirm-dialog"
 import { oversizedFiles, oversizedMessage, uploadAdminDocuments } from "@/lib/admin/upload-documents"
 import {
   CATEGORIES,
-  CATEGORIE_OPTIONS,
   NATURE_REMUNERATION_OPTIONS,
   type Categorie,
   type FieldDef,
 } from "@/lib/admin/categories"
 import { DEVIS_PIPELINE_LABELS, currencyFmt } from "@/lib/admin/labels"
+import {
+  BRANCHE_OPTIONS,
+  SOUS_CATEGORIES_PAR_BRANCHE,
+  brancheLabel,
+  formulairePourBranche,
+  isAutre,
+  typeVehiculePourProduit,
+  type Branche,
+} from "@/lib/admin/branches"
 import { siteFilterOptions } from "@/lib/admin/sites"
 import { generateContratNumero } from "@/lib/admin/contrat-numero"
 import { dateInputValue } from "@/lib/admin/date-input"
@@ -43,13 +52,19 @@ type ColumnKey = "marque" | "modele" | "immatriculation"
 interface FormState {
   numero: string
   numeroDemande: string
+  // Branche : classement métier. `categorie` (formulaire de détails) s'en déduit.
+  branche: Branche | ""
+  brancheAutre: string
   categorie: Categorie | ""
   sousCategorie: string
   details: Record<string, unknown>
   columns: Record<ColumnKey, string>
   statut: string
-  produitId: string
+  produitIds: string[]
+  produitAutre: string
+  produitDistributeur: string
   distributeurId: string
+  distributeurAutre: string
   encaissement: string
   prime: string
   natureRemuneration: string
@@ -77,13 +92,19 @@ function initialState(kind: Kind, record?: Dossier | null, defaultClient?: Clien
   return {
     numero: record?.numero ?? "",
     numeroDemande: c?.numeroDemande ?? "",
+    branche: (record?.branche as Branche | null | undefined) ?? "",
+    brancheAutre: record?.brancheAutre ?? "",
     categorie: record?.categorie ?? "",
     sousCategorie: record?.sousCategorie ?? "",
     details: { ...(record?.details ?? {}) },
     columns: { marque: c?.marque ?? "", modele: c?.modele ?? "", immatriculation: c?.immatriculation ?? "" },
     statut: kind === "devis" ? d?.statutPipeline ?? "NOUVEAU" : c?.statutRefId ?? "",
-    produitId: (kind === "devis" ? d?.produitId : c?.produitId) ?? "",
+    // Dossier antérieur à la sélection multiple : son produit unique devient le premier de la liste.
+    produitIds: record?.produitIds?.length ? record.produitIds : record?.produitId ? [record.produitId] : [],
+    produitAutre: record?.produitAutre ?? "",
+    produitDistributeur: record?.produitDistributeur ?? "",
     distributeurId: record?.distributeurId ?? "",
+    distributeurAutre: record?.distributeurAutre ?? "",
     encaissement: numStr(record?.encaissement),
     prime: numStr(record?.prime),
     natureRemuneration: record?.natureRemuneration ?? "",
@@ -191,6 +212,44 @@ export function DossierForm({
 
   const categorieDef = state.categorie ? CATEGORIES[state.categorie] : null
 
+  // « Autre » choisi dans une liste : un champ de précision libre apparaît en dessous.
+  const produitAutreChoisi = state.produitIds.some((id) => isAutre(refs.produits.find((p) => p.id === id)))
+  const distributeurAutreChoisi = isAutre(refs.distributeurs.find((d) => d.id === state.distributeurId))
+  // Sous-catégories proposées : celles de la branche quand elle les restreint (Professionnel).
+  const sousCategoriesProposees = categorieDef?.sousCategories?.filter((o) => {
+    const limite = state.branche ? SOUS_CATEGORIES_PAR_BRANCHE[state.branche] : undefined
+    return !limite || limite.includes(o.value) || o.value === state.sousCategorie
+  })
+
+  // Branche choisie : le formulaire de détails correspondant s'affiche. Les détails déjà saisis sont conservés.
+  function pickBranche(value: string) {
+    const branche = value === "__none" ? "" : (value as Branche)
+    setState((s) => {
+      if (!branche) return { ...s, branche: "", brancheAutre: "" }
+      const f = formulairePourBranche(branche)
+      const memeFormulaire = f.categorie === s.categorie && (!f.sousCategorie || f.sousCategorie === s.sousCategorie)
+      return {
+        ...s,
+        branche,
+        brancheAutre: branche === "AUTRE" ? s.brancheAutre : "",
+        categorie: f.categorie,
+        sousCategorie: memeFormulaire ? s.sousCategorie : f.sousCategorie ?? "",
+      }
+    })
+  }
+
+  // Produits choisis. En assurance temporaire, le premier produit renseigne le type de véhicule s'il est vide.
+  function pickProduits(ids: string[]) {
+    setState((s) => {
+      let sousCategorie = s.sousCategorie
+      if (s.categorie === "TEMPASSUR" && !sousCategorie) {
+        const premier = ids.map((id) => typeVehiculePourProduit(refs.produits.find((p) => p.id === id)?.nom)).find(Boolean)
+        if (premier) sousCategorie = premier
+      }
+      return { ...s, produitIds: ids, sousCategorie }
+    })
+  }
+
   // Contrat : marque/modèle/immatriculation -> colonnes ; date d'effet/durée
   // -> section Dates (évite de les saisir deux fois).
   const hiddenKeys = kind === "contrat" ? ["dateEffet", "duree"] : []
@@ -223,11 +282,18 @@ export function DossierForm({
           : { client: {} }
     const common = {
       ...clientPart,
+      branche: state.branche || null,
+      brancheAutre: state.branche === "AUTRE" ? state.brancheAutre.trim() || null : null,
       categorie: state.categorie || null,
       sousCategorie: state.sousCategorie || null,
       details,
-      produitId: state.produitId || null,
+      // `produitId` garde le premier produit pour les écrans, filtres et exports existants.
+      produitIds: state.produitIds,
+      produitId: state.produitIds[0] ?? null,
+      produitAutre: produitAutreChoisi ? state.produitAutre.trim() || null : null,
+      produitDistributeur: state.produitDistributeur.trim() || null,
       distributeurId: state.distributeurId || null,
+      distributeurAutre: distributeurAutreChoisi ? state.distributeurAutre.trim() || null : null,
       encaissement,
       prime,
       natureRemuneration: state.natureRemuneration || null,
@@ -365,43 +431,59 @@ export function DossierForm({
                 <RefSelect value={state.statut} onChange={(v) => set("statut", v)} options={refs.statuts} />
               </Field>
             ) : null}
-            <Field label="Catégorie">
-              <Select
-                value={state.categorie || "__none"}
-                onValueChange={(v) => setState((s) => ({ ...s, categorie: v === "__none" ? "" : (v as Categorie), sousCategorie: "" }))}
-              >
+            <Field label="Branche">
+              <Select value={state.branche || "__none"} onValueChange={pickBranche}>
                 <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="__none">Aucune</SelectItem>
-                  {CATEGORIE_OPTIONS.map((o) => (
+                  {BRANCHE_OPTIONS.map((o) => (
                     <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </Field>
-            {categorieDef ? (
+            {state.branche === "AUTRE" ? (
+              <Field label="Précisez la branche">
+                <Input maxLength={200} {...text("brancheAutre")} />
+              </Field>
+            ) : null}
+            {categorieDef && sousCategoriesProposees ? (
+              <Field label={state.categorie === "TEMPASSUR" ? categorieDef.sousCategorieLabel : "Type de dossier (détails à saisir)"}>
+                <Select value={state.sousCategorie || "__none"} onValueChange={(v) => set("sousCategorie", v === "__none" ? "" : v)}>
+                  <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="__none">—</SelectItem>
+                    {sousCategoriesProposees.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+            ) : categorieDef && !state.branche ? (
+              // Dossier antérieur sans branche, de catégorie « Autre » : son type d'assurance libre reste modifiable.
               <Field label={categorieDef.sousCategorieLabel}>
-                {categorieDef.sousCategories ? (
-                  <Select value={state.sousCategorie || "__none"} onValueChange={(v) => set("sousCategorie", v === "__none" ? "" : v)}>
-                    <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="__none">—</SelectItem>
-                      {categorieDef.sousCategories.map((o) => (
-                        <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <Input {...text("sousCategorie")} />
-                )}
+                <Input {...text("sousCategorie")} />
               </Field>
             ) : null}
             <Field label="Produit">
-              <RefSelect value={state.produitId} onChange={(v) => set("produitId", v)} options={refs.produits} />
+              <ProduitsPicker value={state.produitIds} onChange={pickProduits} options={refs.produits} branche={state.branche} />
+            </Field>
+            {produitAutreChoisi ? (
+              <Field label="Précisez le produit">
+                <Input maxLength={200} {...text("produitAutre")} />
+              </Field>
+            ) : null}
+            <Field label="Produit distributeur">
+              <Input maxLength={200} placeholder="Nom exact sur l’extranet du distributeur" {...text("produitDistributeur")} />
             </Field>
             <Field label="Distributeur">
               <RefSelect value={state.distributeurId} onChange={(v) => set("distributeurId", v)} options={refs.distributeurs} />
             </Field>
+            {distributeurAutreChoisi ? (
+              <Field label="Précisez le distributeur">
+                <Input maxLength={200} {...text("distributeurAutre")} />
+              </Field>
+            ) : null}
             <Field label="Site d'origine">
               <Select value={state.siteOrigine || "__none"} onValueChange={(v) => set("siteOrigine", v === "__none" ? "" : v)}>
                 <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
@@ -448,7 +530,7 @@ export function DossierForm({
         </Section>
 
         {categorieDef ? (
-          <Section title={`Détails ${categorieDef.label}`}>
+          <Section title={state.branche ? `Détails — ${brancheLabel(state.branche, state.brancheAutre)}` : `Détails ${categorieDef.label}`}>
             <CategoryFields
               categorie={categorieDef.value}
               sousCategorie={state.sousCategorie}
