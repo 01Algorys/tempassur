@@ -36,7 +36,7 @@ export function DossierClientCard({ client, retour }: { client: ClientRecord | n
         <DetailField label="Emails" value={allEmails(client).join("\n") || "—"} />
         <ClientPhoneFields client={client} />
         <DetailField label="Adresse" value={[client?.adresse, client?.codePostal, client?.ville].filter(Boolean).join(", ") || "—"} />
-        <DetailField label="Site d'origine du client" value={<SiteBadge site={client?.siteOrigine} />} />
+        <DetailField label="Source du client" value={<SiteBadge site={client?.siteOrigine} />} />
         <DetailField label="Conformité (gel des avoirs, PPE)" value={<ConformiteBadge statut={client?.conformiteStatut} />} />
       </CardContent>
     </Card>

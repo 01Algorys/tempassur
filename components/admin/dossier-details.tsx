@@ -73,7 +73,7 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
           <DetailField label={produitsLabels(record).length > 1 ? "Produits" : "Produit"} value={produitsLabels(record).join("\n") || "—"} />
           <DetailField label="Produit distributeur" value={dash(record.produitDistributeur)} />
           <DetailField label="Distributeur" value={distributeurLabel(record) || "—"} />
-          <DetailField label="Site d'origine" value={<SiteBadge site={record.siteOrigine} />} />
+          <DetailField label="Source" value={<SiteBadge site={record.siteOrigine} autre={record.sourceAutre} className="max-w-full" />} />
           {devis ? (
             <>
               <DetailField label="Montant estimé" value={money(devis.montantEstime)} />

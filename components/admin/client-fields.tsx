@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { getCountryLabel, getCountryOptions } from "@/lib/countries"
 import { dateInputValue } from "@/lib/admin/date-input"
 import type { ClientRecord } from "@/lib/admin/crm-types"
-import { siteFilterOptions } from "@/lib/admin/sites"
+import { SourceSelectItems } from "@/components/admin/source-select-items"
 import { FormGrid, FormSection } from "@/components/admin/form-page"
 
 // Valeurs du formulaire client. Téléphones/emails en listes : le premier
@@ -301,14 +301,12 @@ export function ClientFields({
         title: "Suivi",
         fields: (
           <>
-            <Field label="Site d'origine">
+            <Field label="Source">
               <Select value={value.siteOrigine || "__none"} onValueChange={(v) => set("siteOrigine", v === "__none" ? "" : v)}>
                 <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="__none">Non renseigné</SelectItem>
-                  {siteFilterOptions(value.siteOrigine ? [value.siteOrigine] : []).map((o) => (
-                    <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-                  ))}
+                  <SelectItem value="__none">Non renseignée</SelectItem>
+                  <SourceSelectItems keep={[value.siteOrigine]} />
                 </SelectContent>
               </Select>
             </Field>
