@@ -7,6 +7,9 @@ interface CrmClientPayload {
   prenom: string
   civilite?: string
   telephone?: string
+  // Numéros étiquetés : portable (SMS, WhatsApp, relance) et fixe.
+  telephoneMobile?: string
+  telephoneFixe?: string
   telephones?: string[]
   email?: string
   emails?: string[]

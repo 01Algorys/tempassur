@@ -24,6 +24,9 @@ export interface ClientFormValues {
   civilite: string
   nom: string
   prenom: string
+  // Numéros étiquetés ; `phones` = les autres numéros (sans type).
+  telephoneMobile: string
+  telephoneFixe: string
   phones: string[]
   emails: string[]
   raisonSociale: string
@@ -48,6 +51,15 @@ export interface ClientFormValues {
 
 const dateInput = dateInputValue
 
+const phoneDigits = (v: string) => v.replace(/\D/g, "")
+
+// Numéros de la fiche qui ne sont ni le portable ni le fixe saisis (au moins une ligne vide à remplir).
+function otherPhones(client?: ClientRecord | null): string[] {
+  const labelled = [client?.telephoneMobile, client?.telephoneFixe].filter((v): v is string => !!v).map(phoneDigits)
+  const rest = [client?.telephone ?? "", ...(client?.telephones ?? [])].filter((v) => v && !labelled.includes(phoneDigits(v)))
+  return rest.length ? rest : [""]
+}
+
 export function toClientForm(client?: ClientRecord | null): ClientFormValues {
   return {
     type: client?.type ?? "PARTICULIER",
@@ -55,7 +67,11 @@ export function toClientForm(client?: ClientRecord | null): ClientFormValues {
     civilite: client?.civilite ?? "",
     nom: client?.nom ?? "",
     prenom: client?.prenom ?? "",
-    phones: [client?.telephone ?? "", ...(client?.telephones ?? [])].filter((v, i) => i === 0 || v),
+    telephoneMobile: client?.telephoneMobile ?? "",
+    telephoneFixe: client?.telephoneFixe ?? "",
+    // Une fiche sans portable ni fixe saisi garde tous ses numéros dans « Autres téléphones » :
+    // rien n'est réattribué, c'est à la personne qui édite de les placer.
+    phones: otherPhones(client),
     emails: [client?.email ?? "", ...(client?.emails ?? [])].filter((v, i) => i === 0 || v),
     raisonSociale: client?.raisonSociale ?? "",
     siret: client?.siret ?? "",
@@ -81,14 +97,23 @@ export function toClientForm(client?: ClientRecord | null): ClientFormValues {
 // Payload pour POST/PATCH /api/clients (champs vides -> null côté CRM).
 export function toClientPayload(values: ClientFormValues) {
   const phones = values.phones.map((p) => p.trim()).filter(Boolean)
+  const telephoneMobile = values.telephoneMobile.trim() || null
+  const telephoneFixe = values.telephoneFixe.trim() || null
+  // `telephone` reste le numéro principal que lisent les écrans historiques : le portable, à défaut
+  // le fixe, à défaut le premier autre numéro.
+  const principal = telephoneMobile ?? telephoneFixe
   const emails = values.emails.map((e) => e.trim()).filter(Boolean)
   const rest: Partial<ClientFormValues> = { ...values }
   delete rest.phones
+  delete rest.telephoneMobile
+  delete rest.telephoneFixe
   delete rest.emails
   return {
     ...rest,
-    telephone: phones[0] ?? null,
-    telephones: phones.slice(1),
+    telephoneMobile,
+    telephoneFixe,
+    telephone: principal ?? phones[0] ?? null,
+    telephones: principal ? phones : phones.slice(1),
     email: emails[0] ?? null,
     emails: emails.slice(1),
     dateNaissance: values.dateNaissance || null,
@@ -236,7 +261,9 @@ export function ClientFields({
       title: "Coordonnées",
       fields: (
         <>
-          <MultiInput label="Téléphones" type="tel" narrow={narrow} values={value.phones} onChange={(v) => set("phones", v)} />
+          <Field label="Téléphone portable"><Input type="tel" {...text("telephoneMobile")} /></Field>
+          <Field label="Téléphone fixe"><Input type="tel" {...text("telephoneFixe")} /></Field>
+          <MultiInput label="Autres téléphones" type="tel" narrow={narrow} values={value.phones} onChange={(v) => set("phones", v)} />
           <MultiInput label="Emails" type="email" narrow={narrow} values={value.emails} onChange={(v) => set("emails", v)} />
           <Field label="Adresse" full><Input {...text("adresse")} /></Field>
           <Field label="Code postal"><Input {...text("codePostal")} /></Field>
