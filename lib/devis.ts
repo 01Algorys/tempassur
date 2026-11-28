@@ -1,4 +1,5 @@
 import type { SubscriptionFormValues } from "@/lib/validations/subscription-schema"
+import { getWebOrigin } from "@/lib/web-origin"
 
 interface CreateClientParams {
   values: SubscriptionFormValues
@@ -127,6 +128,8 @@ export async function createDevis({
         motifSouscriptionAutre: values.motifSouscriptionAutre,
         ...extraContacts(values),
         montantEstime,
+        // Origine web de la visite, captée automatiquement (jamais demandée au client).
+        origineWeb: getWebOrigin(),
       }),
     })
 

@@ -43,6 +43,8 @@ interface CreateDevisBody {
   motifSouscription?: string
   motifSouscriptionAutre?: string
   montantEstime?: number
+  // Origine web de la visite, captée par le navigateur (lib/web-origin.ts).
+  origineWeb?: unknown
 }
 
 // Champs structurés du devis (Devis.details côté CRM) — mêmes clés que le
@@ -166,6 +168,12 @@ export async function POST(req: NextRequest) {
       categorie: "TEMPASSUR",
       sousCategorie: body.categorie,
       details: buildDetails(body),
+      // Transmise telle quelle : le CRM valide les champs, tronque et classe le canal. Absente
+      // (ancienne page encore ouverte dans le navigateur) : le dossier reste « non capté ».
+      origineWeb:
+        body.origineWeb && typeof body.origineWeb === "object" && !Array.isArray(body.origineWeb)
+          ? (body.origineWeb as Record<string, unknown>)
+          : undefined,
     })
 
     return NextResponse.json({ success: true, devisId: devis.id, clientId })

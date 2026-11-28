@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { DetailField, DetailSectionLabel } from "@/components/admin/detail-field"
 import { SiteBadge } from "@/components/admin/site-badge"
 import { VehicleDetailsCard } from "@/components/admin/vehicle-details-card"
+import { OrigineWebCard } from "@/components/admin/origine-web-card"
 import {
   CATEGORIES,
   CATEGORIE_LABELS,
@@ -132,6 +133,8 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
           <DetailField label="Note" value={dash(devis ? devis.notes : contrat?.notesInternes)} full />
         </CardContent>
       </Card>
+
+      <OrigineWebCard record={record} />
 
       {/* Dossiers créés avant la migration : seul le texte libre existe. */}
       {!hasStructured && record.besoinsExprimes ? <VehicleDetailsCard besoinsExprimes={record.besoinsExprimes} /> : null}

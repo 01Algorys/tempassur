@@ -23,6 +23,8 @@ import { SiteBadge } from "@/components/admin/site-badge"
 import { siteLabel, type SiteStat } from "@/lib/admin/sites"
 import { useSources } from "@/lib/admin/use-sources"
 import { SourceSelectItems } from "@/components/admin/source-select-items"
+import { OrigineCanalBadge } from "@/components/admin/origine-web-card"
+import { ORIGINE_CANAL_OPTIONS, origineDetail } from "@/lib/admin/origine-web"
 import { brancheLabel } from "@/lib/admin/branches"
 
 const PAGE_SIZE = 25
@@ -42,6 +44,7 @@ export default function ContractsPage() {
   const [produitId, setProduitId] = useState("all")
   const [categorie, setCategorie] = useState("all")
   const [site, setSite] = useState("all")
+  const [origine, setOrigine] = useState("all")
   const [siteStats, setSiteStats] = useState<SiteStat[]>([])
   const sources = useSources()
   const [createdAt, setCreatedAt] = useState<DateRange>(EMPTY_RANGE)
@@ -62,9 +65,10 @@ export default function ContractsPage() {
     if (produitId !== "all") params.set("produitId", produitId)
     if (categorie !== "all") params.set("categorie", categorie)
     if (site !== "all") params.set("siteOrigine", site)
+    if (origine !== "all") params.set("origineCanal", origine)
     applyRange(params, createdAt, "createdAtFrom", "createdAtTo")
     return params
-  }, [debouncedSearch, statutId, produitId, categorie, site, createdAt])
+  }, [debouncedSearch, statutId, produitId, categorie, site, origine, createdAt])
 
   useEffect(() => {
     let cancelled = false
@@ -151,6 +155,16 @@ export default function ContractsPage() {
             <SelectItem value="none">Non renseignée</SelectItem>
           </SelectContent>
         </Select>
+        <Select value={origine} onValueChange={resetPage(setOrigine)}>
+          <SelectTrigger className="w-48" aria-label="Origine web"><SelectValue placeholder="Origine web" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Toutes les origines web</SelectItem>
+            {ORIGINE_CANAL_OPTIONS.map((o) => (
+              <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+            ))}
+            <SelectItem value="none">Non captée</SelectItem>
+          </SelectContent>
+        </Select>
         <Select value={statutId} onValueChange={resetPage(setStatutId)}>
           <SelectTrigger className="w-44"><SelectValue placeholder="Statut" /></SelectTrigger>
           <SelectContent>
@@ -210,6 +224,7 @@ export default function ContractsPage() {
                   <th className="px-3 py-2.5 font-medium">Client</th>
                   <th className="px-3 py-2.5 font-medium">Catégorie</th>
                   <th className="px-3 py-2.5 font-medium">Source</th>
+                  <th className="px-3 py-2.5 font-medium">Origine web</th>
                   <th className="px-3 py-2.5 font-medium">Encaissement</th>
                   <th className="px-3 py-2.5 font-medium">Début</th>
                   <th className="px-3 py-2.5 font-medium">Fin</th>
@@ -232,6 +247,7 @@ export default function ContractsPage() {
                       {c.sousCategorie ? <span className="block text-xs">{sousCategorieLabel(c.categorie, c.sousCategorie)}</span> : null}
                     </td>
                     <td className="px-3 py-2.5"><SiteBadge site={c.siteOrigine} autre={c.sourceAutre} /></td>
+                    <td className="px-3 py-2.5"><OrigineCanalBadge canal={c.origineCanal} detail={origineDetail(c)} className="max-w-40" /></td>
                     <td className="px-3 py-2.5 font-medium text-foreground">
                       {c.encaissement !== null ? currencyFmt(c.encaissement) : "—"}
                     </td>

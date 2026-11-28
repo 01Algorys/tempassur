@@ -55,7 +55,7 @@
     "openMenu": "Ouvrir le menu"
   },
   "cookieConsent": {
-    "description": "Nous utilisons des cookies pour mesurer l'audience du site et améliorer votre expérience. Vous pouvez accepter ou refuser ces cookies non essentiels.",
+    "description": "Nous utilisons des cookies pour mesurer l'audience du site, savoir d'où viennent nos visiteurs et améliorer votre expérience. Vous pouvez accepter ou refuser ces cookies non essentiels.",
     "learnMore": "En savoir plus",
     "accept": "Accepter",
     "reject": "Refuser"
@@ -1823,7 +1823,7 @@
         },
         {
           "title": "2. Données collectées",
-          "body": "Devis et souscription : identité, coordonnées, date de naissance, informations du permis de conduire, informations du véhicule, antécédents déclarés (sinistres, résiliation, condamnations, malus). Paiement : les données bancaires sont traitées directement par notre prestataire de paiement sécurisé ; TempAssur ne les stocke jamais. Formulaires de contact : les données saisies, votre adresse IP et l'agent utilisateur de votre navigateur (prévention de la fraude et des messages indésirables). Navigation : cookies et mesure d'audience (voir §7)."
+          "body": "Devis et souscription : identité, coordonnées, date de naissance, informations du permis de conduire, informations du véhicule, antécédents déclarés (sinistres, résiliation, condamnations, malus). Paiement : les données bancaires sont traitées directement par notre prestataire de paiement sécurisé ; TempAssur ne les stocke jamais. Formulaires de contact : les données saisies, votre adresse IP et l'agent utilisateur de votre navigateur (prévention de la fraude et des messages indésirables). Navigation : cookies, mesure d'audience et origine de la visite (voir §7)."
         },
         {
           "title": "3. Finalités et bases légales",
@@ -1844,7 +1844,7 @@
         {
           "title": "7. Cookies",
           "id": "cookies",
-          "body": "Lors de votre première visite, un bandeau vous permet d'accepter ou de refuser les cookies par catégorie : cookies nécessaires au fonctionnement du site, mesure d'audience, marketing. Durée de vie maximale : 13 mois. Vous pouvez modifier vos choix à tout moment via le lien « Gérer mes cookies » en bas de page."
+          "body": "Lors de votre première visite, un bandeau vous permet d'accepter ou de refuser les cookies par catégorie : cookies nécessaires au fonctionnement du site, mesure d'audience, marketing. Durée de vie maximale : 13 mois. Vous pouvez modifier vos choix à tout moment via le lien « Gérer mes cookies » en bas de page. Origine de votre visite : à votre arrivée, le site relève la page d'où vous venez, les paramètres de campagne présents dans le lien (UTM), l'éventuel identifiant de clic publicitaire (Google, Meta) et la première page consultée, afin de mesurer l'efficacité de nos campagnes. Si vous souscrivez, ces informations sont jointes à votre dossier et conservées avec lui. Elles ne sont enregistrées dans votre navigateur (30 jours au maximum) que si vous acceptez les cookies ; si vous les refusez, elles ne servent que pendant la visite en cours et rien n'est enregistré dans votre navigateur."
         },
         {
           "title": "8. Sécurité",

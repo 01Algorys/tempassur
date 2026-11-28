@@ -19,6 +19,7 @@ const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATIO
 
 import "../globals.css"
 import SiteStats from "@/components/SiteStats"
+import WebOriginCapture from "@/components/WebOriginCapture"
 
 const fontSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -152,6 +153,8 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
         <SpeedInsights />
         {/* Mesure d'audience sans cookie (panneau admin › Statistiques web). */}
         <SiteStats />
+        {/* Origine web de la visite (référent, UTM, clic publicitaire), transmise au CRM à la souscription. */}
+        <WebOriginCapture />
       </body>
     </html>
   )
