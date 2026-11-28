@@ -14,6 +14,7 @@ import {
 } from "@/lib/admin/categories"
 import { DEVIS_PIPELINE_LABELS, currencyFmt, dateFmt, dateTimeFmt } from "@/lib/admin/labels"
 import type { ContratRecord, DevisRecord } from "@/lib/admin/crm-types"
+import { brancheLabel, distributeurLabel, produitsLabels } from "@/lib/admin/branches"
 
 const money = (v: number | null | undefined) => (v === null || v === undefined ? "—" : currencyFmt(v))
 const dash = (v: unknown) => (v === null || v === undefined || v === "" ? "—" : String(v))
@@ -54,9 +55,14 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
           <DetailSectionLabel>Général</DetailSectionLabel>
           <DetailField label="Numéro" value={dash(record.numero)} />
           {contrat ? <DetailField label="N° de demande" value={dash(contrat.numeroDemande)} /> : null}
-          <DetailField label="Catégorie" value={categorie ? CATEGORIE_LABELS[categorie] : "—"} />
+          {record.branche ? (
+            <DetailField label="Branche" value={brancheLabel(record.branche, record.brancheAutre)} />
+          ) : (
+            // Dossier antérieur aux branches : son ancienne catégorie reste affichée telle quelle.
+            <DetailField label="Catégorie" value={categorie ? CATEGORIE_LABELS[categorie] : "—"} />
+          )}
           <DetailField
-            label={categorie ? CATEGORIES[categorie].sousCategorieLabel : "Sous-catégorie"}
+            label={categorie === "TEMPASSUR" || !record.branche ? (categorie ? CATEGORIES[categorie].sousCategorieLabel : "Sous-catégorie") : "Type de dossier"}
             value={sousCategorieLabel(categorie, record.sousCategorie) || "—"}
           />
           {devis ? (
@@ -64,8 +70,9 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
           ) : (
             <DetailField label="Statut" value={contrat?.statutRef?.nom ?? "—"} />
           )}
-          <DetailField label="Produit" value={(devis ? devis.produit?.nom : contrat?.produitRef?.nom) ?? "—"} />
-          <DetailField label="Distributeur" value={record.distributeur?.nom ?? "—"} />
+          <DetailField label={produitsLabels(record).length > 1 ? "Produits" : "Produit"} value={produitsLabels(record).join("\n") || "—"} />
+          <DetailField label="Produit distributeur" value={dash(record.produitDistributeur)} />
+          <DetailField label="Distributeur" value={distributeurLabel(record) || "—"} />
           <DetailField label="Site d'origine" value={<SiteBadge site={record.siteOrigine} />} />
           {devis ? (
             <>
