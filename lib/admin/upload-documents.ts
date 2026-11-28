@@ -42,3 +42,34 @@ export async function uploadAdminDocuments(formData: FormData): Promise<Response
     throw err instanceof Error ? new Error(`Échec de l'envoi du document : ${err.message}`) : err
   }
 }
+
+// Dépôt d'un document ou d'un audio sur la fiche d'un partenaire : même principe (envoi direct au
+// CRM avec un jeton de 10 minutes, repli sur le proxy pour les petits fichiers).
+export async function uploadPartenaireFichiers(partenaireId: string, formData: FormData): Promise<Response> {
+  const files = formData.getAll("file").filter((f): f is File => f instanceof File)
+  const tooBig = oversizedFiles(files)
+  if (tooBig.length > 0) throw new Error(oversizedMessage(tooBig))
+  const total = files.reduce((sum, f) => sum + f.size, 0)
+
+  const viaProxy = () => fetch(`/api/admin/crm/partenaires/${partenaireId}/fichiers`, { method: "POST", body: formData })
+
+  let session: { url: string; token: string } | null = null
+  try {
+    const res = await fetch("/api/admin/upload-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ partenaireId }),
+    })
+    if (res.ok) session = await res.json()
+  } catch {
+    session = null
+  }
+  if (!session) return viaProxy()
+
+  try {
+    return await fetch(session.url, { method: "POST", headers: { Authorization: `Bearer ${session.token}` }, body: formData })
+  } catch (err) {
+    if (total <= PROXY_MAX_BYTES) return viaProxy()
+    throw err instanceof Error ? new Error(`Échec de l'envoi du fichier : ${err.message}`) : err
+  }
+}
