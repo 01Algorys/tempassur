@@ -22,6 +22,8 @@ const ALLOWED_PREFIXES = [
   "clients",
   "factures",
   "taches",
+  // Section Partenaires (fiches des distributeurs).
+  "partenaires",
   "sauvegardes",
   // Statistiques de fréquentation des sites (lecture seule : GET /api/analytics/summary).
   "analytics",

@@ -13,9 +13,14 @@ import { crmUploadBaseUrl } from "@/lib/crm"
 const SALT = "wn-conseil-api-token"
 const UPLOAD_SESSION_SECONDS = 10 * 60
 
-export async function POST() {
+export async function POST(req: Request) {
   const session = await getAdminSession()
-  if (!session || !hasPermission(await getAdminAccess(), "documents", "clients", "devis", "contrats")) {
+  const access = await getAdminAccess()
+  // Corps optionnel { partenaireId } : dépôt d'un fichier sur la fiche d'un partenaire.
+  const body = (await req.json().catch(() => null)) as { partenaireId?: unknown } | null
+  const partenaireId = typeof body?.partenaireId === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(body.partenaireId) ? body.partenaireId : null
+  const allowed = partenaireId ? hasPermission(access, "partenaires") : hasPermission(access, "documents", "clients", "devis", "contrats")
+  if (!session || !allowed) {
     return NextResponse.json({ message: "Non autorisé." }, { status: 401 })
   }
   const secret = process.env.AUTH_SECRET
@@ -37,7 +42,7 @@ export async function POST() {
   })
 
   return NextResponse.json(
-    { url: `${crmUploadBaseUrl()}/api/documents`, token },
+    { url: partenaireId ? `${crmUploadBaseUrl()}/api/partenaires/${partenaireId}/fichiers` : `${crmUploadBaseUrl()}/api/documents`, token },
     { headers: { "Cache-Control": "no-store" } }
   )
 }

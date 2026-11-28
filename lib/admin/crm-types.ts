@@ -251,3 +251,45 @@ export function proxiedFileUrl(url: string, downloadName?: string): string {
   const query = downloadName ? `?download=${encodeURIComponent(downloadName)}` : ""
   return `/api/admin/files/${rest}${query}`
 }
+
+// --- Partenaires (distributeurs) ---------------------------------------------------
+
+export interface PartenaireContactRecord {
+  id: string
+  nom: string
+  role: string | null
+  telephone: string | null
+  email: string | null
+}
+
+export interface PartenaireFichierRecord {
+  id: string
+  genre: "DOCUMENT" | "AUDIO"
+  nom: string
+  url: string
+  typeMime: string | null
+  taille: number | null
+  note: string | null
+  source: string
+  dateAppel: string | null
+  ajouteParNom: string | null
+  createdAt: string
+}
+
+export interface PartenaireRecord {
+  id: string
+  distributeurId: string
+  distributeur: { id: string; nom: string; actif: boolean }
+  commissionnement: string | null
+  accords: string | null
+  notes: string | null
+  // Les identifiants ne sont jamais dans la fiche : seulement s'ils sont renseignés.
+  extranet: { url: string | null; identifiantRenseigne: boolean; motDePasseRenseigne: boolean }
+  contacts?: PartenaireContactRecord[]
+  fichiers?: PartenaireFichierRecord[]
+  _count?: { contacts: number; fichiers: number }
+  nbContrats?: number
+  nbDevis?: number
+  createdAt: string
+  updatedAt: string
+}
