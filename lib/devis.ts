@@ -4,14 +4,13 @@ interface CreateClientParams {
   values: SubscriptionFormValues
 }
 
-// Téléphones/emails en plus du mobile et de l'email principal (fixe inclus),
-// lignes vides ignorées.
+// Coordonnées en plus du mobile et de l'email principal, lignes vides ignorées. Le fixe part dans
+// son propre champ (étiqueté côté CRM) ; les numéros supplémentaires restent dans `telephones`.
 export function extraContacts(values: SubscriptionFormValues) {
-  const telephones = [values.telephoneFixe, ...values.telephonesSupplementaires.map((t) => t.value)]
-    .map((v) => v?.trim())
-    .filter((v): v is string => !!v)
+  const telephoneFixe = values.telephoneFixe?.trim() || undefined
+  const telephones = values.telephonesSupplementaires.map((t) => t.value.trim()).filter(Boolean)
   const emails = values.emailsSupplementaires.map((e) => e.value.trim()).filter(Boolean)
-  return { telephones, emails }
+  return { telephoneFixe, telephones, emails }
 }
 
 export interface CreateClientResult {

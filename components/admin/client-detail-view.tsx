@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { DetailField, DetailSectionLabel } from "@/components/admin/detail-field"
+import { ClientPhoneFields } from "@/components/admin/client-phones"
 import { LinkClientDialog } from "@/components/admin/link-client-dialog"
 import { DossierDetails } from "@/components/admin/dossier-details"
 import { ConfirmDialog, ensureOk } from "@/components/admin/confirm-dialog"
@@ -24,7 +25,7 @@ import { CATEGORIE_LABELS, CATEGORIE_OPTIONS, sousCategorieLabel, type Categorie
 import { DEVIS_PIPELINE_LABELS, DEVIS_PIPELINE_BADGE, currencyFmt, dateFmt, dateTimeFmt } from "@/lib/admin/labels"
 import {
   allEmails,
-  allPhones, labeledPhones,
+  allPhones,
   clientFullName,
   proxiedFileUrl,
   type ClientRecord,
@@ -68,7 +69,7 @@ function ClientInfo({ client }: { client: ClientRecord }) {
       <DetailField label="Nationalité" value={d(client.nationalite)} />
       <DetailField label="VIP" value={client.isVip ? "Oui" : "Non"} />
       <DetailSectionLabel>Coordonnées</DetailSectionLabel>
-      <DetailField label="Téléphones" value={labeledPhones(client).join("\n") || "—"} />
+      <ClientPhoneFields client={client} />
       <DetailField label="Emails" value={allEmails(client).join("\n") || "—"} />
       <DetailField label="Adresse" value={[client.adresse, client.codePostal, client.ville].filter(Boolean).join(", ") || "—"} full />
       <DetailField label="Pays" value={d(client.pays)} />

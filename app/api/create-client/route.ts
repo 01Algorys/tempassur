@@ -8,6 +8,7 @@ interface CreateClientBody {
   civilite?: string
   email: string
   telephoneMobile?: string
+  telephoneFixe?: string
   telephones?: string[]
   emails?: string[]
   adresse?: string
@@ -44,6 +45,8 @@ export async function POST(req: NextRequest) {
       prenom,
       civilite: body.civilite,
       telephone: body.telephoneMobile,
+      telephoneMobile: body.telephoneMobile,
+      telephoneFixe: body.telephoneFixe,
       telephones: body.telephones,
       email,
       emails: body.emails,

@@ -11,7 +11,7 @@ import { siteLabel } from "@/lib/admin/sites"
 import { conformiteLabel } from "@/lib/admin/conformite"
 import {
   allEmails,
-  allPhones,
+  phoneLines,
   clientFullName,
   type ClientRecord,
   type ContratRecord,
@@ -56,7 +56,14 @@ export function clientColumns<T>(get: (row: T) => ClientRecord | null | undefine
     c("raisonSociale", "Raison sociale", (x) => x.raisonSociale),
     c("siret", "SIRET", (x) => x.siret),
     c("secteurActivite", "Secteur d'activité", (x) => x.secteurActivite),
-    c("telephones", "Téléphones", (x) => allPhones(x).join(" / ")),
+    c("telephonePortable", "Téléphone portable", (x) => phoneLines(x).find((l) => l.label === "Téléphone portable")?.value ?? ""),
+    c("telephoneFixe", "Téléphone fixe", (x) => phoneLines(x).find((l) => l.label === "Téléphone fixe")?.value ?? ""),
+    c("telephonesAutres", "Autres téléphones", (x) =>
+      phoneLines(x)
+        .filter((l) => l.label === "Autre téléphone" || l.label === "Téléphone")
+        .map((l) => l.value)
+        .join(" / ")
+    ),
     c("emails", "Emails", (x) => allEmails(x).join(" / ")),
     c("adresse", "Adresse", (x) => x.adresse),
     c("codePostal", "Code postal", (x) => x.codePostal),
