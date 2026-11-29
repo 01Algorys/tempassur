@@ -51,7 +51,7 @@
     }
   },
   "cookieConsent": {
-    "description": "Utilizamos cookies para medir el tráfico del sitio y mejorar su experiencia. Puede aceptar o rechazar estas cookies no esenciales.",
+    "description": "Utilizamos cookies para medir el tráfico del sitio, saber de dónde vienen nuestros visitantes y mejorar su experiencia. Puede aceptar o rechazar estas cookies no esenciales.",
     "learnMore": "Saber más",
     "accept": "Aceptar",
     "reject": "Rechazar"
@@ -1735,7 +1735,7 @@
         },
         {
           "title": "2. Datos recopilados",
-          "body": "Presupuesto y contratación: identidad, datos de contacto, fecha de nacimiento, información del permiso de conducción, información del vehículo, antecedentes declarados (siniestros, resolución de contrato, condenas, malus). Pago: los datos bancarios son tratados directamente por nuestro proveedor de pago seguro; TempAssur nunca los almacena. Formularios de contacto: los datos introducidos, su dirección IP y el user-agent de su navegador (prevención del fraude y de los mensajes no deseados). Navegación: cookies y medición de audiencia (véase el §7)."
+          "body": "Presupuesto y contratación: identidad, datos de contacto, fecha de nacimiento, información del permiso de conducción, información del vehículo, antecedentes declarados (siniestros, resolución de contrato, condenas, malus). Pago: los datos bancarios son tratados directamente por nuestro proveedor de pago seguro; TempAssur nunca los almacena. Formularios de contacto: los datos introducidos, su dirección IP y el user-agent de su navegador (prevención del fraude y de los mensajes no deseados). Navegación: cookies, medición de audiencia y origen de la visita (véase el §7)."
         },
         {
           "title": "3. Finalidades y bases legales",
@@ -1756,7 +1756,7 @@
         {
           "title": "7. Cookies",
           "id": "cookies",
-          "body": "En su primera visita, un banner le permite aceptar o rechazar las cookies por categoría: cookies necesarias para el funcionamiento del sitio, medición de audiencia, marketing. Duración máxima: 13 meses. Puede modificar sus opciones en cualquier momento a través del enlace «Gestionar mis cookies» al pie de página."
+          "body": "En su primera visita, un banner le permite aceptar o rechazar las cookies por categoría: cookies necesarias para el funcionamiento del sitio, medición de audiencia, marketing. Duración máxima: 13 meses. Puede modificar sus opciones en cualquier momento a través del enlace «Gestionar mis cookies» al pie de página. Origen de su visita: a su llegada, el sitio registra la página de la que procede, los parámetros de campaña presentes en el enlace (UTM), el eventual identificador de clic publicitario (Google, Meta) y la primera página consultada, con el fin de medir la eficacia de nuestras campañas. Si contrata un seguro, esta información se adjunta a su expediente y se conserva con él. Solo se guarda en su navegador (30 días como máximo) si acepta las cookies; si las rechaza, solo se utiliza durante la visita en curso y no se guarda nada en su navegador."
         },
         {
           "title": "8. Seguridad",

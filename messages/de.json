@@ -51,7 +51,7 @@
     }
   },
   "cookieConsent": {
-    "description": "Wir verwenden Cookies, um den Website-Traffic zu messen und Ihr Erlebnis zu verbessern. Sie können diese nicht wesentlichen Cookies akzeptieren oder ablehnen.",
+    "description": "Wir verwenden Cookies, um den Website-Traffic zu messen, zu verstehen, woher unsere Besucher kommen, und Ihr Erlebnis zu verbessern. Sie können diese nicht wesentlichen Cookies akzeptieren oder ablehnen.",
     "learnMore": "Mehr erfahren",
     "accept": "Akzeptieren",
     "reject": "Ablehnen"
@@ -1737,7 +1737,7 @@
         },
         {
           "title": "2. Erhobene Daten",
-          "body": "Angebot und Abschluss: Identität, Kontaktdaten, Geburtsdatum, Führerscheinangaben, Fahrzeugangaben, erklärte Vorgeschichte (Schadensfälle, Kündigung, Verurteilungen, Malus). Zahlung: Die Bankdaten werden direkt von unserem sicheren Zahlungsdienstleister verarbeitet; TempAssur speichert sie niemals. Kontaktformulare: die eingegebenen Daten, Ihre IP-Adresse und der User-Agent Ihres Browsers (Betrugs- und Spam-Prävention). Navigation: Cookies und Reichweitenmessung (siehe §7)."
+          "body": "Angebot und Abschluss: Identität, Kontaktdaten, Geburtsdatum, Führerscheinangaben, Fahrzeugangaben, erklärte Vorgeschichte (Schadensfälle, Kündigung, Verurteilungen, Malus). Zahlung: Die Bankdaten werden direkt von unserem sicheren Zahlungsdienstleister verarbeitet; TempAssur speichert sie niemals. Kontaktformulare: die eingegebenen Daten, Ihre IP-Adresse und der User-Agent Ihres Browsers (Betrugs- und Spam-Prävention). Navigation: Cookies, Reichweitenmessung und Herkunft des Besuchs (siehe §7)."
         },
         {
           "title": "3. Zwecke und Rechtsgrundlagen",
@@ -1758,7 +1758,7 @@
         {
           "title": "7. Cookies",
           "id": "cookies",
-          "body": "Bei Ihrem ersten Besuch können Sie über ein Banner Cookies nach Kategorie akzeptieren oder ablehnen: für den Betrieb der Website notwendige Cookies, Reichweitenmessung, Marketing. Maximale Lebensdauer: 13 Monate. Sie können Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen verwalten“ am Seitenende ändern."
+          "body": "Bei Ihrem ersten Besuch können Sie über ein Banner Cookies nach Kategorie akzeptieren oder ablehnen: für den Betrieb der Website notwendige Cookies, Reichweitenmessung, Marketing. Maximale Lebensdauer: 13 Monate. Sie können Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen verwalten“ am Seitenende ändern. Herkunft Ihres Besuchs: Bei Ihrer Ankunft erfasst die Website die Seite, von der Sie kommen, die im Link enthaltenen Kampagnenparameter (UTM), eine etwaige Werbeklick-Kennung (Google, Meta) und die erste aufgerufene Seite, um die Wirksamkeit unserer Kampagnen zu messen. Wenn Sie einen Vertrag abschließen, werden diese Angaben Ihrer Akte beigefügt und mit ihr aufbewahrt. Sie werden nur dann in Ihrem Browser gespeichert (höchstens 30 Tage), wenn Sie Cookies akzeptieren; lehnen Sie diese ab, werden sie nur während des laufenden Besuchs verwendet und es wird nichts in Ihrem Browser gespeichert."
         },
         {
           "title": "8. Sicherheit",

@@ -51,7 +51,7 @@
     }
   },
   "cookieConsent": {
-    "description": "We use cookies to measure site traffic and improve your experience. You can accept or reject these non-essential cookies.",
+    "description": "We use cookies to measure site traffic, understand where our visitors come from and improve your experience. You can accept or reject these non-essential cookies.",
     "learnMore": "Learn more",
     "accept": "Accept",
     "reject": "Reject"
@@ -1734,7 +1734,7 @@
         },
         {
           "title": "2. Data collected",
-          "body": "Quotes and subscription: identity, contact details, date of birth, driving licence information, vehicle information, declared history (claims, cancellation, convictions, no-claims malus). Payment: banking data is processed directly by our secure payment provider; TempAssur never stores it. Contact forms: the data entered, your IP address and your browser's user agent (fraud and spam prevention). Browsing: cookies and audience measurement (see §7)."
+          "body": "Quotes and subscription: identity, contact details, date of birth, driving licence information, vehicle information, declared history (claims, cancellation, convictions, no-claims malus). Payment: banking data is processed directly by our secure payment provider; TempAssur never stores it. Contact forms: the data entered, your IP address and your browser's user agent (fraud and spam prevention). Browsing: cookies, audience measurement and origin of the visit (see §7)."
         },
         {
           "title": "3. Purposes and legal bases",
@@ -1755,7 +1755,7 @@
         {
           "title": "7. Cookies",
           "id": "cookies",
-          "body": "On your first visit, a banner lets you accept or refuse cookies by category: cookies necessary for the site to function, audience measurement, marketing. Maximum lifespan: 13 months. You can change your choices at any time via the \"Manage my cookies\" link at the bottom of the page."
+          "body": "On your first visit, a banner lets you accept or refuse cookies by category: cookies necessary for the site to function, audience measurement, marketing. Maximum lifespan: 13 months. You can change your choices at any time via the \"Manage my cookies\" link at the bottom of the page. Origin of your visit: when you arrive, the site notes the page you came from, the campaign parameters in the link (UTM), any advertising click identifier (Google, Meta) and the first page viewed, in order to measure the effectiveness of our campaigns. If you take out a policy, this information is attached to your file and kept with it. It is stored in your browser (for 30 days at most) only if you accept cookies; if you refuse them, it is used only during the current visit and nothing is stored in your browser."
         },
         {
           "title": "8. Security",

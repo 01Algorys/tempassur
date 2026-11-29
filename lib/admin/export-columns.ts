@@ -8,6 +8,7 @@ import {
 } from "@/lib/admin/categories"
 import { DEVIS_PIPELINE_LABELS } from "@/lib/admin/labels"
 import { siteLabel, sourceAffiche } from "@/lib/admin/sites"
+import { ORIGINE_WEB_FIELDS, origineCanalLabel } from "@/lib/admin/origine-web"
 import { conformiteLabel } from "@/lib/admin/conformite"
 import {
   allEmails,
@@ -122,6 +123,20 @@ function financeColumns<T extends DevisRecord | ContratRecord>(): ExportColumn<T
   ]
 }
 
+// Origine web captée par le site : canal déduit, puis les valeurs brutes.
+function origineWebColumns<T extends DevisRecord | ContratRecord>(): ExportColumn<T>[] {
+  return [
+    { key: "origineCanal", label: "Canal", group: "Origine web", value: (r) => origineCanalLabel(r.origineCanal) },
+    ...ORIGINE_WEB_FIELDS.map((f) => ({
+      key: `origineWeb.${f.key}`,
+      label: f.label,
+      group: "Origine web",
+      value: (r: T) => r.origineWeb?.[f.key] ?? "",
+    })),
+    { key: "origineWeb.capturedAt", label: "Origine captée le", group: "Origine web", value: (r) => dateTime(r.origineWeb?.capturedAt) },
+  ]
+}
+
 function categorieColumns<T extends DevisRecord | ContratRecord>(): ExportColumn<T>[] {
   return [
     { key: "branche", label: "Branche", group: "Général", value: (r) => brancheLabel(r.branche, r.brancheAutre) },
@@ -148,6 +163,7 @@ export function devisColumns(rows: DevisRecord[]): ExportColumn<DevisRecord>[] {
     { key: "createdAt", label: "Créé le", group: "Général", value: (r) => dateTime(r.dateCreation ?? r.createdAt) },
     { key: "updatedAt", label: "Mis à jour le", group: "Général", value: (r) => dateTime(r.updatedAt) },
     ...financeColumns<DevisRecord>(),
+    ...origineWebColumns<DevisRecord>(),
     ...detailColumns(rows),
     { key: "besoinsExprimes", label: "Besoins exprimés (ancien format)", group: "Détails", value: (r) => r.besoinsExprimes ?? "" },
     ...clientColumns<DevisRecord>((r) => r.client),
@@ -178,6 +194,7 @@ export function contratColumns(rows: ContratRecord[]): ExportColumn<ContratRecor
     { key: "createdAt", label: "Créé le", group: "Dates", value: (r) => dateTime(r.createdAt) },
     { key: "updatedAt", label: "Mis à jour le", group: "Dates", value: (r) => dateTime(r.updatedAt) },
     ...financeColumns<ContratRecord>(),
+    ...origineWebColumns<ContratRecord>(),
     ...detailColumns(rows),
     { key: "besoinsExprimes", label: "Besoins exprimés (ancien format)", group: "Détails", value: (r) => r.besoinsExprimes ?? "" },
     ...clientColumns<ContratRecord>((r) => r.client),

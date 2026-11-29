@@ -39,6 +39,8 @@ interface CrmDevisPayload {
   categorie?: "TEMPASSUR"
   sousCategorie?: string
   details?: Record<string, unknown>
+  // Origine web de la visite (lib/web-origin.ts) ; le CRM en déduit le canal.
+  origineWeb?: Record<string, unknown>
 }
 
 interface CrmDevis {

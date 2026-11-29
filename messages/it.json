@@ -51,7 +51,7 @@
     }
   },
   "cookieConsent": {
-    "description": "Utilizziamo i cookie per misurare il traffico del sito e migliorare la tua esperienza. Puoi accettare o rifiutare questi cookie non essenziali.",
+    "description": "Utilizziamo i cookie per misurare il traffico del sito, capire da dove arrivano i nostri visitatori e migliorare la tua esperienza. Puoi accettare o rifiutare questi cookie non essenziali.",
     "learnMore": "Scopri di più",
     "accept": "Accetta",
     "reject": "Rifiuta"
@@ -1737,7 +1737,7 @@
         },
         {
           "title": "2. Dati raccolti",
-          "body": "Preventivo e sottoscrizione: identità, recapiti, data di nascita, informazioni sulla patente di guida, informazioni sul veicolo, precedenti dichiarati (sinistri, disdetta, condanne, malus). Pagamento: i dati bancari sono trattati direttamente dal nostro fornitore di pagamento sicuro; TempAssur non li conserva mai. Moduli di contatto: i dati inseriti, il tuo indirizzo IP e lo user agent del tuo browser (prevenzione delle frodi e dei messaggi indesiderati). Navigazione: cookie e misurazione dell'audience (vedi §7)."
+          "body": "Preventivo e sottoscrizione: identità, recapiti, data di nascita, informazioni sulla patente di guida, informazioni sul veicolo, precedenti dichiarati (sinistri, disdetta, condanne, malus). Pagamento: i dati bancari sono trattati direttamente dal nostro fornitore di pagamento sicuro; TempAssur non li conserva mai. Moduli di contatto: i dati inseriti, il tuo indirizzo IP e lo user agent del tuo browser (prevenzione delle frodi e dei messaggi indesiderati). Navigazione: cookie, misurazione dell'audience e origine della visita (vedi §7)."
         },
         {
           "title": "3. Finalità e basi giuridiche",
@@ -1758,7 +1758,7 @@
         {
           "title": "7. Cookie",
           "id": "cookies",
-          "body": "Alla tua prima visita, un banner ti permette di accettare o rifiutare i cookie per categoria: cookie necessari al funzionamento del sito, misurazione dell'audience, marketing. Durata massima: 13 mesi. Puoi modificare le tue scelte in qualsiasi momento tramite il link «Gestisci i miei cookie» in fondo alla pagina."
+          "body": "Alla tua prima visita, un banner ti permette di accettare o rifiutare i cookie per categoria: cookie necessari al funzionamento del sito, misurazione dell'audience, marketing. Durata massima: 13 mesi. Puoi modificare le tue scelte in qualsiasi momento tramite il link «Gestisci i miei cookie» in fondo alla pagina. Origine della tua visita: al tuo arrivo, il sito rileva la pagina da cui provieni, i parametri di campagna presenti nel link (UTM), l'eventuale identificativo di clic pubblicitario (Google, Meta) e la prima pagina consultata, per misurare l'efficacia delle nostre campagne. Se sottoscrivi una polizza, queste informazioni vengono allegate alla tua pratica e conservate con essa. Sono salvate nel tuo browser (al massimo 30 giorni) solo se accetti i cookie; se li rifiuti, sono utilizzate solo durante la visita in corso e nulla viene salvato nel tuo browser."
         },
         {
           "title": "8. Sicurezza",

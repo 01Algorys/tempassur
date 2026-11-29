@@ -8,8 +8,18 @@ export function getStoredCookieConsent(): CookieConsentValue | null {
   return value === "granted" || value === "denied" ? value : null
 }
 
+// Prévient le reste de la page quand le visiteur accepte ou refuse les cookies (même onglet),
+// pour que ce qui dépend de ce choix s'y conforme tout de suite (voir lib/web-origin.ts).
+const CHANGE_EVENT = "tempassur:cookie-consent:change"
+
 export function setStoredCookieConsent(value: CookieConsentValue) {
   window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, value)
+  window.dispatchEvent(new Event(CHANGE_EVENT))
+}
+
+export function onCookieConsentChange(handler: () => void) {
+  window.addEventListener(CHANGE_EVENT, handler)
+  return () => window.removeEventListener(CHANGE_EVENT, handler)
 }
 
 // Injects the GTM snippet on demand, once consent has been granted — GTM must

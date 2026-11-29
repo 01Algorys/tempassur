@@ -51,7 +51,7 @@
     }
   },
   "cookieConsent": {
-    "description": "Folosim cookie-uri pentru a măsura traficul site-ului și a îmbunătăți experiența dumneavoastră. Puteți accepta sau refuza aceste cookie-uri neesențiale.",
+    "description": "Folosim cookie-uri pentru a măsura traficul site-ului, a înțelege de unde vin vizitatorii noștri și a îmbunătăți experiența dumneavoastră. Puteți accepta sau refuza aceste cookie-uri neesențiale.",
     "learnMore": "Aflați mai multe",
     "accept": "Acceptați",
     "reject": "Refuzați"
@@ -1734,7 +1734,7 @@
         },
         {
           "title": "2. Date colectate",
-          "body": "Ofertă și subscriere: identitate, date de contact, data nașterii, informații privind permisul de conducere, informații despre vehicul, antecedente declarate (daune, reziliere, condamnări, malus). Plată: datele bancare sunt prelucrate direct de furnizorul nostru de plăți securizate; TempAssur nu le stochează niciodată. Formulare de contact: datele introduse, adresa dvs. IP și agentul utilizator al browserului dvs. (prevenirea fraudei și a mesajelor nedorite). Navigare: cookie-uri și măsurarea audienței (vezi §7)."
+          "body": "Ofertă și subscriere: identitate, date de contact, data nașterii, informații privind permisul de conducere, informații despre vehicul, antecedente declarate (daune, reziliere, condamnări, malus). Plată: datele bancare sunt prelucrate direct de furnizorul nostru de plăți securizate; TempAssur nu le stochează niciodată. Formulare de contact: datele introduse, adresa dvs. IP și agentul utilizator al browserului dvs. (prevenirea fraudei și a mesajelor nedorite). Navigare: cookie-uri, măsurarea audienței și originea vizitei (vezi §7)."
         },
         {
           "title": "3. Scopuri și temeiuri juridice",
@@ -1755,7 +1755,7 @@
         {
           "title": "7. Cookie-uri",
           "id": "cookies",
-          "body": "La prima dvs. vizită, un banner vă permite să acceptați sau să refuzați cookie-urile pe categorii: cookie-uri necesare funcționării site-ului, măsurarea audienței, marketing. Durata de viață maximă: 13 luni. Vă puteți modifica alegerile în orice moment prin linkul „Gestionează cookie-urile” din josul paginii."
+          "body": "La prima dvs. vizită, un banner vă permite să acceptați sau să refuzați cookie-urile pe categorii: cookie-uri necesare funcționării site-ului, măsurarea audienței, marketing. Durata de viață maximă: 13 luni. Vă puteți modifica alegerile în orice moment prin linkul „Gestionează cookie-urile” din josul paginii. Originea vizitei dvs.: la sosire, site-ul reține pagina de pe care veniți, parametrii de campanie prezenți în link (UTM), eventualul identificator de clic publicitar (Google, Meta) și prima pagină consultată, pentru a măsura eficiența campaniilor noastre. Dacă încheiați o asigurare, aceste informații sunt atașate dosarului dvs. și păstrate împreună cu acesta. Ele sunt stocate în browserul dvs. (cel mult 30 de zile) numai dacă acceptați cookie-urile; dacă le refuzați, sunt folosite doar pe durata vizitei curente și nimic nu este stocat în browserul dvs."
         },
         {
           "title": "8. Securitate",

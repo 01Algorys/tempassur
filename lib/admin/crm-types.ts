@@ -1,6 +1,8 @@
 // Formes des enregistrements renvoyés par wn-conseil-api (voir son schema.prisma).
 // Seuls les champs utilisés par le panel sont typés précisément.
 
+import type { OrigineWeb } from "@/lib/admin/origine-web"
+
 export interface Reference {
   id: string
   nom: string
@@ -71,6 +73,9 @@ interface DossierCommon {
   siteOrigine?: string | null
   // Précision libre quand la source est « Autre ».
   sourceAutre?: string | null
+  // Origine web captée par le site à la souscription (lecture seule) — voir lib/admin/origine-web.ts.
+  origineCanal?: string | null
+  origineWeb?: OrigineWeb | null
   natureRemuneration: string | null
   encaissement: number | null
   prime: number | null
