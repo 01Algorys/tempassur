@@ -132,7 +132,10 @@ function initialState(kind: Kind, record?: Dossier | null, defaultClient?: Clien
 // (client, statut, dates, montants, détails, note…) sauf son numéro, attribué à
 // nouveau à l'enregistrement. Il est créé sans aucun lien avec l'original.
 function duplicateState(kind: Kind, source: Dossier): FormState {
-  return { ...initialState(kind, source), numero: "" }
+  const state = initialState(kind, source)
+  // Copie d'un devis gagné : elle repart de « Nouveau », sinon l'enregistrer créerait un contrat.
+  const statut = kind === "devis" && state.statut === "GAGNE" ? "NOUVEAU" : state.statut
+  return { ...state, statut, numero: "" }
 }
 
 function RefSelect({ value, onChange, options, placeholder = "Aucun" }: { value: string; onChange: (v: string) => void; options: Reference[]; placeholder?: string }) {
@@ -360,12 +363,19 @@ export function DossierForm({
         body: JSON.stringify(buildPayload(notify)),
       })
       await ensureOk(res, "Échec de l'enregistrement.")
-      const saved = (await res.json()) as Dossier & { notification?: { sent: boolean; reason?: string } | null }
+      const saved = (await res.json()) as Dossier & {
+        notification?: { sent: boolean; reason?: string } | null
+        // Devis enregistré « Gagné / Transformé » : le CRM a créé son contrat.
+        contratCree?: { id: string; numero: string } | null
+        contratErreur?: string | null
+      }
       await uploadAudio(saved)
       if (saved.notification && !saved.notification.sent) {
         window.alert(`Statut enregistré, mais l'email au client n'a pas été envoyé : ${saved.notification.reason ?? ""}`)
       }
-      router.push(retour ?? `${listHref}/${saved.id}`)
+      if (saved.contratErreur) window.alert(saved.contratErreur)
+      // Le contrat vient d'être créé : on l'ouvre pour vérifier ses dates et ses montants.
+      router.push(saved.contratCree ? `/admin-panel/contracts/${saved.contratCree.id}?cree=devis` : retour ?? `${listHref}/${saved.id}`)
       router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Une erreur est survenue.")
@@ -373,6 +383,11 @@ export function DossierForm({
       throw err
     }
   }
+
+  // Devis passé à « Gagné / Transformé » alors qu'il n'a pas encore de contrat : le CRM le crée.
+  const devisRecord = kind === "devis" ? (record as DevisRecord | undefined) : undefined
+  const creeraContrat =
+    kind === "devis" && state.statut === "GAGNE" && !devisRecord?.contratId && devisRecord?.statutPipeline !== "GAGNE"
 
   function handleSubmit(e?: React.FormEvent) {
     e?.preventDefault()
@@ -428,6 +443,11 @@ export function DossierForm({
                     ))}
                   </SelectContent>
                 </Select>
+                {creeraContrat ? (
+                  <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">
+                    Le contrat sera créé à l&apos;enregistrement, avec les informations de ce devis.
+                  </p>
+                ) : null}
               </Field>
             )}
             {kind === "contrat" ? (

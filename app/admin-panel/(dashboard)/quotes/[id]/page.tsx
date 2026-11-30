@@ -14,6 +14,7 @@ import { DossierClientCard } from "@/components/admin/dossier-client-card"
 import { DossierConformiteCard } from "@/components/admin/dossier-conformite-card"
 import { TachesCard } from "@/components/admin/taches-card"
 import { StatutHistorique } from "@/components/admin/statut-historique"
+import { CreerContratButton } from "@/components/admin/creer-contrat-button"
 import { pageAccessDenied } from "@/lib/admin/page-guard"
 
 export const dynamic = "force-dynamic"
@@ -77,6 +78,11 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
           <Link href={`/admin-panel/contracts/${devis.contratId}`} className="underline">
             voir le contrat
           </Link>
+        </div>
+      ) : devis.statutPipeline === "GAGNE" ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
+          <span>Ce devis est gagné mais n&apos;a pas encore de contrat.</span>
+          <CreerContratButton devisId={devis.id} />
         </div>
       ) : null}
 

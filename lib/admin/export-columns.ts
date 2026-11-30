@@ -226,12 +226,20 @@ export function documentColumns(): ExportColumn<DocumentRecord>[] {
   ]
 }
 
+// Mêmes libellés que la liste et la fiche des tâches.
+const TACHE_STATUT_EXPORT: Record<string, string> = {
+  A_TRAITER: "En attente",
+  EN_COURS: "En cours",
+  TRAITE: "Terminée",
+  ANNULE: "Annulée",
+}
+
 export function tacheColumns(): ExportColumn<TacheRecord>[] {
   return [
     { key: "type", label: "Type", group: "Tâche", value: (r) => tacheTypeAffiche(r) },
     { key: "titre", label: "Titre", group: "Tâche", value: (r) => r.titre },
     { key: "description", label: "Note", group: "Tâche", value: (r) => r.description ?? "" },
-    { key: "statut", label: "Statut", group: "Tâche", value: (r) => (r.statut === "TRAITE" ? "Terminée" : r.statut === "ANNULE" ? "Annulée" : "En attente") },
+    { key: "statut", label: "Statut", group: "Tâche", value: (r) => TACHE_STATUT_EXPORT[r.statut] ?? r.statut },
     { key: "echeance", label: "Date", group: "Tâche", value: (r) => dateTime(r.echeance) },
     { key: "contrat", label: "Contrat", group: "Tâche", value: (r) => r.contrat?.numero ?? "" },
     { key: "devis", label: "Devis", group: "Tâche", value: (r) => r.devis?.numero ?? "" },

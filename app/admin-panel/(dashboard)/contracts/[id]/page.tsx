@@ -30,11 +30,18 @@ interface ContratDetail extends ContratRecord {
   devis: { id: string; numero: string | null } | null
 }
 
-export default async function ContractDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ContractDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>
+  searchParams: Promise<{ cree?: string }>
+}) {
   // Rubrique non ouverte pour ce compte : écran d'accès refusé au lieu d'une erreur.
   const denied = await pageAccessDenied()
   if (denied) return denied
   const { id } = await params
+  const { cree } = await searchParams
   const token = await getAdminToken()
   if (!token) return null
 
@@ -86,6 +93,13 @@ export default async function ContractDetailPage({ params }: { params: Promise<{
           <DossierDetailActions kind="contrat" record={contrat} />
         </div>
       </div>
+
+      {cree === "devis" && contrat.devis ? (
+        <div className="rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-400">
+          Contrat créé à partir du devis {contrat.devis.numero ?? ""}. Vérifiez la date d&apos;effet, la durée et les
+          montants, puis complétez-le si besoin.
+        </div>
+      ) : null}
 
       <div className="grid gap-4 lg:grid-cols-3">
         <DossierDetails kind="contrat" record={contrat} />
