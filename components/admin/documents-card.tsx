@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { ConfirmDialog, ensureOk } from "@/components/admin/confirm-dialog"
+import { CloudBackupBadge, CloudBackupSummary } from "@/components/admin/document-cloud-backup"
 import { oversizedFiles, oversizedMessage, uploadAdminDocuments } from "@/lib/admin/upload-documents"
 import { DOCUMENT_STATUS_LABELS, DOCUMENT_STATUS_BADGE, formatFileSize, dateTimeFmt } from "@/lib/admin/labels"
 import { proxiedFileUrl, type DocumentRecord, type Reference } from "@/lib/admin/crm-types"
@@ -257,6 +258,7 @@ function DocumentRow({
             className={DOCUMENT_STATUS_BADGE[doc.statutDocument]}
           />
         )}
+        <CloudBackupBadge doc={doc} />
         <a href={proxiedFileUrl(doc.url, name)} aria-label="Télécharger">
           <Download className="size-4 shrink-0 text-muted-foreground hover:text-foreground" />
         </a>
@@ -314,6 +316,7 @@ export function DocumentsCard({
           <p className="text-sm text-muted-foreground">{audio ? "Aucun enregistrement audio." : "Aucun document déposé."}</p>
         ) : (
           <div className="space-y-2">
+            <CloudBackupSummary documents={shown} />
             {shown.map((doc) => (
               <DocumentRow key={doc.id} doc={doc} onEditNote={() => setEditing(doc)} onDelete={() => setDeleting(doc)} />
             ))}

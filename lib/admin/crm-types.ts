@@ -166,6 +166,11 @@ export interface DocumentRecord {
   contratId: string | null
   devisId: string | null
   typeDocumentId: string | null
+  // Copie de sauvegarde dans Google Cloud : null = pas encore tentée.
+  sauvegardeStatut?: "SAUVEGARDE" | "ECHEC" | "FICHIER_ABSENT" | null
+  sauvegardeChemin?: string | null
+  sauvegardeLe?: string | null
+  sauvegardeErreur?: string | null
   typeDocumentRef?: Reference | null
   client?: ClientRecord | null
   contrat?: { id: string; numero: string; categorie?: string | null } | null
