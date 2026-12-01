@@ -52,6 +52,35 @@ const nextConfig: NextConfig = {
       { source: "/qui-sommes-nous/", destination: "/qui-sommes-nous", permanent: true },
       { source: "/contactez-nous", destination: "/contact", permanent: true },
       { source: "/nos-garanties", destination: "/assurance-temporaire-automobile", permanent: true },
+
+      // Anciens articles WordPress, publiés à la racine : même adresse, désormais sous /blog.
+      ...[
+        "assurance-temporaire-pour-tracteur-agricole",
+        "assurance-temporaire-caravane-remorque-semi",
+        "assurance-temporaire-vs-annuelle",
+        "assurance-automobile-temporaire",
+        "souscrire-assurance-temporaire-plaque-ww",
+        "assurance-temporaire-auto-maghreb-turquie",
+        "suppression-vignette-assurance-temporaire",
+        "assurance-frontiere-temporaire-auto",
+        "garanties-assurance-auto-provisoire",
+        "assurance-provisoire-automobile",
+      ].map((slug) => ({ source: `/${slug}`, destination: `/blog/${slug}`, permanent: true })),
+
+      // Anciennes pages WordPress -> page équivalente de la refonte. Sans ces redirections,
+      // ces adresses (connues de Google et des sites qui les citent) répondaient 404.
+      { source: "/assurance-voiture-temporaire-en-ligne", destination: "/assurance-temporaire-automobile", permanent: true },
+      { source: "/assurance-temporaire-voiture-export", destination: "/assurance-temporaire-automobile", permanent: true },
+      { source: "/assurance-temporaire-poids-lourds", destination: "/assurance-temporaire-poids-lourd", permanent: true },
+      { source: "/assurance-remorques-temporaire", destination: "/assurance-temporaire-remorque", permanent: true },
+      { source: "/assurance", destination: "/", permanent: true },
+      { source: "/faqassurance-auto-temporaire", destination: "/faq", permanent: true },
+      { source: "/conditions-generales-de-vente-cgv", destination: "/cgv", permanent: true },
+      {
+        source: "/politique-de-confidentialite-et-de-cookies",
+        destination: "/politique-de-confidentialite",
+        permanent: true,
+      },
     ]
   },
 };
