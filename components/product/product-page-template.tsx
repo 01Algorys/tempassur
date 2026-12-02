@@ -16,6 +16,7 @@ import { PRODUCT_ROUTES, VEHICLE_TYPES } from "@/lib/constants"
 import { BLOG_ARTICLES } from "@/lib/blog-content"
 import { CAR_DURATION_LINKS, COUNTRY_LANDING_LINKS } from "@/lib/landing-content"
 import { PRODUCT_RELATIONS } from "@/lib/product-content"
+import { PRICING_IN_EFFECT_SINCE, formatContentDate } from "@/lib/content-dates"
 import { breadcrumbJsonLd, localizedUrl } from "@/lib/seo-urls"
 import { siteConfig } from "@/lib/site"
 import {
@@ -134,7 +135,7 @@ export function ProductPageTemplate({ slug }: ProductPageTemplateProps) {
     name: h1,
     serviceType: h1,
     url: pageUrl,
-    provider: { "@type": "InsuranceAgency", name: "TempAssur", url: siteConfig.url },
+    provider: { "@type": "InsuranceAgency", "@id": siteConfig.entityId, name: "TempAssur", url: siteConfig.url },
     offers: {
       "@type": "Offer",
       url: pageUrl,
@@ -164,6 +165,9 @@ export function ProductPageTemplate({ slug }: ProductPageTemplateProps) {
           <p className="mt-3 text-xs text-muted-foreground">
             {tSection("priceFrom", { price: currency.format(pricePerDay) })} ·{" "}
             {tSection("durationsAvailable", { durations: durations.join(", "), count: durations.length })}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {tSection("pricingSince", { date: formatContentDate(PRICING_IN_EFFECT_SINCE, locale) })}
           </p>
           {/* Mène aux sections garanties et « Où êtes-vous couvert ? », qui contient le lien vers la liste des pays. */}
           <p className="mt-3 text-sm font-semibold text-primary">

@@ -10,6 +10,7 @@ import { PRODUCT_ROUTES, VEHICLE_TYPES } from "@/lib/constants"
 import { getMinPrice } from "@/lib/pricing"
 import { AUTO_TARIFFS, CV_TIER_OPTIONS, FRONTIERE_TARIFFS, type CvTier, type TariffRow } from "@/lib/pricing-data"
 import { pageMetadata } from "@/lib/seo"
+import { PRICING_IN_EFFECT_SINCE, formatContentDate } from "@/lib/content-dates"
 import { breadcrumbJsonLd, localizedUrl } from "@/lib/seo-urls"
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -100,6 +101,9 @@ export default function TarifsPage() {
           {t("heroTitle")}
         </h1>
         <p className="mt-4 text-balance text-center leading-relaxed text-muted-foreground">{t("intro")}</p>
+        <p className="mt-2 text-center text-xs text-muted-foreground">
+          {tSection("pricingSince", { date: formatContentDate(PRICING_IN_EFFECT_SINCE, locale) })}
+        </p>
 
         <TariffTable tariffs={AUTO_TARIFFS} column="prixFr" caption={t("autoHeading")} />
         <TariffTable tariffs={AUTO_TARIFFS} column="prixDomTom" caption={t("autoDomTomHeading")} />

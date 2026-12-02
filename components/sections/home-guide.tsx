@@ -37,6 +37,17 @@ export function HomeGuide() {
               </p>
             ))}
             <GuideLinks links={definition.links} />
+            <p className="mt-4 text-xs text-muted-foreground">
+              Sources :{" "}
+              {definition.sources.map((source, index) => (
+                <span key={source.href}>
+                  {index > 0 ? " · " : ""}
+                  <a href={source.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+                    {source.label}
+                  </a>
+                </span>
+              ))}
+            </p>
           </div>
 
           <div>

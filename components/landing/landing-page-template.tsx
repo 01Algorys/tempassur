@@ -10,6 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button"
 import { LANDING_PAGES, type LandingSlug, type LandingTable } from "@/lib/landing-content"
 import { pageMetadata } from "@/lib/seo"
+import { PRICING_IN_EFFECT_SINCE, formatContentDate } from "@/lib/content-dates"
 import { breadcrumbJsonLd, localizedUrl } from "@/lib/seo-urls"
 import { siteConfig } from "@/lib/site"
 
@@ -102,7 +103,7 @@ export async function LandingPageTemplate({ slug }: { slug: LandingSlug }) {
     name: page.h1,
     serviceType: page.label,
     url: pageUrl,
-    provider: { "@type": "InsuranceAgency", name: siteConfig.name, url: siteConfig.url },
+    provider: { "@type": "InsuranceAgency", "@id": siteConfig.entityId, name: siteConfig.name, url: siteConfig.url },
     offers: {
       "@type": "Offer",
       url: pageUrl,
@@ -136,6 +137,9 @@ export async function LandingPageTemplate({ slug }: { slug: LandingSlug }) {
           <h1 className="text-balance text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{page.h1}</h1>
           <p className="mt-4 text-balance leading-relaxed text-muted-foreground">{page.intro}</p>
           <p className="mt-3 text-xs text-muted-foreground">{page.priceLine}</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {tSection("pricingSince", { date: formatContentDate(PRICING_IN_EFFECT_SINCE, "fr") })}
+          </p>
           {ctas}
         </Container>
       </section>
