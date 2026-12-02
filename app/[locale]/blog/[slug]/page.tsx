@@ -58,9 +58,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     inLanguage: locale,
     mainEntityOfPage: articleUrl,
     datePublished: article.date,
-    author: { "@type": "Organization", name: "TempAssur", url: siteConfig.url },
+    author: { "@type": "Organization", "@id": siteConfig.entityId, name: "TempAssur", url: siteConfig.url },
     publisher: {
       "@type": "Organization",
+      "@id": siteConfig.entityId,
       name: "TempAssur",
       logo: { "@type": "ImageObject", url: `${siteConfig.url}/tempassur-logo.png` },
     },

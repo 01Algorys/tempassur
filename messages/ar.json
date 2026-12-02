@@ -578,6 +578,7 @@
       "coveredCountriesLink": "الدول المشمولة",
       "guaranteesAndCountriesLink": "الضمانات والدول المشمولة",
       "priceFrom": "ابتداءً من {price}/يوم",
+      "pricingSince": "قائمة الأسعار سارية منذ {date}.",
       "durationsAvailable": "المدد المتاحة: {durations} {count, plural, one {يوم} other {يوم}}",
       "priceTableHeading": "الأسعار حسب المدة",
       "priceTableDuration": "المدة",

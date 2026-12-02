@@ -578,6 +578,7 @@
       "coveredCountriesLink": "Versicherte Länder",
       "guaranteesAndCountriesLink": "Leistungen und versicherte Länder",
       "priceFrom": "Ab {price}/Tag",
+      "pricingSince": "Preisliste gültig seit dem {date}.",
       "durationsAvailable": "Verfügbare Dauern: {durations} {count, plural, one {Tag} other {Tage}}",
       "priceTableHeading": "Preise nach Dauer",
       "priceTableDuration": "Dauer",

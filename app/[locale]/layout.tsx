@@ -86,6 +86,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "InsuranceAgency",
+  "@id": siteConfig.entityId,
   name: siteConfig.name,
   legalName: siteConfig.legalName,
   url: siteConfig.url,
@@ -103,6 +104,26 @@ const jsonLd = {
     addressCountry: "FR",
   },
   sameAs: [siteConfig.googleMapsUrl],
+  // TempAssur est une marque de WN Conseil, courtier immatriculé à l'ORIAS.
+  parentOrganization: { "@type": "Organization", name: siteConfig.legalName, url: siteConfig.parentUrl },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: siteConfig.phone,
+      email: siteConfig.email,
+      areaServed: "FR",
+      availableLanguage: ["French"],
+    },
+  ],
+  knowsAbout: [
+    "assurance temporaire",
+    "assurance auto temporaire",
+    "assurance provisoire",
+    "assurance frontière",
+    "assurance temporaire poids lourd",
+    "assurance temporaire camping-car",
+  ],
   areaServed: "FR",
   priceRange: "€€",
 }

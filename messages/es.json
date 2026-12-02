@@ -578,6 +578,7 @@
       "coveredCountriesLink": "Países cubiertos",
       "guaranteesAndCountriesLink": "Garantías y países cubiertos",
       "priceFrom": "Desde {price}/día",
+      "pricingSince": "Tarifas vigentes desde el {date}.",
       "durationsAvailable": "Duraciones disponibles: {durations} {count, plural, one {día} other {días}}",
       "priceTableHeading": "Precios según la duración",
       "priceTableDuration": "Duración",

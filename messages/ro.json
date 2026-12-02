@@ -578,6 +578,7 @@
       "coveredCountriesLink": "Țări acoperite",
       "guaranteesAndCountriesLink": "Garanții și țări acoperite",
       "priceFrom": "De la {price}/zi",
+      "pricingSince": "Grila de tarife în vigoare din {date}.",
       "durationsAvailable": "Durate disponibile: {durations} {count, plural, one {zi} other {zile}}",
       "priceTableHeading": "Prețuri în funcție de durată",
       "priceTableDuration": "Durată",

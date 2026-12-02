@@ -16,6 +16,11 @@ export const siteConfig = {
   address: "Bureau 3, 6 Rue des Bateliers, 92110 Clichy, France",
   orias: "24004933",
   googleMapsUrl: "https://maps.app.goo.gl/7fc1hB29zkNHGjbZ8",
+  // Société qui édite TempAssur (courtier ORIAS 24004933).
+  parentUrl: "https://www.wnconseil.com",
+  // Identifiant de l'entité dans le balisage schema.org : les pages le référencent au lieu de
+  // redéclarer l'organisation.
+  entityId: "https://www.tempassur.com/#organization",
   keywords: [
     "assurance temporaire",
     "assurance temporaire tracteur",

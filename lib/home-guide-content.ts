@@ -45,12 +45,20 @@ export const HOME_GUIDE = {
   definition: {
     heading: "Qu’est-ce qu’une assurance temporaire ?",
     paragraphs: [
-      "L’assurance temporaire, aussi appelée assurance provisoire ou assurance courte durée, couvre un véhicule pour une période fixée à l’avance, de 1 à 90 jours. Elle répond à l’obligation d’assurance de tout véhicule à moteur, sans engagement annuel : le contrat prend fin à la date prévue, sans tacite reconduction ni résiliation à envoyer.",
+      "L’assurance temporaire, aussi appelée assurance provisoire ou assurance courte durée, couvre un véhicule pour une période fixée à l’avance, de 1 à 90 jours. Elle répond à l’obligation d’assurance de tout véhicule à moteur (article L211-1 du Code des assurances), sans engagement annuel : le contrat prend fin à la date prévue, sans tacite reconduction ni résiliation à envoyer.",
       "L’assurance auto temporaire TempAssur inclut la responsabilité civile et la défense pénale et recours. Pour une voiture, la garantie du conducteur, l’assistance et une extension de pays s’ajoutent en option. L’attestation est envoyée par e-mail ou WhatsApp dès le paiement et la signature électronique.",
     ],
     links: [
       { label: "Les garanties en détail", href: "/blog/garanties-assurance-auto-provisoire" },
       { label: "Assurance temporaire voiture", href: PRODUCT_ROUTES.automobiles },
+    ] satisfies HomeGuideLink[],
+    // Sources officielles citées dans le texte (liens externes).
+    sources: [
+      {
+        label: "Code des assurances, article L211-1 : l’obligation de s’assurer (Légifrance)",
+        href: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073984/LEGISCTA000006157480/",
+      },
+      { label: "Registre des intermédiaires en assurance (ORIAS), n° 24004933", href: "https://www.orias.fr" },
     ] satisfies HomeGuideLink[],
   },
 
