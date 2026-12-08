@@ -13,6 +13,7 @@ import { DossierDetails } from "@/components/admin/dossier-details"
 import { DossierDetailActions } from "@/components/admin/dossier-detail-actions"
 import { DossierClientCard } from "@/components/admin/dossier-client-card"
 import { DossierConformiteCard } from "@/components/admin/dossier-conformite-card"
+import { AvisGoogleCard } from "@/components/admin/avis-google-card"
 import { ContratStatutControl } from "@/components/admin/contrat-statut-control"
 import { TachesCard } from "@/components/admin/taches-card"
 import { FacturesCard } from "@/components/admin/factures-card"
@@ -107,6 +108,7 @@ export default async function ContractDetailPage({
         <div className="space-y-4 self-start">
           <DossierClientCard client={contrat.client} retour={`/admin-panel/contracts/${contrat.id}`} />
           {contrat.client?.id ? <DossierConformiteCard clientId={contrat.client.id} /> : null}
+          <AvisGoogleCard contrat={contrat} client={contrat.client} />
         </div>
       </div>
 
