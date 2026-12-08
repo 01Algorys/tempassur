@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next"
 import { PRODUCT_ROUTES } from "@/lib/constants"
 import { BLOG_ARTICLES } from "@/lib/blog-content"
 import { LANDING_PAGES } from "@/lib/landing-content"
+import { USE_CASE_PAGES } from "@/lib/use-case-content"
 import { routing } from "@/i18n/routing"
 import { localizedLanguages, localizedUrl } from "@/lib/seo-urls"
 
@@ -59,5 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...localizedEntries, ...landingEntries]
+  // Pages cas d'usage (sortie de fourrière, plaque WW…) : français uniquement elles aussi.
+  const useCaseEntries = Object.values(USE_CASE_PAGES).map((page) => ({
+    url: localizedUrl(page.route, routing.defaultLocale),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }))
+
+  return [...localizedEntries, ...landingEntries, ...useCaseEntries]
 }

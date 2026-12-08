@@ -1,8 +1,8 @@
-// Pages « cas d'usage » de la phase 2 (dossier, liste des pages). BROUILLONS en français,
-// à valider par le client. Avant publication : traduire les textes dans messages/*.json,
-// passer USE_CASE_PAGES_PUBLISHED à true, ajouter les routes au sitemap et relier les
-// cartes « Dans quelles situations ? » de l'accueil.
-export const USE_CASE_PAGES_PUBLISHED = false
+// Pages « cas d'usage » (dossier, liste des pages), publiées le 2026-12-08 en français
+// uniquement, comme les pages durée et pays : indexables, URL canonique française, sans
+// hreflang ; une autre langue est renvoyée vers la page française. Elles sont dans le sitemap
+// et reliées depuis les cartes « Dans quelles situations ? » de l'accueil et la page automobile.
+// Pour les traduire un jour : déplacer les textes dans messages/*.json et retirer ce renvoi.
 
 export type UseCaseSlug =
   | "plaque-ww"
@@ -389,3 +389,21 @@ export const USE_CASE_PAGES: Record<UseCaseSlug, UseCaseContent> = {
     ],
   },
 }
+
+/** Liens internes vers les pages cas d'usage (français uniquement). */
+export const USE_CASE_LINKS = Object.values(USE_CASE_PAGES).map(({ label, route }) => ({ label, href: route }))
+
+// Cartes « Dans quelles situations ? » de l'accueil (home.useCases.items, même ordre dans
+// toutes les langues) -> page correspondante. Les cartes sans page restent de simples libellés.
+export const USE_CASE_ROUTE_BY_HOME_CARD: (string | null)[] = [
+  USE_CASE_PAGES["achat-vente-vehicule"].route,
+  USE_CASE_PAGES["plaque-ww"].route,
+  USE_CASE_PAGES["import-export"].route,
+  USE_CASE_PAGES["sortie-fourriere"].route,
+  USE_CASE_PAGES["apres-resiliation"].route,
+  USE_CASE_PAGES.succession.route,
+  USE_CASE_PAGES["controle-technique"].route,
+  null,
+  "/assurance-frontiere",
+  null,
+]
