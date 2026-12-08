@@ -6,6 +6,7 @@ import messages from "@/messages/fr.json"
 import { PRODUCT_ROUTES, VEHICLE_TYPES } from "@/lib/constants"
 import { COVERED_COUNTRY_CODES } from "@/lib/covered-countries"
 import { getMinPrice, getMinPriceForDuration, getMinPricePerDay } from "@/lib/pricing"
+import { USE_CASE_PAGES } from "@/lib/use-case-content"
 import { routing } from "@/i18n/routing"
 import { siteConfig } from "@/lib/site"
 import type { VehicleSlug } from "@/types"
@@ -46,6 +47,12 @@ Faits utiles :
 Prix de base en France métropolitaine, hors options, calculés depuis la grille tarifaire du site. Le prix exact (puissance, options, zone) s'affiche dans le tarificateur avant la souscription.
 
 ${VEHICLE_TYPES.map((v) => categoryLine(v.slug)).join("\n")}
+
+## Selon la situation
+
+${Object.values(USE_CASE_PAGES)
+  .map((page) => `- [${page.label}](${url(page.route)}): ${page.metaDescription}`)
+  .join("\n")}
 
 ## Pages utiles
 

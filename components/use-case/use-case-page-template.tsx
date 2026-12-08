@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { redirect } from "next/navigation"
 import { getLocale, getTranslations } from "next-intl/server"
 
 import { Link } from "@/i18n/navigation"
@@ -10,12 +10,9 @@ import { Button } from "@/components/ui/button"
 import { getMinPrice } from "@/lib/pricing"
 import { pageMetadata } from "@/lib/seo"
 import { breadcrumbJsonLd, localizedUrl } from "@/lib/seo-urls"
-import {
-  USE_CASE_CONDITIONS,
-  USE_CASE_PAGES,
-  USE_CASE_PAGES_PUBLISHED,
-  type UseCaseSlug,
-} from "@/lib/use-case-content"
+import { PRICING_IN_EFFECT_SINCE, formatContentDate } from "@/lib/content-dates"
+import { siteConfig } from "@/lib/site"
+import { USE_CASE_CONDITIONS, USE_CASE_PAGES, type UseCaseSlug } from "@/lib/use-case-content"
 
 export async function getUseCaseMetadata(slug: UseCaseSlug): Promise<Metadata> {
   const page = USE_CASE_PAGES[slug]
@@ -23,20 +20,20 @@ export async function getUseCaseMetadata(slug: UseCaseSlug): Promise<Metadata> {
     path: page.route,
     title: { absolute: page.metaTitle },
     description: page.metaDescription,
-    robots: USE_CASE_PAGES_PUBLISHED ? undefined : { index: false, follow: false },
   })
 
-  // Brouillons français uniquement : pas de hreflang vers des traductions inexistantes.
-  return USE_CASE_PAGES_PUBLISHED
-    ? metadata
-    : { ...metadata, alternates: { canonical: localizedUrl(page.route, "fr") } }
+  // Pages en français uniquement : URL canonique française, pas de hreflang vers des
+  // traductions qui n'existent pas.
+  return { ...metadata, alternates: { canonical: localizedUrl(page.route, "fr") } }
 }
 
 export async function UseCasePageTemplate({ slug }: { slug: UseCaseSlug }) {
-  const locale = await getLocale()
-  if (!USE_CASE_PAGES_PUBLISHED && locale !== "fr") notFound()
-
   const page = USE_CASE_PAGES[slug]
+  const locale = await getLocale()
+  // Un navigateur non francophone arrive sur /en/… après la détection de langue : renvoi vers
+  // la page française (le préfixe /fr fait basculer le cookie de langue).
+  if (locale !== "fr") redirect(`/fr${page.route}`)
+
   const tSection = await getTranslations("product.sectionHeadings")
   const tNav = await getTranslations("nav")
 
@@ -50,14 +47,30 @@ export async function UseCasePageTemplate({ slug }: { slug: UseCaseSlug }) {
     })),
   }
 
+  const pageUrl = localizedUrl(page.route, "fr")
   const breadcrumb = breadcrumbJsonLd([
-    { name: tNav("accueil"), url: localizedUrl("", locale) },
-    { name: page.label, url: localizedUrl(page.route, locale) },
+    { name: tNav("accueil"), url: localizedUrl("", "fr") },
+    { name: page.label, url: pageUrl },
   ])
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: page.h1,
+    serviceType: page.label,
+    url: pageUrl,
+    provider: { "@type": "InsuranceAgency", "@id": siteConfig.entityId, name: siteConfig.name, url: siteConfig.url },
+    offers: {
+      "@type": "Offer",
+      url: pageUrl,
+      priceSpecification: { "@type": "PriceSpecification", minPrice: getMinPrice("automobiles"), priceCurrency: "EUR" },
+    },
+  }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
       <section className="section-y pb-10">
@@ -66,6 +79,9 @@ export async function UseCasePageTemplate({ slug }: { slug: UseCaseSlug }) {
           <p className="mt-4 text-balance leading-relaxed text-muted-foreground">{page.intro}</p>
           <p className="mt-3 text-xs text-muted-foreground">
             Automobile : à partir de {getMinPrice("automobiles")} €. Le tarif exact s’affiche dans le tarificateur.
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {tSection("pricingSince", { date: formatContentDate(PRICING_IN_EFFECT_SINCE, "fr") })}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg" variant="cta" className="rounded-full">

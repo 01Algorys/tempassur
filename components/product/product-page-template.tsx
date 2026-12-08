@@ -16,6 +16,7 @@ import { PRODUCT_ROUTES, VEHICLE_TYPES } from "@/lib/constants"
 import { BLOG_ARTICLES } from "@/lib/blog-content"
 import { CAR_DURATION_LINKS, COUNTRY_LANDING_LINKS } from "@/lib/landing-content"
 import { PRODUCT_RELATIONS } from "@/lib/product-content"
+import { USE_CASE_LINKS } from "@/lib/use-case-content"
 import { PRICING_IN_EFFECT_SINCE, formatContentDate } from "@/lib/content-dates"
 import { breadcrumbJsonLd, localizedUrl } from "@/lib/seo-urls"
 import { siteConfig } from "@/lib/site"
@@ -110,7 +111,11 @@ export function ProductPageTemplate({ slug }: ProductPageTemplateProps) {
     locale !== "fr"
       ? []
       : slug === "automobiles"
-        ? [{ heading: "Assurance auto par durée", links: CAR_DURATION_LINKS }, countryGroup]
+        ? [
+            { heading: "Assurance auto par durée", links: CAR_DURATION_LINKS },
+            { heading: "Selon votre situation", links: USE_CASE_LINKS },
+            countryGroup,
+          ]
         : slug === "assurance-frontiere"
           ? [countryGroup]
           : []
