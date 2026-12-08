@@ -103,6 +103,9 @@ export interface DevisRecord extends DossierCommon {
 export interface ContratRecord extends DossierCommon {
   numero: string
   numeroDemande: string | null
+  // Demande d'avis Google faite au client (une seule fois).
+  avisDemandeLe?: string | null
+  avisDemandeCanal?: "EMAIL" | "WHATSAPP" | "ECHEC_EMAIL" | null
   statutRefId: string | null
   statutRef?: Reference | null
   // Tâches ouvertes du contrat, renvoyées avec la liste des contrats.
