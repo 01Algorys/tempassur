@@ -19,8 +19,8 @@ function whatsappNumber(value: string): string | null {
   return digits.length >= 8 ? digits : null
 }
 
-// Bloc « Avis Google » de la fiche contrat : une seule demande par contrat, par email
-// (envoyé par le CRM) ou par WhatsApp (message préparé, envoyé par l'équipe).
+// Bloc « Avis Google » de la fiche contrat : une seule demande par contrat, à la demande
+// uniquement, par email (envoyé par le CRM) ou par WhatsApp (message préparé, envoyé par l'équipe).
 export function AvisGoogleCard({
   contrat,
   client,
@@ -90,8 +90,8 @@ export function AvisGoogleCard({
               <p className="text-destructive">L&apos;email automatique n&apos;a pas pu partir. Vous pouvez relancer ou passer par WhatsApp.</p>
             ) : (
               <p className="text-muted-foreground">
-                Pas encore demandé. Les clients de TempAssur reçoivent la demande par email 24 h après la souscription ;
-                vous pouvez aussi l&apos;envoyer maintenant.
+                Pas encore demandé. Aucune demande n&apos;est envoyée automatiquement : elle part seulement si vous
+                utilisez l&apos;un des boutons ci-dessous.
               </p>
             )}
             <div className="flex flex-wrap gap-2">
