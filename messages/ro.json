@@ -489,6 +489,27 @@
       "fileEmpty": "Acest fișier pare gol (0 KB). Încercați să îl selectați sau fotografiați din nou.",
       "compressing": "Se comprimă fișierul…"
     },
+    "scan": {
+      "vehicle": {
+        "title": "Câștigați timp cu certificatul de înmatriculare",
+        "text": "Încărcați-l acum: completăm numărul de înmatriculare pentru dumneavoastră. Îl puteți corecta și nu va trebui să îl încărcați din nou.",
+        "fileLabel": "Certificat de înmatriculare (opțional la acest pas)"
+      },
+      "driver": {
+        "title": "Câștigați timp cu permisul de conducere",
+        "text": "Încărcați acum fața permisului: completăm numele, data nașterii și țara permisului atunci când sunt lizibile. Le puteți corecta și nu va trebui să îl încărcați din nou.",
+        "fileLabel": "Permis de conducere, față (opțional la acest pas)"
+      },
+      "reading": "Se citește documentul…",
+      "filled": "Completat din documentul dumneavoastră: {fields}. Verificați aceste informații înainte de a continua.",
+      "nothing": "Nu am putut citi acest document. A fost salvat: completați pur și simplu câmpurile de mai jos.",
+      "fields": {
+        "immatriculation": "număr de înmatriculare",
+        "nom": "nume",
+        "dateNaissance": "data nașterii",
+        "paysObtentionPermis": "țara permisului"
+      }
+    },
     "payment": {
       "heading": "Recapitulare și plată securizată",
       "vehicle": "Vehicul",

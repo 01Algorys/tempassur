@@ -489,6 +489,27 @@
       "fileEmpty": "Diese Datei scheint leer zu sein (0 KB). Bitte wählen oder fotografieren Sie sie erneut.",
       "compressing": "Datei wird komprimiert…"
     },
+    "scan": {
+      "vehicle": {
+        "title": "Sparen Sie Zeit mit Ihrer Zulassungsbescheinigung",
+        "text": "Laden Sie sie jetzt hoch: Wir tragen das Kennzeichen für Sie ein. Sie können es korrigieren und müssen das Dokument nicht noch einmal hochladen.",
+        "fileLabel": "Zulassungsbescheinigung (in diesem Schritt freiwillig)"
+      },
+      "driver": {
+        "title": "Sparen Sie Zeit mit Ihrem Führerschein",
+        "text": "Laden Sie jetzt die Vorderseite hoch: Wir tragen Nachname, Geburtsdatum und Ausstellungsland ein, sofern sie lesbar sind. Sie können die Angaben korrigieren und müssen das Dokument nicht noch einmal hochladen.",
+        "fileLabel": "Führerschein, Vorderseite (in diesem Schritt freiwillig)"
+      },
+      "reading": "Dokument wird gelesen…",
+      "filled": "Aus Ihrem Dokument übernommen: {fields}. Bitte prüfen Sie diese Angaben, bevor Sie fortfahren.",
+      "nothing": "Wir konnten dieses Dokument nicht lesen. Es wurde gespeichert: Füllen Sie einfach die Felder unten aus.",
+      "fields": {
+        "immatriculation": "Kennzeichen",
+        "nom": "Nachname",
+        "dateNaissance": "Geburtsdatum",
+        "paysObtentionPermis": "Ausstellungsland des Führerscheins"
+      }
+    },
     "payment": {
       "heading": "Zusammenfassung und sichere Zahlung",
       "vehicle": "Fahrzeug",
