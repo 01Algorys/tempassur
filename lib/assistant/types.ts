@@ -1,7 +1,12 @@
 // Types partagés entre l'assistant du site (navigateur) et sa route serveur.
 
 /** Affiche l'assistant sur le site. Sans cette variable, rien ne change pour les visiteurs. */
-export const ASSISTANT_ACTIF = process.env.NEXT_PUBLIC_ASSISTANT === "1"
+const ASSISTANT_ACTIF = process.env.NEXT_PUBLIC_ASSISTANT === "1"
+
+/** Langues où le bouton reste caché : en arabe, les réponses ne sont pas encore assez fiables. */
+const LANGUES_SANS_ASSISTANT = ["ar"]
+
+export const assistantVisible = (locale: string) => ASSISTANT_ACTIF && !LANGUES_SANS_ASSISTANT.includes(locale)
 
 /** La route /api/assistant répond aussi avec la valeur "test" : essais en ligne, bouton caché. */
 export const ASSISTANT_OUVERT = ASSISTANT_ACTIF || process.env.NEXT_PUBLIC_ASSISTANT === "test"
