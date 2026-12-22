@@ -2,12 +2,10 @@
 //   MISTRAL_API_KEY          clé de l'espace de travail (jamais exposée au navigateur)
 //   MISTRAL_API_URL          adresse de l'API ; par défaut le point d'accès européen
 //   MISTRAL_MODEL            modèle des réponses et du contrôle du sujet
-//   MISTRAL_MODEL_ARABE     modèle des réponses en arabe (le petit modèle y mêle d'autres langues)
 //   MISTRAL_EMBEDDING_MODEL  modèle de la recherche par le sens
 
 const BASE = (process.env.MISTRAL_API_URL ?? "https://api.eu.mistral.ai").replace(/\/+$/, "")
 export const MODELE = process.env.MISTRAL_MODEL ?? "mistral-small-2603"
-export const MODELE_ARABE = process.env.MISTRAL_MODEL_ARABE ?? "mistral-large-4-0"
 export const MODELE_RECHERCHE = process.env.MISTRAL_EMBEDDING_MODEL ?? "mistral-embed"
 
 export interface AppelOutil {
@@ -80,15 +78,15 @@ interface Morceau {
 
 /** Réponse au fil de l'eau : texte transmis à `surTexte`, appels d'outils renvoyés à la fin. */
 export async function repondreEnFlux(
-  options: { modele?: string; messages: MessageMistral[]; outils?: Outil[]; outilsAutorises?: boolean },
+  options: { messages: MessageMistral[]; outils?: Outil[]; outilsAutorises?: boolean },
   surTexte: (texte: string) => void,
   signal: AbortSignal
 ): Promise<{ texte: string; appels: AppelOutil[] }> {
-  const { modele = MODELE, messages, outils, outilsAutorises = true } = options
-  const demander = (model: string) => appeler(
+  const { messages, outils, outilsAutorises = true } = options
+  const reponse = await appeler(
     "/v1/chat/completions",
     {
-      model,
+      model: MODELE,
       messages,
       temperature: 0.1,
       max_tokens: 700,
@@ -97,12 +95,6 @@ export async function repondreEnFlux(
     },
     signal
   )
-  // Un modèle particulier indisponible ne doit pas priver le visiteur de réponse.
-  const reponse = await demander(modele).catch((e: unknown) => {
-    if (modele === MODELE || signal.aborted) throw e
-    console.warn(`[assistant] ${modele} indisponible, modèle habituel utilisé :`, e instanceof Error ? e.message : "erreur")
-    return demander(MODELE)
-  })
   if (!reponse.body) throw new Error("Mistral : réponse vide")
 
   let texte = ""
