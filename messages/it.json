@@ -489,6 +489,27 @@
       "fileEmpty": "Questo file sembra vuoto (0 KB). Prova a selezionarlo o fotografarlo di nuovo.",
       "compressing": "Compressione del file…"
     },
+    "scan": {
+      "vehicle": {
+        "title": "Risparmi tempo con la carta di circolazione",
+        "text": "La carichi ora: compiliamo la targa per lei. Potrà correggerla e non dovrà caricarla una seconda volta.",
+        "fileLabel": "Carta di circolazione (facoltativa in questa fase)"
+      },
+      "driver": {
+        "title": "Risparmi tempo con la patente",
+        "text": "Carichi ora il fronte: compiliamo cognome, data di nascita e paese della patente quando sono leggibili. Potrà correggerli e non dovrà caricarla una seconda volta.",
+        "fileLabel": "Patente di guida, fronte (facoltativa in questa fase)"
+      },
+      "reading": "Lettura del documento…",
+      "filled": "Compilato dal suo documento: {fields}. Verifichi questi dati prima di continuare.",
+      "nothing": "Non siamo riusciti a leggere questo documento. È stato salvato: compili semplicemente i campi qui sotto.",
+      "fields": {
+        "immatriculation": "targa",
+        "nom": "cognome",
+        "dateNaissance": "data di nascita",
+        "paysObtentionPermis": "paese della patente"
+      }
+    },
     "payment": {
       "heading": "Riepilogo e pagamento sicuro",
       "vehicle": "Veicolo",

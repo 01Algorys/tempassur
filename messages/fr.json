@@ -489,6 +489,27 @@
       "fileEmpty": "Ce fichier semble vide (0 Ko). Réessayez de le sélectionner ou de le photographier.",
       "compressing": "Compression du fichier…"
     },
+    "scan": {
+      "vehicle": {
+        "title": "Gagnez du temps avec votre carte grise",
+        "text": "Déposez-la maintenant : nous remplissons l'immatriculation pour vous. Vous pourrez la corriger, et vous n'aurez pas à la déposer une seconde fois.",
+        "fileLabel": "Carte grise (facultatif à cette étape)"
+      },
+      "driver": {
+        "title": "Gagnez du temps avec votre permis",
+        "text": "Déposez le recto maintenant : nous remplissons votre nom, votre date de naissance et le pays du permis lorsqu'ils sont lisibles. Vous pourrez les corriger, et vous n'aurez pas à le déposer une seconde fois.",
+        "fileLabel": "Permis de conduire, recto (facultatif à cette étape)"
+      },
+      "reading": "Lecture du document…",
+      "filled": "Prérempli depuis votre document : {fields}. Vérifiez ces informations avant de continuer.",
+      "nothing": "Nous n'avons pas pu lire ce document. Il est bien enregistré : remplissez simplement les champs ci-dessous.",
+      "fields": {
+        "immatriculation": "immatriculation",
+        "nom": "nom",
+        "dateNaissance": "date de naissance",
+        "paysObtentionPermis": "pays du permis"
+      }
+    },
     "payment": {
       "heading": "Récapitulatif et paiement sécurisé",
       "vehicle": "Véhicule",

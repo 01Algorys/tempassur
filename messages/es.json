@@ -489,6 +489,27 @@
       "fileEmpty": "Este archivo parece estar vacío (0 KB). Vuelva a seleccionarlo o fotografiarlo.",
       "compressing": "Comprimiendo archivo…"
     },
+    "scan": {
+      "vehicle": {
+        "title": "Ahorre tiempo con su permiso de circulación",
+        "text": "Súbalo ahora y rellenaremos la matrícula por usted. Podrá corregirla y no tendrá que subirlo de nuevo.",
+        "fileLabel": "Permiso de circulación (opcional en este paso)"
+      },
+      "driver": {
+        "title": "Ahorre tiempo con su permiso de conducir",
+        "text": "Suba ahora el anverso y rellenaremos su apellido, su fecha de nacimiento y el país del permiso cuando sean legibles. Podrá corregirlos y no tendrá que subirlo de nuevo.",
+        "fileLabel": "Permiso de conducir, anverso (opcional en este paso)"
+      },
+      "reading": "Leyendo el documento…",
+      "filled": "Rellenado a partir de su documento: {fields}. Compruebe estos datos antes de continuar.",
+      "nothing": "No hemos podido leer este documento. Se ha guardado correctamente: rellene los campos de abajo.",
+      "fields": {
+        "immatriculation": "matrícula",
+        "nom": "apellido",
+        "dateNaissance": "fecha de nacimiento",
+        "paysObtentionPermis": "país del permiso"
+      }
+    },
     "payment": {
       "heading": "Resumen y pago seguro",
       "vehicle": "Vehículo",

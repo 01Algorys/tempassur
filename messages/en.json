@@ -489,6 +489,27 @@
       "fileEmpty": "This file appears to be empty (0 KB). Please try selecting or capturing it again.",
       "compressing": "Compressing file…"
     },
+    "scan": {
+      "vehicle": {
+        "title": "Save time with your registration certificate",
+        "text": "Upload it now and we will fill in the registration number for you. You can correct it, and you will not have to upload it again.",
+        "fileLabel": "Registration certificate (optional at this step)"
+      },
+      "driver": {
+        "title": "Save time with your driving licence",
+        "text": "Upload the front now and we will fill in your last name, date of birth and licence country when they are readable. You can correct them, and you will not have to upload it again.",
+        "fileLabel": "Driving licence, front (optional at this step)"
+      },
+      "reading": "Reading the document…",
+      "filled": "Filled in from your document: {fields}. Please check before continuing.",
+      "nothing": "We could not read this document. It has been saved: simply fill in the fields below.",
+      "fields": {
+        "immatriculation": "registration number",
+        "nom": "last name",
+        "dateNaissance": "date of birth",
+        "paysObtentionPermis": "licence country"
+      }
+    },
     "payment": {
       "heading": "Summary and secure payment",
       "vehicle": "Vehicle",

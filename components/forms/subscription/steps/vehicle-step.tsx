@@ -6,8 +6,10 @@ import { useTranslations } from "next-intl"
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { LECTURE_DOCUMENTS_ACTIVE } from "@/lib/lecture-document"
 import { EXCLUDED_RENTAL_AGENCIES, RENTAL_ELIGIBLE_SLUGS } from "@/lib/pricing-data"
 import type { SubscriptionFormValues } from "@/lib/validations/subscription-schema"
+import { DocumentScan } from "../document-scan"
 import { EuDateInput } from "../eu-date-input"
 import { startOfToday } from "../date-bounds"
 import { VehicleTierFields } from "./vehicle-tier-fields"
@@ -27,6 +29,8 @@ export function VehicleStep({ form }: VehicleStepProps) {
   return (
     <div className="flex flex-col gap-5">
       <h3 className="text-lg font-bold text-navy">{t("heading")}</h3>
+
+      {LECTURE_DOCUMENTS_ACTIVE ? <DocumentScan form={form} emplacement="carte_grise" /> : null}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <VehicleTierFields

@@ -10,9 +10,11 @@ import { Input } from "@/components/ui/input"
 import { PhoneInput } from "@/components/ui/phone-input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { getCountryLabel, getCountryOptions, getRegistrationCase } from "@/lib/countries"
+import { LECTURE_DOCUMENTS_ACTIVE } from "@/lib/lecture-document"
 import { CIVILITE_OPTIONS, type SubscriptionFormValues } from "@/lib/validations/subscription-schema"
 
 import { yearsAgo } from "../date-bounds"
+import { DocumentScan } from "../document-scan"
 import { EuDateInput } from "../eu-date-input"
 
 const fieldClass = "h-11 rounded-lg"
@@ -67,6 +69,8 @@ export function DriverStep({ form }: DriverStepProps) {
           <Info className="mt-0.5 size-4 shrink-0 text-primary" />
           {t("whoCanSubscribeNotice")}
         </div>
+
+        {LECTURE_DOCUMENTS_ACTIVE ? <DocumentScan form={form} emplacement="permis_recto" /> : null}
 
         <div className="flex flex-col gap-4">
           <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("identity")}</p>
