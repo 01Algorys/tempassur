@@ -61,11 +61,15 @@ function nomLangue(code: unknown): string | undefined {
   return NOMS_LANGUES.of(code)
 }
 
+// Termes que le modèle laissait en français, ou déformait, dans ses réponses en arabe.
+const GLOSSAIRE_ARABE = `
+Termes à employer : assurance temporaire = التأمين المؤقت ; responsabilité civile = المسؤولية المدنية ; défense pénale et recours = الدفاع الجزائي والمطالبة بالتعويض ; hors options = دون الخيارات الإضافية ; assistance = المساعدة على الطريق ; garantie du conducteur = ضمان السائق ; extension de pays = خيار توسيع التغطية إلى بلدان أخرى ; puissance fiscale (CV) = القوة الجبائية (حصان) ; France métropolitaine = فرنسا القارية ; DOM-TOM = أقاليم ما وراء البحار الفرنسية ; attestation = شهادة التأمين ; carte grise = البطاقة الرمادية ; camping-car = سيارة تخييم ; souscription = الاكتتاب.`
+
 /** Rappel placé à la fin du message : les extraits sont en français et entraînent le modèle. */
 export function avecRappelLangue(echange: MessageAssistant[], langue: string | undefined): MessageAssistant[] {
   if (!langue || langue === "français") return echange
   const dernier = echange[echange.length - 1]
-  return [...echange.slice(0, -1), { ...dernier, content: `${dernier.content}\n\n(Rappel du site : toute la réponse en ${langue}, sans aucun mot d'une autre langue ; termes des extraits et de l'outil traduits.)` }]
+  return [...echange.slice(0, -1), { ...dernier, content: `${dernier.content}\n\n(Rappel du site : toute la réponse en ${langue}, sans aucun mot d'une autre langue ; termes des extraits et de l'outil traduits.${langue === "arabe" ? GLOSSAIRE_ARABE : ""})` }]
 }
 
 /** Classe le dernier message. Une réponse inattendue du modèle est traitée comme hors sujet. */
