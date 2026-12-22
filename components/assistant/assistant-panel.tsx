@@ -39,7 +39,9 @@ function TexteReponse({ texte }: { texte: string }) {
         .split("\n")
         // Un lien écrit par le modèle malgré la consigne : on n'en garde que le libellé.
         .map((l) => l.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").trim())
-        .filter(Boolean)
+        // Italique et séparateurs éventuels : retirés, seul le gras est mis en forme.
+        .map((l) => l.replace(/(^|[^*])\*([^*\s](?:[^*]*[^*\s])?)\*(?!\*)/g, "$1$2"))
+        .filter((l) => l && !/^[-_*]{3,}$/.test(l))
         .map((ligne, i) => {
           const puce = ligne.match(/^[-*•]\s+(.*)$/)
           return puce ? (
