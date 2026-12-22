@@ -3,7 +3,7 @@ import { z } from "zod"
 
 import { LOCALES } from "@/i18n/routing"
 import { avecRappelLangue, consignesReponse, controlerSujet, masquerDonneesPersonnelles } from "@/lib/assistant/consignes"
-import { mistralConfigure, repondreEnFlux, type MessageMistral } from "@/lib/assistant/mistral"
+import { MODELE_ARABE, mistralConfigure, repondreEnFlux, type MessageMistral } from "@/lib/assistant/mistral"
 import { rechercher } from "@/lib/assistant/recherche"
 import { calculerTarif, OUTIL_TARIF } from "@/lib/assistant/tarif"
 import {
@@ -99,7 +99,7 @@ export async function POST(request: Request) {
           for (let tour = 0; tour < TOURS_OUTIL_MAX; tour++) {
             const { texte, appels } = await repondreEnFlux(
               // Au dernier tour, le modèle doit répondre avec ce qu'il a.
-              { messages: fil, outils: [OUTIL_TARIF], outilsAutorises: tour < TOURS_OUTIL_MAX - 1 },
+              { modele: sujet.langue === "arabe" ? MODELE_ARABE : undefined, messages: fil, outils: [OUTIL_TARIF], outilsAutorises: tour < TOURS_OUTIL_MAX - 1 },
               (v) => {
                 ecrit = true
                 envoyer({ type: "texte", v })
