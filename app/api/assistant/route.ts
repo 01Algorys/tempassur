@@ -7,6 +7,7 @@ import { mistralConfigure, repondreEnFlux, type MessageMistral } from "@/lib/ass
 import { rechercher } from "@/lib/assistant/recherche"
 import { calculerTarif, OUTIL_TARIF } from "@/lib/assistant/tarif"
 import {
+  ASSISTANT_OUVERT,
   LONGUEUR_MAX_QUESTION,
   LONGUEUR_MAX_REPONSE,
   MESSAGES_MAX,
@@ -64,7 +65,7 @@ const corpsAttendu = z.object({
 })
 
 export async function POST(request: Request) {
-  if (!mistralConfigure()) return NextResponse.json({ erreur: "indisponible" }, { status: 503 })
+  if (!ASSISTANT_OUVERT || !mistralConfigure()) return NextResponse.json({ erreur: "indisponible" }, { status: 503 })
   if (!memeSite(request)) return NextResponse.json({ erreur: "origine" }, { status: 403 })
 
   const lu = corpsAttendu.safeParse(await request.json().catch(() => null))

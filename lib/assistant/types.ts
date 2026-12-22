@@ -3,6 +3,9 @@
 /** Affiche l'assistant sur le site. Sans cette variable, rien ne change pour les visiteurs. */
 export const ASSISTANT_ACTIF = process.env.NEXT_PUBLIC_ASSISTANT === "1"
 
+/** La route /api/assistant répond aussi avec la valeur "test" : essais en ligne, bouton caché. */
+export const ASSISTANT_OUVERT = ASSISTANT_ACTIF || process.env.NEXT_PUBLIC_ASSISTANT === "test"
+
 export const LONGUEUR_MAX_QUESTION = 600
 export const LONGUEUR_MAX_REPONSE = 4000
 /** Nombre de messages de l'échange transmis au modèle (question en cours comprise). */
