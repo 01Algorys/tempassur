@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 
 import { LOCALES } from "@/i18n/routing"
-import { consignesReponse, controlerSujet, masquerDonneesPersonnelles } from "@/lib/assistant/consignes"
+import { avecRappelLangue, consignesReponse, controlerSujet, masquerDonneesPersonnelles } from "@/lib/assistant/consignes"
 import { mistralConfigure, repondreEnFlux, type MessageMistral } from "@/lib/assistant/mistral"
 import { rechercher } from "@/lib/assistant/recherche"
 import { calculerTarif, OUTIL_TARIF } from "@/lib/assistant/tarif"
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
           envoyer({ type: "hors_sujet" })
         } else {
           const passages = sujet.categorie === "site" ? await rechercher(sujet.question) : []
-          const fil: MessageMistral[] = [consignesReponse(passages, locale), ...echange]
+          const fil: MessageMistral[] = [consignesReponse(passages, locale), ...avecRappelLangue(echange, sujet.langue)]
           const liensTarif: LienAssistant[] = []
           let ecrit = false
 
