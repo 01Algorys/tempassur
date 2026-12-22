@@ -37,7 +37,8 @@ function TexteReponse({ texte }: { texte: string }) {
     <div className="flex flex-col gap-1.5">
       {texte
         .split("\n")
-        .map((l) => l.trim())
+        // Un lien écrit par le modèle malgré la consigne : on n'en garde que le libellé.
+        .map((l) => l.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").trim())
         .filter(Boolean)
         .map((ligne, i) => {
           const puce = ligne.match(/^[-*•]\s+(.*)$/)
