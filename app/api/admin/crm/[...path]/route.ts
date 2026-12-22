@@ -28,6 +28,8 @@ const ALLOWED_PREFIXES = [
   "sauvegardes",
   // Statistiques de fréquentation des sites (lecture seule : GET /api/analytics/summary).
   "analytics",
+  // Assistant IA du CRM (lecture seule).
+  "assistant",
 ]
 
 async function proxy(req: NextRequest, path: string[]) {

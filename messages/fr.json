@@ -7,6 +7,28 @@
     "openCalendar": "Ouvrir le calendrier",
     "chooseTime": "Choisir une heure"
   },
+  "assistant": {
+    "open": "Poser une question à l'assistant TempAssur",
+    "title": "Assistant TempAssur",
+    "subtitle": "Réponses automatiques, 24h/24",
+    "close": "Fermer l'assistant",
+    "reset": "Nouvelle conversation",
+    "greeting": "Bonjour ! Je suis l'assistant automatique de TempAssur. Posez-moi votre question sur l'assurance temporaire : prix, durées, pays couverts, documents…",
+    "suggestions": [
+      "Combien coûte une voiture pour 8 jours ?",
+      "Quelles sont les conditions pour souscrire ?",
+      "Dans quels pays suis-je couvert ?"
+    ],
+    "placeholder": "Votre question…",
+    "send": "Envoyer",
+    "thinking": "L'assistant écrit…",
+    "offTopic": "Je réponds uniquement aux questions sur TempAssur et l'assurance temporaire de véhicules. Vous pouvez par exemple me demander un prix, une durée ou les pays couverts.",
+    "error": "Je n'arrive pas à répondre pour le moment. Notre équipe vous répond 7j/7 par WhatsApp ou téléphone.",
+    "limit": "Vous avez posé beaucoup de questions en peu de temps. Réessayez dans quelques minutes, ou écrivez-nous sur WhatsApp.",
+    "whatsapp": "Parler à un conseiller",
+    "notice": "Réponses générées par une IA (Mistral), à titre indicatif. N'indiquez pas de données personnelles.",
+    "privacy": "Confidentialité"
+  },
   "nav": {
     "accueil": "Accueil",
     "jeMAssure": "Je m'assure",
@@ -1855,7 +1877,7 @@
         },
         {
           "title": "4. Destinataires",
-          "body": "Les entreprises d'assurance partenaires, pour l'établissement et la gestion de vos contrats ; nos prestataires techniques (hébergement, paiement, signature électronique, envoi d'e-mails et de messages WhatsApp). WN Conseil ne vend jamais vos données personnelles."
+          "body": "Les entreprises d'assurance partenaires, pour l'établissement et la gestion de vos contrats ; nos prestataires techniques (hébergement, paiement, signature électronique, envoi d'e-mails et de messages WhatsApp). WN Conseil ne vend jamais vos données personnelles. Assistant en ligne : les questions que vous posez à l'assistant automatique du site sont transmises à Mistral AI (France), notre prestataire d'intelligence artificielle, pour y répondre ; TempAssur ne les enregistre pas. N'y indiquez pas de données personnelles."
         },
         {
           "title": "5. Durées de conservation",

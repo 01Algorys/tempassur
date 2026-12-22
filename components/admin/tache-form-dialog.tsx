@@ -20,6 +20,16 @@ export interface DossierLink {
   client?: ClientRecord | null
 }
 
+/** Nouvelle tâche préremplie (assistant du CRM) : rien n'est enregistré avant validation. */
+export interface TachePreremplie {
+  titre: string
+  type: string
+  /** AAAA-MM-JJ */
+  echeance: string | null
+  note: string | null
+  dossier: DossierLink | null
+}
+
 export const TACHE_STATUT_OPTIONS = [
   { value: "A_TRAITER", label: "En attente" },
   { value: "EN_COURS", label: "En cours" },
@@ -126,12 +136,14 @@ export function TacheFormDialog({
   onOpenChange,
   tache,
   defaultLink,
+  prefill,
   onSaved,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   tache?: TacheRecord | null
   defaultLink?: DossierLink | null
+  prefill?: TachePreremplie | null
   onSaved: (tache: TacheRecord) => void
 }) {
   const [link, setLink] = useState<DossierLink | null>(null)
@@ -147,15 +159,15 @@ export function TacheFormDialog({
   useEffect(() => {
     if (!open) return
     setError(null)
-    setTitre(tache?.titre ?? "")
-    setEcheance(toLocalInput(tache?.echeance))
-    setNote(tache?.description ?? "")
+    setTitre(tache?.titre ?? prefill?.titre ?? "")
+    setEcheance(tache ? toLocalInput(tache.echeance) : prefill?.echeance ? `${prefill.echeance}T09:00` : "")
+    setNote(tache?.description ?? prefill?.note ?? "")
     setStatut(tache?.statut ?? "A_TRAITER")
-    setType(tache?.type ?? "RAPPEL_CLIENT")
+    setType(tache?.type ?? prefill?.type ?? "RAPPEL_CLIENT")
     setTypeAutre(tache?.typeAutre ?? "")
     if (tache?.contrat) setLink({ kind: "contrat", id: tache.contrat.id, numero: tache.contrat.numero, client: tache.contrat.client })
     else if (tache?.devis) setLink({ kind: "devis", id: tache.devis.id, numero: tache.devis.numero, client: tache.devis.client })
-    else setLink(defaultLink ?? null)
+    else setLink(prefill?.dossier ?? defaultLink ?? null)
     // Réinitialisé à l'ouverture seulement (defaultLink est souvent un littéral).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, tache?.id])

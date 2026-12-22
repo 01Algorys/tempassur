@@ -7,6 +7,28 @@
     "openCalendar": "Deschideți calendarul",
     "chooseTime": "Alegeți ora"
   },
+  "assistant": {
+    "open": "Puneți o întrebare asistentului TempAssur",
+    "title": "Asistent TempAssur",
+    "subtitle": "Răspunsuri automate, 24/7",
+    "close": "Închide asistentul",
+    "reset": "Conversație nouă",
+    "greeting": "Bună ziua! Sunt asistentul automat TempAssur. Puneți-mi întrebarea dvs. despre asigurarea temporară: prețuri, durate, țări acoperite, documente…",
+    "suggestions": [
+      "Cât costă o mașină pentru 8 zile?",
+      "Care sunt condițiile de subscriere?",
+      "În ce țări sunt acoperit?"
+    ],
+    "placeholder": "Întrebarea dvs.…",
+    "send": "Trimite",
+    "thinking": "Asistentul scrie…",
+    "offTopic": "Răspund doar la întrebări despre TempAssur și asigurarea temporară a vehiculelor. De exemplu, îmi puteți cere un preț, o durată sau țările acoperite.",
+    "error": "Nu pot răspunde în acest moment. Echipa noastră vă răspunde 7 zile din 7 pe WhatsApp sau la telefon.",
+    "limit": "Ați pus multe întrebări în scurt timp. Încercați din nou peste câteva minute sau scrieți-ne pe WhatsApp.",
+    "whatsapp": "Vorbiți cu un consilier",
+    "notice": "Răspunsuri generate de o IA (Mistral), cu titlu informativ. Nu introduceți date personale.",
+    "privacy": "Confidențialitate"
+  },
   "nav": {
     "accueil": "Acasă",
     "jeMAssure": "Mă asigur",
@@ -1766,7 +1788,7 @@
         },
         {
           "title": "4. Destinatari",
-          "body": "Societățile de asigurare partenere, pentru întocmirea și gestionarea contractelor dvs.; furnizorii noștri tehnici (găzduire, plată, semnătură electronică, trimitere de e-mailuri și mesaje WhatsApp). WN Conseil nu vinde niciodată datele dvs. cu caracter personal."
+          "body": "Societățile de asigurare partenere, pentru întocmirea și gestionarea contractelor dvs.; furnizorii noștri tehnici (găzduire, plată, semnătură electronică, trimitere de e-mailuri și mesaje WhatsApp). WN Conseil nu vinde niciodată datele dvs. cu caracter personal. Asistent online: întrebările adresate asistentului automat al site-ului sunt transmise către Mistral AI (Franța), furnizorul nostru de inteligență artificială, pentru a răspunde la ele; TempAssur nu le păstrează. Nu introduceți date personale."
         },
         {
           "title": "5. Durata de păstrare",
