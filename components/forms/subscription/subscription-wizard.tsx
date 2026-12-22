@@ -16,6 +16,7 @@ import { VEHICLE_TYPES } from "@/lib/constants"
 import { createContract } from "@/lib/contract"
 import { createClient, createDevis } from "@/lib/devis"
 import { uploadSubscriptionDocuments } from "@/lib/documents"
+import { LECTURE_DOCUMENTS_ACTIVE } from "@/lib/lecture-document"
 import { routing } from "@/i18n/routing"
 import {
   calculatePrice,
@@ -35,6 +36,7 @@ import type { VehicleSlug } from "@/types"
 import { StepIndicator } from "./step-indicator"
 import { BillingSummary } from "./billing-summary"
 import { DeclarationsDialog } from "./declarations-dialog"
+import { DocumentsScanIntro, type ChampPrerempli, type ChampsPreremplis } from "./document-scan"
 import { LocalisationStep } from "./steps/localisation-step"
 import { VehicleStep } from "./steps/vehicle-step"
 import { DurationStep } from "./steps/duration-step"
@@ -127,6 +129,10 @@ export function SubscriptionWizard({ initialCategory = "automobiles" }: Subscrip
   const [uploadedDocumentKeys, setUploadedDocumentKeys] = useState<Set<string>>(new Set())
   const [isCreatingContract, setIsCreatingContract] = useState(false)
   const [paymentReady, setPaymentReady] = useState(false)
+  // Champs préremplis par la lecture des documents, rappelés à l'étape où ils apparaissent.
+  const [champsPreremplis, setChampsPreremplis] = useState<ChampsPreremplis>({})
+  const noterPreremplis = (emplacement: keyof ChampsPreremplis, champs: ChampPrerempli[]) =>
+    setChampsPreremplis((actuel) => ({ ...actuel, [emplacement]: champs }))
   const containerRef = useRef<HTMLDivElement>(null)
   const paymentStepRef = useRef<PaymentStepHandle>(null)
 
@@ -471,6 +477,7 @@ export function SubscriptionWizard({ initialCategory = "automobiles" }: Subscrip
               >
                 {currentStep.id === "duration" ? (
                   <div className="flex flex-col gap-8">
+                    {LECTURE_DOCUMENTS_ACTIVE ? <DocumentsScanIntro form={form} onRemplis={noterPreremplis} /> : null}
                     <DurationStep form={form} />
                     <EffectDateStep form={form} />
                     <VehicleStep form={form} />
@@ -481,7 +488,7 @@ export function SubscriptionWizard({ initialCategory = "automobiles" }: Subscrip
                 {currentStep.id === "details" ? (
                   <div className="flex flex-col gap-8">
                     <MotifStep form={form} />
-                    <DriverStep form={form} />
+                    <DriverStep form={form} permisPreremplis={champsPreremplis.permis_recto} onRemplis={noterPreremplis} />
                     <DocumentsConsentsStep form={form} />
                   </div>
                 ) : null}
