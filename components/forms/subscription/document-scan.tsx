@@ -11,39 +11,50 @@ import type { SubscriptionFormValues } from "@/lib/validations/subscription-sche
 
 import { FileUploadField } from "./file-upload-field"
 
-type ChampFormulaire = "immatriculation" | "nom" | "dateNaissance" | "paysObtentionPermis"
+export type ChampPrerempli = "immatriculation" | "nom" | "dateNaissance" | "paysObtentionPermis"
+
+/** Champs préremplis par document déposé, pour le rappeler à l'étape où ils apparaissent. */
+export type ChampsPreremplis = Partial<Record<EmplacementLecture, ChampPrerempli[]>>
 
 // Champ lu -> champ du formulaire. Le pays du permis n'est proposé que pour un permis français.
-const CORRESPONDANCES: { lu: keyof ChampsLus; champ: ChampFormulaire; valeur: (v: string) => string }[] = [
+const CORRESPONDANCES: { lu: keyof ChampsLus; champ: ChampPrerempli; valeur: (v: string) => string }[] = [
   { lu: "immatriculation", champ: "immatriculation", valeur: (v) => v },
   { lu: "nom", champ: "nom", valeur: (v) => v },
   { lu: "date_naissance", champ: "dateNaissance", valeur: (v) => v },
   { lu: "pays_permis", champ: "paysObtentionPermis", valeur: (v) => (v === "France" ? "FR" : "") },
 ]
 
-interface DocumentScanProps {
-  form: UseFormReturn<SubscriptionFormValues>
-  emplacement: EmplacementLecture
-}
+type Form = UseFormReturn<SubscriptionFormValues>
+type SurRemplis = (emplacement: EmplacementLecture, champs: ChampPrerempli[]) => void
 
 /**
- * Dépôt anticipé d'un document (carte grise à l'étape véhicule, permis recto à l'étape conducteur) :
- * le fichier est lu pour préremplir les champs encore vides, et il sert aussi de pièce justificative
- * (même champ que l'étape « Documents »), si bien que le client ne le dépose qu'une fois.
+ * Zone de dépôt d'un document, lu pour préremplir les champs encore vides. Le fichier sert aussi
+ * de pièce justificative (même champ que l'étape « Documents ») : le client ne le dépose qu'une fois.
  */
-export function DocumentScan({ form, emplacement }: DocumentScanProps) {
+function DepotLu({
+  form,
+  emplacement,
+  id,
+  label,
+  onRemplis,
+}: {
+  form: Form
+  emplacement: EmplacementLecture
+  id: string
+  label: string
+  onRemplis?: SurRemplis
+}) {
   const t = useTranslations("wizard.scan")
   const [etat, setEtat] = useState<"repos" | "lecture" | "rempli" | "rien">("repos")
-  const [remplis, setRemplis] = useState<ChampFormulaire[]>([])
+  const [remplis, setRemplis] = useState<ChampPrerempli[]>([])
   const lectureEnCours = useRef(0)
-
   const champFichier = emplacement === "carte_grise" ? "carteGrise" : "permisRecto"
-  const textes = emplacement === "carte_grise" ? "vehicle" : "driver"
 
   async function surFichier(fichier: File | undefined, enregistrer: (f: File | undefined) => void) {
     enregistrer(fichier)
     const numero = ++lectureEnCours.current
     setRemplis([])
+    onRemplis?.(emplacement, [])
     if (!fichier) {
       setEtat("repos")
       return
@@ -52,7 +63,7 @@ export function DocumentScan({ form, emplacement }: DocumentScanProps) {
     const lus = await lireDocument(fichier, emplacement)
     if (numero !== lectureEnCours.current) return // un autre fichier a été choisi entre-temps
 
-    const faits: ChampFormulaire[] = []
+    const faits: ChampPrerempli[] = []
     for (const { lu, champ, valeur } of CORRESPONDANCES) {
       const brut = lus[lu]
       const propose = brut ? valeur(brut) : ""
@@ -62,30 +73,23 @@ export function DocumentScan({ form, emplacement }: DocumentScanProps) {
       faits.push(champ)
     }
     setRemplis(faits)
+    onRemplis?.(emplacement, faits)
     setEtat(faits.length > 0 ? "rempli" : "rien")
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-4">
-      <div className="flex items-start gap-3">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <ScanLine className="size-5" />
-        </div>
-        <div className="flex flex-col gap-0.5">
-          <p className="text-sm font-bold text-navy">{t(`${textes}.title`)}</p>
-          <p className="text-sm leading-relaxed text-muted-foreground">{t(`${textes}.text`)}</p>
-        </div>
-      </div>
-
+    // Dans la grille à deux colonnes, un nom de fichier long doit être tronqué, pas déborder :
+    // la colonne doit pouvoir rétrécir sous la largeur naturelle du nom (minmax(0, 1fr)).
+    <div className="flex min-w-0 flex-col gap-2">
       <FormField
         control={form.control}
         name={champFichier}
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="min-w-0 grid-cols-[minmax(0,1fr)]">
             <FormControl>
               <FileUploadField
-                id={`scan-${champFichier}`}
-                label={t(`${textes}.fileLabel`)}
+                id={id}
+                label={label}
                 value={field.value}
                 onChange={(fichier) => void surFichier(fichier, field.onChange)}
                 accept="image/*,.pdf"
@@ -103,12 +107,7 @@ export function DocumentScan({ form, emplacement }: DocumentScanProps) {
             {t("reading")}
           </p>
         ) : null}
-        {etat === "rempli" ? (
-          <p className="flex items-start gap-2 text-sm text-navy">
-            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
-            {t("filled", { fields: remplis.map((champ) => t(`fields.${champ}`)).join(", ") })}
-          </p>
-        ) : null}
+        {etat === "rempli" ? <LignePrerempli champs={remplis} /> : null}
         {etat === "rien" ? (
           <p className="flex items-start gap-2 text-sm text-muted-foreground">
             <Info className="mt-0.5 size-4 shrink-0" />
@@ -116,6 +115,66 @@ export function DocumentScan({ form, emplacement }: DocumentScanProps) {
           </p>
         ) : null}
       </div>
+    </div>
+  )
+}
+
+/** « Prérempli depuis votre document : … » — aussi rappelé à l'étape où les champs apparaissent. */
+export function LignePrerempli({ champs }: { champs: ChampPrerempli[] }) {
+  const t = useTranslations("wizard.scan")
+  if (champs.length === 0) return null
+  return (
+    <p className="flex items-start gap-2 text-sm text-navy">
+      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+      {t("filled", { fields: champs.map((champ) => t(`fields.${champ}`)).join(", ") })}
+    </p>
+  )
+}
+
+/**
+ * Tout en haut du formulaire : le client voit d'emblée qu'il peut déposer sa carte grise et son
+ * permis pour ne pas tout saisir. Sans cela il remplit tout à la main puis dépose ses documents à
+ * la fin, et la lecture ne lui sert plus à rien.
+ */
+export function DocumentsScanIntro({ form, onRemplis }: { form: Form; onRemplis?: SurRemplis }) {
+  const t = useTranslations("wizard.scan")
+  return (
+    <div className="flex flex-col gap-4 rounded-2xl border-2 border-primary/30 bg-primary/5 p-4 sm:p-5">
+      <div className="flex items-start gap-3">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+          <ScanLine className="size-6" />
+        </div>
+        <div className="flex flex-col gap-1">
+          <p className="text-base font-bold text-navy">{t("intro.title")}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t("intro.text")}</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <DepotLu form={form} emplacement="carte_grise" id="scan-carteGrise" label={t("intro.carteGrise")} onRemplis={onRemplis} />
+        <DepotLu form={form} emplacement="permis_recto" id="scan-permisRecto" label={t("intro.permis")} onRemplis={onRemplis} />
+      </div>
+
+      <p className="text-xs leading-relaxed text-muted-foreground">{t("intro.manual")}</p>
+    </div>
+  )
+}
+
+/** Rappel à l'étape conducteur, pour le client qui n'a pas déposé son permis en haut du formulaire. */
+export function DocumentScan({ form, emplacement, onRemplis }: { form: Form; emplacement: EmplacementLecture; onRemplis?: SurRemplis }) {
+  const t = useTranslations("wizard.scan")
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+      <div className="flex items-start gap-3">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <ScanLine className="size-5" />
+        </div>
+        <div className="flex flex-col gap-0.5">
+          <p className="text-sm font-bold text-navy">{t("driver.title")}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t("driver.text")}</p>
+        </div>
+      </div>
+      <DepotLu form={form} emplacement={emplacement} id="scan-permisRecto-etape2" label={t("driver.fileLabel")} onRemplis={onRemplis} />
     </div>
   )
 }

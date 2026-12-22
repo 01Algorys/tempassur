@@ -490,10 +490,12 @@
       "compressing": "Compressione del file…"
     },
     "scan": {
-      "vehicle": {
-        "title": "Risparmi tempo con la carta di circolazione",
-        "text": "La carichi ora: compiliamo la targa per lei. Potrà correggerla e non dovrà caricarla una seconda volta.",
-        "fileLabel": "Carta di circolazione (facoltativa in questa fase)"
+      "intro": {
+        "title": "Faccia prima: carichi subito i suoi documenti",
+        "text": "Carichi la carta di circolazione e il fronte della patente: compiliamo la targa, il cognome, la data di nascita e il paese della patente. Lei verifica e completa il resto.",
+        "carteGrise": "Carta di circolazione",
+        "permis": "Patente di guida (fronte)",
+        "manual": "Preferisce inserire tutto a mano? Prosegua qui sotto: caricherà i documenti alla fine."
       },
       "driver": {
         "title": "Risparmi tempo con la patente",
