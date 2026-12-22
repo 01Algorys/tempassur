@@ -10,7 +10,7 @@ import { Footer } from "@/components/layout/footer"
 import { CookieConsentBanner } from "@/components/shared/cookie-consent-banner"
 import { FloatingWhatsappButton } from "@/components/shared/floating-whatsapp-button"
 import { AssistantLauncher } from "@/components/assistant/assistant-launcher"
-import { ASSISTANT_ACTIF } from "@/lib/assistant/types"
+import { assistantVisible } from "@/lib/assistant/types"
 import { getMinPricePerDay } from "@/lib/pricing"
 import { isPreprodEnv, siteConfig } from "@/lib/site"
 import { routing, RTL_LOCALES, type Locale } from "@/i18n/routing"
@@ -170,7 +170,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
           <main className="flex-1">{children}</main>
           <Footer />
           <FloatingWhatsappButton />
-          {ASSISTANT_ACTIF ? <AssistantLauncher /> : null}
+          {assistantVisible(locale) ? <AssistantLauncher /> : null}
           <CookieConsentBanner gtmId={GTM_CONTAINER_ID} />
         </NextIntlClientProvider>
         {/* Vercel Speed Insights : mesure des performances réelles (Core Web Vitals), sans cookie. */}
