@@ -512,10 +512,12 @@
       "compressing": "Datei wird komprimiert…"
     },
     "scan": {
-      "vehicle": {
-        "title": "Sparen Sie Zeit mit Ihrer Zulassungsbescheinigung",
-        "text": "Laden Sie sie jetzt hoch: Wir tragen das Kennzeichen für Sie ein. Sie können es korrigieren und müssen das Dokument nicht noch einmal hochladen.",
-        "fileLabel": "Zulassungsbescheinigung (in diesem Schritt freiwillig)"
+      "intro": {
+        "title": "Schneller ans Ziel: Laden Sie zuerst Ihre Dokumente hoch",
+        "text": "Laden Sie Ihre Zulassungsbescheinigung und die Vorderseite Ihres Führerscheins hoch: Wir tragen Kennzeichen, Nachname, Geburtsdatum und Ausstellungsland ein. Sie prüfen die Angaben und ergänzen den Rest.",
+        "carteGrise": "Zulassungsbescheinigung",
+        "permis": "Führerschein (Vorderseite)",
+        "manual": "Möchten Sie lieber alles selbst eingeben? Fahren Sie einfach unten fort: Die Dokumente laden Sie dann am Ende hoch."
       },
       "driver": {
         "title": "Sparen Sie Zeit mit Ihrem Führerschein",

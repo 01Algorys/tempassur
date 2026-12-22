@@ -512,10 +512,12 @@
       "compressing": "Comprimiendo archivo…"
     },
     "scan": {
-      "vehicle": {
-        "title": "Ahorre tiempo con su permiso de circulación",
-        "text": "Súbalo ahora y rellenaremos la matrícula por usted. Podrá corregirla y no tendrá que subirlo de nuevo.",
-        "fileLabel": "Permiso de circulación (opcional en este paso)"
+      "intro": {
+        "title": "Vaya más rápido: suba primero sus documentos",
+        "text": "Suba su permiso de circulación y el anverso de su permiso de conducir: rellenamos la matrícula, su apellido, su fecha de nacimiento y el país del permiso. Usted lo comprueba y completa el resto.",
+        "carteGrise": "Permiso de circulación",
+        "permis": "Permiso de conducir (anverso)",
+        "manual": "¿Prefiere escribirlo todo usted mismo? Continúe más abajo: subirá sus documentos al final."
       },
       "driver": {
         "title": "Ahorre tiempo con su permiso de conducir",

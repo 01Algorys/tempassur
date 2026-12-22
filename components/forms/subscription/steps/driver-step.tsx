@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { useFieldArray, type UseFormReturn } from "react-hook-form"
 import { Info, Minus, Plus } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
@@ -14,7 +15,7 @@ import { LECTURE_DOCUMENTS_ACTIVE } from "@/lib/lecture-document"
 import { CIVILITE_OPTIONS, type SubscriptionFormValues } from "@/lib/validations/subscription-schema"
 
 import { yearsAgo } from "../date-bounds"
-import { DocumentScan } from "../document-scan"
+import { DocumentScan, LignePrerempli, type ChampPrerempli, type ChampsPreremplis } from "../document-scan"
 import { EuDateInput } from "../eu-date-input"
 
 const fieldClass = "h-11 rounded-lg"
@@ -22,6 +23,9 @@ const triggerClass = "h-11 w-full rounded-lg"
 
 interface DriverStepProps {
   form: UseFormReturn<SubscriptionFormValues>
+  // Champs préremplis depuis le permis déposé en haut du formulaire (étape 1).
+  permisPreremplis?: ChampPrerempli[]
+  onRemplis?: (emplacement: keyof ChampsPreremplis, champs: ChampPrerempli[]) => void
 }
 
 function AddButton({ label, onClick }: { label: string; onClick: () => void }) {
@@ -43,7 +47,7 @@ function RemoveButton({ label, onClick }: { label: string; onClick: () => void }
   )
 }
 
-export function DriverStep({ form }: DriverStepProps) {
+export function DriverStep({ form, permisPreremplis = [], onRemplis }: DriverStepProps) {
   const t = useTranslations("wizard.driver")
   const tCommon = useTranslations("common")
   const tCivilite = useTranslations("pricingLabels.civilite")
@@ -55,6 +59,8 @@ export function DriverStep({ form }: DriverStepProps) {
 
   const paysImmatriculation = form.watch("paysImmatriculation")
   const paysObtentionPermis = form.watch("paysObtentionPermis")
+  // Permis déjà déposé à l'ouverture de cette étape (en haut du formulaire) : on ne le redemande pas.
+  const [permisDejaDepose] = useState(() => Boolean(form.getValues("permisRecto")))
 
   const registrationCase = getRegistrationCase(paysImmatriculation)
   const showProofOfDomicileNotice =
@@ -70,7 +76,13 @@ export function DriverStep({ form }: DriverStepProps) {
           {t("whoCanSubscribeNotice")}
         </div>
 
-        {LECTURE_DOCUMENTS_ACTIVE ? <DocumentScan form={form} emplacement="permis_recto" /> : null}
+        {LECTURE_DOCUMENTS_ACTIVE ? (
+          permisDejaDepose ? (
+            <LignePrerempli champs={permisPreremplis} />
+          ) : (
+            <DocumentScan form={form} emplacement="permis_recto" onRemplis={onRemplis} />
+          )
+        ) : null}
 
         <div className="flex flex-col gap-4">
           <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("identity")}</p>

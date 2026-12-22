@@ -512,10 +512,12 @@
       "compressing": "Compressing file…"
     },
     "scan": {
-      "vehicle": {
-        "title": "Save time with your registration certificate",
-        "text": "Upload it now and we will fill in the registration number for you. You can correct it, and you will not have to upload it again.",
-        "fileLabel": "Registration certificate (optional at this step)"
+      "intro": {
+        "title": "Go faster: upload your documents first",
+        "text": "Upload your registration certificate and the front of your driving licence: we fill in the registration number, your last name, your date of birth and the licence country. You check them and complete the rest.",
+        "carteGrise": "Registration certificate",
+        "permis": "Driving licence (front)",
+        "manual": "Prefer to type everything yourself? Just carry on below: you will upload your documents at the end."
       },
       "driver": {
         "title": "Save time with your driving licence",

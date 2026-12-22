@@ -512,10 +512,12 @@
       "compressing": "Compression du fichier…"
     },
     "scan": {
-      "vehicle": {
-        "title": "Gagnez du temps avec votre carte grise",
-        "text": "Déposez-la maintenant : nous remplissons l'immatriculation pour vous. Vous pourrez la corriger, et vous n'aurez pas à la déposer une seconde fois.",
-        "fileLabel": "Carte grise (facultatif à cette étape)"
+      "intro": {
+        "title": "Allez plus vite : déposez d'abord vos documents",
+        "text": "Déposez votre carte grise et le recto de votre permis : nous remplissons l'immatriculation, votre nom, votre date de naissance et le pays du permis. Vous vérifiez et complétez le reste.",
+        "carteGrise": "Carte grise",
+        "permis": "Permis de conduire (recto)",
+        "manual": "Vous préférez tout saisir vous-même ? Continuez simplement ci-dessous : vous déposerez vos documents à la fin."
       },
       "driver": {
         "title": "Gagnez du temps avec votre permis",

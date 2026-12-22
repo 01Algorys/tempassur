@@ -512,10 +512,12 @@
       "compressing": "Se comprimă fișierul…"
     },
     "scan": {
-      "vehicle": {
-        "title": "Câștigați timp cu certificatul de înmatriculare",
-        "text": "Încărcați-l acum: completăm numărul de înmatriculare pentru dumneavoastră. Îl puteți corecta și nu va trebui să îl încărcați din nou.",
-        "fileLabel": "Certificat de înmatriculare (opțional la acest pas)"
+      "intro": {
+        "title": "Mai rapid: încărcați mai întâi documentele",
+        "text": "Încărcați certificatul de înmatriculare și fața permisului de conducere: completăm numărul de înmatriculare, numele, data nașterii și țara permisului. Verificați și completați restul.",
+        "carteGrise": "Certificat de înmatriculare",
+        "permis": "Permis de conducere (față)",
+        "manual": "Preferați să completați totul manual? Continuați mai jos: veți încărca documentele la final."
       },
       "driver": {
         "title": "Câștigați timp cu permisul de conducere",
