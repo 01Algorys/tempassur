@@ -7,6 +7,28 @@
     "openCalendar": "Apri il calendario",
     "chooseTime": "Scegli un orario"
   },
+  "assistant": {
+    "open": "Fai una domanda all'assistente TempAssur",
+    "title": "Assistente TempAssur",
+    "subtitle": "Risposte automatiche, 24 ore su 24",
+    "close": "Chiudi l'assistente",
+    "reset": "Nuova conversazione",
+    "greeting": "Buongiorno! Sono l'assistente automatico di TempAssur. Mi faccia la sua domanda sull'assicurazione temporanea: prezzi, durate, paesi coperti, documenti…",
+    "suggestions": [
+      "Quanto costa un'auto per 8 giorni?",
+      "Quali sono le condizioni per sottoscrivere?",
+      "In quali paesi sono coperto?"
+    ],
+    "placeholder": "La sua domanda…",
+    "send": "Invia",
+    "thinking": "L'assistente sta scrivendo…",
+    "offTopic": "Rispondo solo a domande su TempAssur e sull'assicurazione temporanea di veicoli. Può chiedermi, ad esempio, un prezzo, una durata o i paesi coperti.",
+    "error": "Al momento non riesco a rispondere. Il nostro team è disponibile 7 giorni su 7 via WhatsApp o telefono.",
+    "limit": "Ha fatto molte domande in poco tempo. Riprovi tra qualche minuto o ci scriva su WhatsApp.",
+    "whatsapp": "Parla con un consulente",
+    "notice": "Risposte generate da un'IA (Mistral), a titolo indicativo. Non inserisca dati personali.",
+    "privacy": "Privacy"
+  },
   "nav": {
     "accueil": "Home",
     "jeMAssure": "Mi assicuro",
@@ -1767,7 +1789,7 @@
         },
         {
           "title": "4. Destinatari",
-          "body": "Le compagnie di assicurazione partner, per la predisposizione e la gestione dei tuoi contratti; i nostri fornitori tecnici (hosting, pagamento, firma elettronica, invio di e-mail e messaggi WhatsApp). WN Conseil non vende mai i tuoi dati personali."
+          "body": "Le compagnie di assicurazione partner, per la predisposizione e la gestione dei tuoi contratti; i nostri fornitori tecnici (hosting, pagamento, firma elettronica, invio di e-mail e messaggi WhatsApp). WN Conseil non vende mai i tuoi dati personali. Assistente online: le domande poste all'assistente automatico del sito sono trasmesse a Mistral AI (Francia), nostro fornitore di intelligenza artificiale, per rispondervi; TempAssur non le conserva. Non vi inserisca dati personali."
         },
         {
           "title": "5. Periodi di conservazione",

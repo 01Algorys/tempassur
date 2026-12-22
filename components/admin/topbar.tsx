@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useAdminNotifications } from "@/lib/admin/hooks/use-admin-notifications"
 import type { AdminTokenPayload } from "@/lib/admin/auth-token"
+import { AssistantCrm } from "@/components/admin/assistant-crm"
 import { AdminMobileNav } from "@/components/admin/mobile-nav"
 import type { AdminAccess } from "@/lib/admin/permissions"
 
@@ -53,6 +54,7 @@ export function AdminTopbar({ user, access }: { user: AdminTokenPayload; access:
       <div className="hidden lg:block" />
 
       <div className="flex items-center gap-1.5">
+        <AssistantCrm />
         <Button
           variant="ghost"
           size="icon"

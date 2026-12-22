@@ -25,6 +25,7 @@ const ACTION_LABELS: Record<string, string> = {
   ADMIN_USER_CREATED: "Compte admin créé",
   ADMIN_USER_DELETED: "Compte admin supprimé",
   SETTINGS_UPDATED: "Paramètres modifiés",
+  ASSISTANT_IA: "Question à l'assistant IA",
 }
 
 const ACTION_BADGE: Record<string, string> = {
@@ -35,6 +36,7 @@ const ACTION_BADGE: Record<string, string> = {
   ADMIN_USER_CREATED: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   ADMIN_USER_DELETED: "bg-red-500/10 text-red-600 dark:text-red-400",
   SETTINGS_UPDATED: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  ASSISTANT_IA: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
 }
 
 const PAGE_SIZE = 30
