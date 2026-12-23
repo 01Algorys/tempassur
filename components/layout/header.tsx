@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Link } from "@/i18n/navigation"
 import { motion } from "framer-motion"
-import { Menu, Phone } from "lucide-react"
+import { Menu, Phone, UserRound } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Logo } from "@/components/shared/logo"
@@ -137,6 +137,11 @@ export function Header() {
           >
             {tHeader("onlineCta")}
           </Button>
+          <Button asChild variant="ghost" size="icon" className="rounded-full">
+            <Link href="/mon-compte" prefetch={false} aria-label={t("monCompte")} title={t("monCompte")}>
+              <UserRound className="size-4.5" />
+            </Link>
+          </Button>
           <LanguageSwitcher />
         </div>
 
@@ -189,6 +194,15 @@ export function Header() {
                     </SheetClose>
                   )
                 )}
+                <SheetClose asChild>
+                  <Link
+                    href="/mon-compte"
+                    prefetch={false}
+                    className="flex items-center gap-2 rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-secondary"
+                  >
+                    <UserRound className="size-4.5" /> {t("monCompte")}
+                  </Link>
+                </SheetClose>
               </nav>
               <div className="mt-4 flex flex-col gap-2 border-t border-border px-4 pt-4">
                 <TelLink

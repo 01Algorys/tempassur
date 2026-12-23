@@ -140,21 +140,18 @@
       "submit": "Enviar"
     },
     "login": {
-      "successMessage": "Ha iniciado sesión. Redirigiendo a su espacio...",
-      "emailLabel": "Correo electrónico",
+      "emailLabel": "Correo electrónico utilizado en su solicitud",
       "emailPlaceholder": "juana@ejemplo.com",
-      "passwordLabel": "Contraseña",
-      "submit": "Iniciar sesión"
-    },
-    "register": {
-      "successMessage": "¡Cuenta creada! Revise su correo electrónico para confirmar su dirección y obtener su primer presupuesto.",
-      "fullNameLabel": "Nombre completo",
-      "fullNamePlaceholder": "Juana Pérez",
-      "emailLabel": "Correo electrónico",
-      "emailPlaceholder": "juana@ejemplo.com",
-      "passwordLabel": "Contraseña",
-      "confirmPasswordLabel": "Confirmar contraseña",
-      "submit": "Crear cuenta"
+      "sendCode": "Recibir mi código",
+      "codeSent": "Si existe una solicitud con <email></email>, le acabamos de enviar un código de 6 cifras. Revise también la carpeta de spam.",
+      "codeLabel": "Código de 6 cifras",
+      "submit": "Iniciar sesión",
+      "resend": "Enviar otro código",
+      "changeEmail": "Cambiar de dirección",
+      "invalidEmail": "Indique un correo electrónico válido.",
+      "invalidCode": "Este código es incorrecto o ha caducado.",
+      "tooMany": "Demasiados intentos. Vuelva a intentarlo en 15 minutos.",
+      "unavailable": "El servicio no está disponible en este momento. Vuelva a intentarlo en unos minutos."
     }
   },
   "paymentHelp": {
@@ -1380,7 +1377,9 @@
       "checkEmail": "<b>Revise su correo electrónico</b> (incluida la carpeta de spam): recibirá en los próximos minutos un enlace seguro para <b>firmar electrónicamente sus documentos</b>.",
       "nextStep": "<b>Próximo paso: firme los documentos recibidos por correo electrónico</b> para que la garantía entre en vigor.",
       "urgentHeading": "¿Hora de efecto inminente o ya pasada?",
-      "urgentBody": "Si no ha recibido el correo electrónico, contáctenos de inmediato para acelerar el proceso: <b>WhatsApp (recomendado)</b> o teléfono:"
+      "urgentBody": "Si no ha recibido el correo electrónico, contáctenos de inmediato para acelerar el proceso: <b>WhatsApp (recomendado)</b> o teléfono:",
+      "followUp": "Siga su solicitud y encuentre sus documentos en su cuenta, con su correo electrónico.",
+      "followUpCta": "Seguir mi solicitud"
     },
     "notFound": {
       "title": "Vaya, esta página no existe.",
@@ -1505,31 +1504,75 @@
     },
     "monCompte": {
       "metaTitle": "Mi cuenta",
-      "metaDescription": "Inicie sesión o cree una cuenta para gestionar sus contratos.",
-      "heroTitle": "Mi cuenta",
-      "heroDescription": "Inicie sesión para gestionar sus contratos, o cree una cuenta en pocos segundos.",
-      "login": "Iniciar sesión",
-      "register": "Crear una cuenta"
+      "metaDescription": "Siga sus solicitudes de seguro temporal y descargue sus contratos.",
+      "title": "Mi cuenta",
+      "hello": "Hola, {prenom}",
+      "signOut": "Cerrar sesión",
+      "emptyTitle": "Ninguna solicitud por el momento",
+      "emptyBody": "No hemos encontrado ninguna solicitud de TempAssur con este correo electrónico.",
+      "newRequest": "Hacer una solicitud",
+      "contract": "Contrato",
+      "request": "Solicitud",
+      "plate": "Matrícula",
+      "period": "Periodo solicitado",
+      "amount": "Importe",
+      "createdOn": "Solicitud del {date}",
+      "toProvide": "Documentos que debe enviarnos",
+      "refused": "rechazado, vuelva a enviarlo",
+      "files": "Sus documentos",
+      "noFiles": "Su contrato aparecerá aquí en cuanto nuestro equipo lo haya añadido.",
+      "invoice": "Factura {numero}",
+      "download": "Descargar",
+      "helpTitle": "¿Una pregunta sobre su solicitud?",
+      "helpBody": "Escríbanos indicando la referencia de su solicitud.",
+      "unavailableTitle": "Sus solicitudes no están disponibles en este momento",
+      "unavailableBody": "Vuelva a intentarlo en unos minutos. Sus solicitudes no se han perdido.",
+      "statut": {
+        "RECUE": {
+          "label": "Solicitud recibida",
+          "description": "Hemos recibido su solicitud. Firme los documentos recibidos por correo si aún no lo ha hecho."
+        },
+        "EN_TRAITEMENT": {
+          "label": "En curso",
+          "description": "Nuestro equipo está tramitando su solicitud."
+        },
+        "INFO_MANQUANTE": {
+          "label": "Falta información",
+          "description": "Nos falta algo para avanzar. Contáctenos para enviárnoslo."
+        },
+        "PAIEMENT": {
+          "label": "Pendiente de pago",
+          "description": "Esperamos su pago para continuar."
+        },
+        "PRET": {
+          "label": "Contrato listo",
+          "description": "Su solicitud está tramitada."
+        },
+        "EXPIRE": {
+          "label": "Finalizado",
+          "description": "El periodo de este contrato ha terminado."
+        },
+        "RESILIE": {
+          "label": "Rescindido",
+          "description": "Este contrato ha finalizado."
+        },
+        "NON_FINALISEE": {
+          "label": "Solicitud sin finalizar",
+          "description": "Esta solicitud no llegó al pago."
+        }
+      }
     },
     "login": {
-      "metaTitle": "Inicio de sesión",
-      "metaDescription": "Inicie sesión en su cuenta de TempAssur para gestionar sus contratos y certificados.",
-      "title": "Bienvenido de nuevo",
-      "description": "Inicie sesión para gestionar sus contratos, encontrar sus certificados y consultar sus garantías.",
-      "footerText": "¿No tiene una cuenta?",
-      "footerLinkLabel": "Crear una cuenta"
-    },
-    "register": {
-      "metaTitle": "Crear una cuenta",
-      "metaDescription": "Cree gratis su cuenta de TempAssur para obtener un presupuesto instantáneo y gestionar sus contratos en línea.",
-      "title": "Cree su cuenta",
-      "description": "Únase a los conductores que gestionan su seguro temporal en línea con TempAssur.",
-      "footerText": "¿Ya tiene una cuenta?",
-      "footerLinkLabel": "Iniciar sesión"
+      "metaTitle": "Iniciar sesión",
+      "metaDescription": "Acceda a su cuenta TempAssur para seguir su solicitud y descargar su contrato.",
+      "title": "Su cuenta",
+      "description": "Siga su solicitud y descargue su contrato. Su cuenta ya existe si hizo una solicitud con esta dirección de correo.",
+      "footerText": "¿Aún no tiene una solicitud?",
+      "footerLinkLabel": "Asegurarme en línea"
     }
   },
   "authShell": {
-    "dataPrivacy": "Sus datos están cifrados de extremo a extremo y nunca se comparten sin su consentimiento."
+    "dataPrivacy": "Acceso con un código enviado a su correo: sin contraseña que recordar."
   },
   "faq": {
     "meta": {

@@ -140,21 +140,18 @@
       "submit": "Send"
     },
     "login": {
-      "successMessage": "You are signed in. Redirecting to your account...",
-      "emailLabel": "E-mail",
+      "emailLabel": "E-mail address used for your request",
       "emailPlaceholder": "jane@example.com",
-      "passwordLabel": "Password",
-      "submit": "Sign in"
-    },
-    "register": {
-      "successMessage": "Account created! Check your inbox to confirm your address and get your first quote.",
-      "fullNameLabel": "Full name",
-      "fullNamePlaceholder": "Jane Doe",
-      "emailLabel": "E-mail",
-      "emailPlaceholder": "jane@example.com",
-      "passwordLabel": "Password",
-      "confirmPasswordLabel": "Confirm password",
-      "submit": "Create account"
+      "sendCode": "Send me a code",
+      "codeSent": "If a request exists for <email></email>, a 6-digit code has just been sent to you. Please check your spam folder too.",
+      "codeLabel": "6-digit code",
+      "submit": "Sign in",
+      "resend": "Send a new code",
+      "changeEmail": "Change address",
+      "invalidEmail": "Enter a valid e-mail address.",
+      "invalidCode": "This code is wrong or has expired.",
+      "tooMany": "Too many attempts. Try again in 15 minutes.",
+      "unavailable": "The service is temporarily unavailable. Try again in a few minutes."
     }
   },
   "paymentHelp": {
@@ -1379,7 +1376,9 @@
       "checkEmail": "<b>Check your inbox</b> (including spam) : within the next few minutes you'll receive a secure link to <b>electronically sign your documents</b>.",
       "nextStep": "<b>Next step: sign the documents received by e-mail</b> for the cover to take effect.",
       "urgentHeading": "Effective time imminent or already passed?",
-      "urgentBody": "If you haven't received the e-mail, contact us immediately to speed up processing: <b>WhatsApp (recommended)</b> or phone:"
+      "urgentBody": "If you haven't received the e-mail, contact us immediately to speed up processing: <b>WhatsApp (recommended)</b> or phone:",
+      "followUp": "Follow your request and find your documents in your account, using your e-mail address.",
+      "followUpCta": "Follow my request"
     },
     "notFound": {
       "title": "Oops, this page doesn't exist.",
@@ -1504,31 +1503,75 @@
     },
     "monCompte": {
       "metaTitle": "My account",
-      "metaDescription": "Sign in or create an account to manage your contracts.",
-      "heroTitle": "My account",
-      "heroDescription": "Sign in to manage your contracts, or create an account in a few seconds.",
-      "login": "Sign in",
-      "register": "Create an account"
+      "metaDescription": "Follow your temporary insurance requests and download your contracts.",
+      "title": "My account",
+      "hello": "Hello {prenom}",
+      "signOut": "Sign out",
+      "emptyTitle": "No request yet",
+      "emptyBody": "We found no TempAssur request with this e-mail address.",
+      "newRequest": "Make a request",
+      "contract": "Contract",
+      "request": "Request",
+      "plate": "Registration number",
+      "period": "Requested period",
+      "amount": "Amount",
+      "createdOn": "Request of {date}",
+      "toProvide": "Documents to send us",
+      "refused": "refused, please resend",
+      "files": "Your documents",
+      "noFiles": "Your contract will appear here once our team has added it.",
+      "invoice": "Invoice {numero}",
+      "download": "Download",
+      "helpTitle": "A question about your request?",
+      "helpBody": "Write to us and mention your request reference.",
+      "unavailableTitle": "Your requests are temporarily unavailable",
+      "unavailableBody": "Try again in a few minutes. Your requests are not lost.",
+      "statut": {
+        "RECUE": {
+          "label": "Request received",
+          "description": "We have received your request. Sign the documents sent by e-mail if you have not done so yet."
+        },
+        "EN_TRAITEMENT": {
+          "label": "In progress",
+          "description": "Our team is working on your request."
+        },
+        "INFO_MANQUANTE": {
+          "label": "Information missing",
+          "description": "We need something from you to continue. Contact us to send it."
+        },
+        "PAIEMENT": {
+          "label": "Awaiting payment",
+          "description": "We are waiting for your payment to continue."
+        },
+        "PRET": {
+          "label": "Contract ready",
+          "description": "Your request has been processed."
+        },
+        "EXPIRE": {
+          "label": "Ended",
+          "description": "The period of this contract is over."
+        },
+        "RESILIE": {
+          "label": "Cancelled",
+          "description": "This contract has been ended."
+        },
+        "NON_FINALISEE": {
+          "label": "Request not completed",
+          "description": "This request did not reach the payment step."
+        }
+      }
     },
     "login": {
       "metaTitle": "Sign in",
-      "metaDescription": "Sign in to your TempAssur account to manage your contracts and certificates.",
-      "title": "Welcome back",
-      "description": "Sign in to manage your contracts, retrieve your certificates and track your coverage.",
-      "footerText": "Don't have an account?",
-      "footerLinkLabel": "Create an account"
-    },
-    "register": {
-      "metaTitle": "Create an account",
-      "metaDescription": "Create your TempAssur account for free to get an instant quote and manage your contracts online.",
-      "title": "Create your account",
-      "description": "Join the drivers who manage their temporary insurance online with TempAssur.",
-      "footerText": "Already have an account?",
-      "footerLinkLabel": "Sign in"
+      "metaDescription": "Sign in to your TempAssur account to follow your request and download your contract.",
+      "title": "Your account",
+      "description": "Follow your request and download your contract. Your account already exists if you made a request with this e-mail address.",
+      "footerText": "No request yet?",
+      "footerLinkLabel": "Get insured online"
     }
   },
   "authShell": {
-    "dataPrivacy": "Your data is encrypted end-to-end and is never shared without your consent."
+    "dataPrivacy": "Sign in with a code sent to your e-mail: no password to remember."
   },
   "faq": {
     "meta": {

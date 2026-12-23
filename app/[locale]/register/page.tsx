@@ -1,32 +1,9 @@
-import type { Metadata } from "next"
-import { getTranslations } from "next-intl/server"
+import { getLocale } from "next-intl/server"
 
-import { AuthShell } from "@/components/layout/auth-shell"
-import { RegisterForm } from "@/components/forms/register-form"
-import { pageMetadata } from "@/lib/seo"
+import type { Locale } from "@/i18n/routing"
+import { redirect } from "@/i18n/navigation"
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("pages.register")
-  return pageMetadata({
-    path: "/register",
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    robots: { index: false, follow: true },
-  })
-}
-
+// Plus d'inscription : l'espace client s'ouvre avec l'e-mail utilisé pour la demande.
 export default async function RegisterPage() {
-  const t = await getTranslations("pages.register")
-
-  return (
-    <AuthShell
-      title={t("title")}
-      description={t("description")}
-      footerText={t("footerText")}
-      footerLinkLabel={t("footerLinkLabel")}
-      footerLinkHref="/login"
-    >
-      <RegisterForm />
-    </AuthShell>
-  )
+  redirect({ href: "/login", locale: (await getLocale()) as Locale })
 }

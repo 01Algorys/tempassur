@@ -24,7 +24,7 @@ export default async function LoginPage() {
       description={t("description")}
       footerText={t("footerText")}
       footerLinkLabel={t("footerLinkLabel")}
-      footerLinkHref="/register"
+      footerLinkHref="/souscription"
     >
       <LoginForm />
     </AuthShell>

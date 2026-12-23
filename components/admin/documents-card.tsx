@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import { Download, FileText, Mic, Pencil, Trash2, Upload } from "lucide-react"
+import { Download, Eye, EyeOff, FileText, Mic, Pencil, Trash2, Upload } from "lucide-react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -55,6 +56,7 @@ export function UploadDocumentDialog({
   const [typeId, setTypeId] = useState("")
   const [note, setNote] = useState("")
   const [files, setFiles] = useState<File[]>([])
+  const [visibleClient, setVisibleClient] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -63,6 +65,7 @@ export function UploadDocumentDialog({
     setTypeId("")
     setNote("")
     setFiles([])
+    setVisibleClient(false)
     setError(null)
     fetch("/api/admin/crm/documents?full=1&page=1&pageSize=1")
       .then((r) => (r.ok ? r.json() : null))
@@ -78,6 +81,7 @@ export function UploadDocumentDialog({
       const formData = ownerFormData(owner)
       if (typeId) formData.append("typeDocumentId", typeId)
       if (note.trim()) formData.append("note", note.trim())
+      if (visibleClient) formData.append("visibleClient", "1")
       if (accept === "audio/*") formData.append("libelleAutre", "Audio")
       for (const f of files) formData.append("file", f)
       const res = await uploadAdminDocuments(formData)
@@ -131,6 +135,12 @@ export function UploadDocumentDialog({
             <Label>Note</Label>
             <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
           </div>
+          {accept === "audio/*" || !(owner.contratId || owner.devisId) ? null : (
+            <Label className="flex items-center gap-2 font-normal">
+              <Checkbox checked={visibleClient} onCheckedChange={(v) => setVisibleClient(v === true)} />
+              Visible par le client dans son espace TempAssur
+            </Label>
+          )}
           {error ? <p className="text-sm text-destructive">{error}</p> : null}
         </div>
         <DialogFooter>
@@ -224,12 +234,46 @@ function useDocumentActions(onChange: () => void) {
   return { setEditing, setDeleting, dialogs }
 }
 
+// Partage d'un document avec le client (espace client TempAssur). Rien n'est partagé par défaut.
+function PartageClientButton({ doc, onChange }: { doc: DocumentRecord; onChange: () => void }) {
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState(false)
+  const visible = !!doc.visibleClient
+  const action = visible ? "Ne plus montrer au client" : "Montrer au client"
+
+  return (
+    <Button
+      variant={visible ? "secondary" : "ghost"}
+      size="sm"
+      disabled={saving}
+      title={error ? "Échec de l'enregistrement, réessayez." : `${action} dans son espace TempAssur`}
+      aria-pressed={visible}
+      onClick={async () => {
+        setSaving(true)
+        const res = await fetch(`/api/admin/crm/documents/${doc.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ visibleClient: !visible }),
+        }).catch(() => null)
+        setSaving(false)
+        setError(!res?.ok)
+        if (res?.ok) onChange()
+      }}
+    >
+      {visible ? <Eye className="text-emerald-600" /> : <EyeOff className="text-muted-foreground" />}
+      <span className={error ? "text-destructive" : undefined}>{error ? "Échec" : visible ? "Visible client" : "Interne"}</span>
+    </Button>
+  )
+}
+
 function DocumentRow({
   doc,
+  onChange,
   onEditNote,
   onDelete,
 }: {
   doc: DocumentRecord
+  onChange: () => void
   onEditNote: () => void
   onDelete: () => void
 }) {
@@ -258,6 +302,7 @@ function DocumentRow({
             className={DOCUMENT_STATUS_BADGE[doc.statutDocument]}
           />
         )}
+        {isAudio(doc) || !(doc.contratId || doc.devisId) ? null : <PartageClientButton doc={doc} onChange={onChange} />}
         <CloudBackupBadge doc={doc} />
         <a href={proxiedFileUrl(doc.url, name)} aria-label="Télécharger">
           <Download className="size-4 shrink-0 text-muted-foreground hover:text-foreground" />
@@ -318,7 +363,7 @@ export function DocumentsCard({
           <div className="space-y-2">
             <CloudBackupSummary documents={shown} />
             {shown.map((doc) => (
-              <DocumentRow key={doc.id} doc={doc} onEditNote={() => setEditing(doc)} onDelete={() => setDeleting(doc)} />
+              <DocumentRow key={doc.id} doc={doc} onChange={refresh} onEditNote={() => setEditing(doc)} onDelete={() => setDeleting(doc)} />
             ))}
           </div>
         )}
