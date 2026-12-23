@@ -1612,7 +1612,25 @@
       "invoice": "Facture {numero}",
       "download": "Télécharger",
       "helpTitle": "Une question sur votre dossier ?",
-      "helpBody": "Écrivez-nous en indiquant la référence de votre demande.",
+      "helpBody": "Écrivez-nous dans la demande concernée. Si c'est urgent, appelez-nous ou contactez-nous sur WhatsApp.",
+      "conversation": {
+        "title": "Messages",
+        "open": "Écrire à notre équipe",
+        "label": "Votre message",
+        "send": "Envoyer",
+        "you": "Vous",
+        "addDocument": "Joindre un document",
+        "sendThis": "Envoyer ce document",
+        "uploading": "Envoi en cours…",
+        "formats": "PDF, JPG, PNG ou HEIC, 15 Mo maximum.",
+        "errors": {
+          "failed": "L'envoi n'a pas fonctionné. Réessayez.",
+          "tooMany": "Trop d'envois. Réessayez dans quelques minutes.",
+          "tooBig": "Ce fichier dépasse 15 Mo.",
+          "badFile": "Ce fichier n'est pas accepté. Envoyez un PDF ou une photo.",
+          "session": "Votre session est terminée. Reconnectez-vous."
+        }
+      },
       "unavailableTitle": "Vos dossiers sont momentanément indisponibles",
       "unavailableBody": "Réessayez dans quelques minutes. Vos demandes ne sont pas perdues.",
       "statut": {
@@ -1626,7 +1644,7 @@
         },
         "INFO_MANQUANTE": {
           "label": "Information manquante",
-          "description": "Il nous manque un élément pour avancer. Contactez-nous pour nous l'envoyer."
+          "description": "Il nous manque un élément pour avancer. Envoyez-le ici ou écrivez-nous."
         },
         "PAIEMENT": {
           "label": "En attente de paiement",

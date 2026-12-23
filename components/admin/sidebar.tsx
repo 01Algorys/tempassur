@@ -6,6 +6,7 @@ import { ShieldCheck } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import type { AdminAccess } from "@/lib/admin/permissions"
+import { MessagesBadge } from "@/components/admin/messages-badge"
 import { navItemsFor } from "@/components/admin/nav-items"
 
 export function AdminSidebar({ access }: { access: AdminAccess }) {
@@ -37,6 +38,7 @@ export function AdminSidebar({ access }: { access: AdminAccess }) {
             >
               <Icon className="size-4.5" />
               {item.label}
+              {item.href === "/admin-panel/messages" ? <MessagesBadge /> : null}
             </Link>
           )
         })}

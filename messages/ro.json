@@ -1523,7 +1523,25 @@
       "invoice": "Factura {numero}",
       "download": "Descărcare",
       "helpTitle": "O întrebare despre cererea dvs.?",
-      "helpBody": "Scrieți-ne și menționați referința cererii.",
+      "helpBody": "Scrieți-ne în cererea respectivă. Dacă este urgent, sunați-ne sau contactați-ne pe WhatsApp.",
+      "conversation": {
+        "title": "Mesaje",
+        "open": "Scrieți echipei noastre",
+        "label": "Mesajul dvs.",
+        "send": "Trimiteți",
+        "you": "Dvs.",
+        "addDocument": "Atașați un document",
+        "sendThis": "Trimiteți acest document",
+        "uploading": "Se trimite…",
+        "formats": "PDF, JPG, PNG sau HEIC, maximum 15 MB.",
+        "errors": {
+          "failed": "Trimiterea nu a reușit. Încercați din nou.",
+          "tooMany": "Prea multe trimiteri. Încercați din nou peste câteva minute.",
+          "tooBig": "Acest fișier depășește 15 MB.",
+          "badFile": "Acest fișier nu este acceptat. Trimiteți un PDF sau o fotografie.",
+          "session": "Sesiunea s-a încheiat. Conectați-vă din nou."
+        }
+      },
       "unavailableTitle": "Cererile dvs. sunt momentan indisponibile",
       "unavailableBody": "Reîncercați peste câteva minute. Cererile dvs. nu s-au pierdut.",
       "statut": {
@@ -1537,7 +1555,7 @@
         },
         "INFO_MANQUANTE": {
           "label": "Informații lipsă",
-          "description": "Ne lipsește ceva pentru a continua. Contactați-ne pentru a ni-l trimite."
+          "description": "Ne lipsește un element pentru a continua. Trimiteți-l aici sau scrieți-ne."
         },
         "PAIEMENT": {
           "label": "În așteptarea plății",

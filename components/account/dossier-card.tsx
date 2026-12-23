@@ -1,6 +1,7 @@
 import { AlertTriangle, Download, FileText } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
+import { Conversation, EnvoyerDocument } from "@/components/account/conversation"
 import type { DossierClient, StatutClient } from "@/lib/espace-client"
 import { cn } from "@/lib/utils"
 
@@ -54,14 +55,18 @@ export function DossierCard({ dossier }: { dossier: DossierClient }) {
           <p className="flex items-center gap-2 font-semibold">
             <AlertTriangle className="size-4 shrink-0" /> {t("toProvide")}
           </p>
-          <ul className="mt-2 list-disc space-y-1 ps-6">
+          <ul className="mt-3 space-y-3">
             {dossier.aFournir.map((p, i) => (
-              <li key={i}>
-                {p.nom}
-                {p.refuse ? ` (${t("refused")})` : ""}
+              <li key={p.id ?? i} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <span className="font-medium">
+                  <bdi>{p.nom}</bdi>
+                  {p.refuse ? ` (${t("refused")})` : ""}
+                </span>
+                <EnvoyerDocument dossier={dossier} demandeId={p.id} libelle={t("conversation.sendThis")} nomDocument={p.nom} />
               </li>
             ))}
           </ul>
+          <p className="mt-3 text-xs">{t("conversation.formats")}</p>
         </div>
       ) : null}
 
@@ -105,6 +110,8 @@ export function DossierCard({ dossier }: { dossier: DossierClient }) {
       ) : attendContrat && dossier.genre === "contrat" ? (
         <p className="mt-4 border-t border-border pt-4 text-sm text-muted-foreground">{t("noFiles")}</p>
       ) : null}
+
+      <Conversation dossier={dossier} />
     </article>
   )
 }

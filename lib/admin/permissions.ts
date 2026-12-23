@@ -43,12 +43,14 @@ export function hasPermission(access: AdminAccess | null | undefined, ...perms: 
 }
 
 // Pages du panneau → droit requis (première correspondance ; « exact » pour l'accueil).
-const PAGES: { prefix: string; exact?: boolean; perm: Permission | "super" }[] = [
+const PAGES: { prefix: string; exact?: boolean; perm: Permission | "super"; ou?: Permission[] }[] = [
   { prefix: "/admin-panel", exact: true, perm: "tableau_de_bord" },
   { prefix: "/admin-panel/clients", perm: "clients" },
   { prefix: "/admin-panel/prospects", perm: "clients" },
   { prefix: "/admin-panel/quotes", perm: "devis" },
   { prefix: "/admin-panel/contracts", perm: "contrats" },
+  // Contrats ou devis : chacun n'y voit que les dossiers de ses rubriques.
+  { prefix: "/admin-panel/messages", perm: "contrats", ou: ["devis"] },
   { prefix: "/admin-panel/partenaires", perm: "partenaires" },
   { prefix: "/admin-panel/taches", perm: "taches" },
   { prefix: "/admin-panel/documents", perm: "documents" },
@@ -64,13 +66,15 @@ const PAGES: { prefix: string; exact?: boolean; perm: Permission | "super" }[] =
 
 /** Droit requis pour une page du panneau (null : page ouverte à tout administrateur). */
 export function pagePermission(pathname: string): Permission | "super" | null {
-  const page = PAGES.find((p) => (p.exact ? pathname === p.prefix : pathname === p.prefix || pathname.startsWith(`${p.prefix}/`)))
-  return page ? page.perm : null
+  return pageFor(pathname)?.perm ?? null
 }
+
+const pageFor = (pathname: string) =>
+  PAGES.find((p) => (p.exact ? pathname === p.prefix : pathname === p.prefix || pathname.startsWith(`${p.prefix}/`)))
 
 export function canAccessPage(access: AdminAccess | null | undefined, pathname: string): boolean {
   const perm = pagePermission(pathname)
   if (!perm) return Boolean(access && ADMIN_ROLES.includes(access.role as (typeof ADMIN_ROLES)[number]))
   if (perm === "super") return isSuperAdmin(access)
-  return hasPermission(access, perm)
+  return hasPermission(access, perm, ...(pageFor(pathname)?.ou ?? []))
 }

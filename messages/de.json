@@ -1526,7 +1526,25 @@
       "invoice": "Rechnung {numero}",
       "download": "Herunterladen",
       "helpTitle": "Eine Frage zu Ihrem Antrag?",
-      "helpBody": "Schreiben Sie uns und geben Sie die Referenz Ihres Antrags an.",
+      "helpBody": "Schreiben Sie uns beim betreffenden Antrag. In dringenden Fällen rufen Sie uns an oder kontaktieren Sie uns über WhatsApp.",
+      "conversation": {
+        "title": "Nachrichten",
+        "open": "Unserem Team schreiben",
+        "label": "Ihre Nachricht",
+        "send": "Senden",
+        "you": "Sie",
+        "addDocument": "Dokument anhängen",
+        "sendThis": "Dieses Dokument senden",
+        "uploading": "Wird gesendet…",
+        "formats": "PDF, JPG, PNG oder HEIC, höchstens 15 MB.",
+        "errors": {
+          "failed": "Das Senden hat nicht funktioniert. Bitte versuchen Sie es erneut.",
+          "tooMany": "Zu viele Versuche. Bitte versuchen Sie es in einigen Minuten erneut.",
+          "tooBig": "Diese Datei ist größer als 15 MB.",
+          "badFile": "Diese Datei wird nicht akzeptiert. Senden Sie ein PDF oder ein Foto.",
+          "session": "Ihre Sitzung ist beendet. Bitte melden Sie sich erneut an."
+        }
+      },
       "unavailableTitle": "Ihre Anträge sind vorübergehend nicht verfügbar",
       "unavailableBody": "Versuchen Sie es in einigen Minuten erneut. Ihre Anträge sind nicht verloren.",
       "statut": {
@@ -1540,7 +1558,7 @@
         },
         "INFO_MANQUANTE": {
           "label": "Angaben fehlen",
-          "description": "Uns fehlt noch etwas, um fortzufahren. Kontaktieren Sie uns, um es zu senden."
+          "description": "Uns fehlt noch etwas, um fortzufahren. Senden Sie es hier oder schreiben Sie uns."
         },
         "PAIEMENT": {
           "label": "Zahlung ausstehend",

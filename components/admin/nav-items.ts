@@ -13,6 +13,7 @@ import {
   Receipt,
   CreditCard,
   Mail,
+  MessageSquare,
   BarChart3,
   ScrollText,
   DatabaseBackup,
@@ -24,15 +25,16 @@ import { hasPermission, type AdminAccess, type Permission } from "@/lib/admin/pe
 
 /** Entrées du menu accessibles à ce compte. */
 export function navItemsFor(access: AdminAccess) {
-  return ADMIN_NAV_ITEMS.filter((item) => hasPermission(access, item.perm))
+  return ADMIN_NAV_ITEMS.filter((item) => hasPermission(access, item.perm, ...(item.ou ?? [])))
 }
 
-export const ADMIN_NAV_ITEMS: { href: string; label: string; icon: LucideIcon; exact?: boolean; perm: Permission }[] = [
+export const ADMIN_NAV_ITEMS: { href: string; label: string; icon: LucideIcon; exact?: boolean; perm: Permission; ou?: Permission[] }[] = [
   { href: "/admin-panel", label: "Vue d'ensemble", icon: LayoutDashboard, exact: true, perm: "tableau_de_bord" },
   { href: "/admin-panel/clients", label: "Clients", icon: Users, perm: "clients" },
   { href: "/admin-panel/prospects", label: "Prospects", icon: UserSearch, perm: "clients" },
   { href: "/admin-panel/quotes", label: "Devis", icon: FileText, perm: "devis" },
   { href: "/admin-panel/contracts", label: "Contrats", icon: FileSignature, perm: "contrats" },
+  { href: "/admin-panel/messages", label: "Messages", icon: MessageSquare, perm: "contrats", ou: ["devis"] },
   { href: "/admin-panel/partenaires", label: "Partenaires", icon: Handshake, perm: "partenaires" },
   { href: "/admin-panel/taches", label: "Tâches", icon: ListTodo, perm: "taches" },
   { href: "/admin-panel/documents", label: "Documents", icon: FolderOpen, perm: "documents" },

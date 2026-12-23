@@ -8,6 +8,7 @@ import { DEVIS_PIPELINE_LABELS, DEVIS_PIPELINE_BADGE, dateFmt } from "@/lib/admi
 import { clientFullName, type DevisRecord, type DocumentRecord, type TacheRecord } from "@/lib/admin/crm-types"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { DocumentsCard } from "@/components/admin/documents-card"
+import { MessagesClientCard } from "@/components/admin/messages-client-card"
 import { DossierDetails } from "@/components/admin/dossier-details"
 import { DossierDetailActions } from "@/components/admin/dossier-detail-actions"
 import { DossierClientCard } from "@/components/admin/dossier-client-card"
@@ -99,6 +100,8 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
         <DocumentsCard documents={documents} devisId={devis.id} audio />
         <TachesCard taches={devis.taches} link={{ kind: "devis", id: devis.id, numero: devis.numero, client: devis.client }} />
       </div>
+
+      <MessagesClientCard genre="demande" id={devis.id} />
 
       <DocumentsCard documents={documents} devisId={devis.id} />
 

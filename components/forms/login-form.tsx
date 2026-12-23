@@ -53,7 +53,7 @@ export function LoginForm() {
     if (!/^\d{6}$/.test(code)) return setErreur("invalidCode")
     setOccupe(true)
     setErreur(null)
-    const echec = await envoyer("connexion", { email: email.trim(), code })
+    const echec = await envoyer("connexion", { email: email.trim(), code, langue })
     if (echec) {
       setOccupe(false)
       return setErreur(echec)

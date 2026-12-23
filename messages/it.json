@@ -1526,7 +1526,25 @@
       "invoice": "Fattura {numero}",
       "download": "Scarica",
       "helpTitle": "Una domanda sulla tua richiesta?",
-      "helpBody": "Scrivici indicando il riferimento della richiesta.",
+      "helpBody": "Scrivici nella richiesta interessata. Se è urgente, chiamaci o contattaci su WhatsApp.",
+      "conversation": {
+        "title": "Messaggi",
+        "open": "Scrivi al nostro team",
+        "label": "Il tuo messaggio",
+        "send": "Invia",
+        "you": "Tu",
+        "addDocument": "Allega un documento",
+        "sendThis": "Invia questo documento",
+        "uploading": "Invio in corso…",
+        "formats": "PDF, JPG, PNG o HEIC, massimo 15 MB.",
+        "errors": {
+          "failed": "L'invio non è riuscito. Riprova.",
+          "tooMany": "Troppi invii. Riprova tra qualche minuto.",
+          "tooBig": "Questo file supera i 15 MB.",
+          "badFile": "Questo file non è accettato. Invia un PDF o una foto.",
+          "session": "La sessione è terminata. Accedi di nuovo."
+        }
+      },
       "unavailableTitle": "Le tue richieste non sono al momento disponibili",
       "unavailableBody": "Riprova tra qualche minuto. Le tue richieste non sono andate perse.",
       "statut": {
@@ -1540,7 +1558,7 @@
         },
         "INFO_MANQUANTE": {
           "label": "Informazione mancante",
-          "description": "Ci manca qualcosa per proseguire. Contattaci per inviarcelo."
+          "description": "Ci manca un elemento per procedere. Invialo qui o scrivici."
         },
         "PAIEMENT": {
           "label": "In attesa di pagamento",

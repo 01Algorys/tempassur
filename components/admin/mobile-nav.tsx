@@ -7,6 +7,7 @@ import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { MessagesBadge } from "@/components/admin/messages-badge"
 import { navItemsFor } from "@/components/admin/nav-items"
 import type { AdminAccess } from "@/lib/admin/permissions"
 import { cn } from "@/lib/utils"
@@ -47,6 +48,7 @@ export function AdminMobileNav({ access }: { access: AdminAccess }) {
               >
                 <Icon className="size-4.5" />
                 {item.label}
+                {item.href === "/admin-panel/messages" ? <MessagesBadge /> : null}
               </Link>
             )
           })}

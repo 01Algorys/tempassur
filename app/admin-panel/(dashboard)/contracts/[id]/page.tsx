@@ -9,6 +9,7 @@ import { StatutHistorique } from "@/components/admin/statut-historique"
 import { clientFullName, type ContratRecord, type DocumentRecord, type Reference, type TacheRecord } from "@/lib/admin/crm-types"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { DocumentsCard } from "@/components/admin/documents-card"
+import { MessagesClientCard } from "@/components/admin/messages-client-card"
 import { DossierDetails } from "@/components/admin/dossier-details"
 import { DossierDetailActions } from "@/components/admin/dossier-detail-actions"
 import { DossierClientCard } from "@/components/admin/dossier-client-card"
@@ -116,6 +117,8 @@ export default async function ContractDetailPage({
         <DocumentsCard documents={documents} contratId={contrat.id} audio />
         <TachesCard taches={contrat.taches} link={{ kind: "contrat", id: contrat.id, numero: contrat.numero, client: contrat.client }} />
       </div>
+
+      <MessagesClientCard genre="contrat" id={contrat.id} />
 
       <DocumentsCard documents={documents} contratId={contrat.id} />
 
