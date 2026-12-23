@@ -1527,15 +1527,31 @@
       "download": "Herunterladen",
       "helpTitle": "Eine Frage zu Ihrem Antrag?",
       "helpBody": "Schreiben Sie uns beim betreffenden Antrag. In dringenden Fällen rufen Sie uns an oder kontaktieren Sie uns über WhatsApp.",
+      "actionNeeded": "{n, plural, one {Ein Antrag wartet auf Sie} other {# Anträge warten auf Sie}}",
+      "nothingToDo": "Im Moment müssen Sie nichts tun",
+      "past": "{n, plural, one {Ein früherer Antrag} other {# frühere Anträge}}",
+      "startsIn": "{n, plural, one {Beginnt in # Tag} other {Beginnt in # Tagen}}",
+      "endsIn": "{n, plural, one {Endet in # Tag} other {Endet in # Tagen}}",
+      "received": "erhalten, vielen Dank",
+      "etapes": {
+        "titre": "Fortschritt Ihres Antrags",
+        "recue": "Antrag erhalten",
+        "traitement": "Bearbeitung",
+        "pret": "Vertrag bereit",
+        "faite": "erledigt",
+        "enCours": "In Arbeit",
+        "agir": "Ihre Mithilfe nötig",
+        "aVenir": "ausstehend"
+      },
       "conversation": {
         "title": "Nachrichten",
-        "open": "Unserem Team schreiben",
+        "empty": "Eine Frage zu diesem Antrag? Unser Team antwortet Ihnen hier.",
         "label": "Ihre Nachricht",
         "send": "Senden",
         "you": "Sie",
         "addDocument": "Dokument anhängen",
         "sendThis": "Dieses Dokument senden",
-        "uploading": "Wird gesendet…",
+        "uploading": "Wird gesendet",
         "formats": "PDF, JPG, PNG oder HEIC, höchstens 15 MB.",
         "errors": {
           "failed": "Das Senden hat nicht funktioniert. Bitte versuchen Sie es erneut.",
@@ -1554,7 +1570,7 @@
         },
         "EN_TRAITEMENT": {
           "label": "In Bearbeitung",
-          "description": "Unser Team bearbeitet Ihren Antrag."
+          "description": "Unser Team bearbeitet Ihren Antrag. Wir schreiben Ihnen per E-Mail, wenn uns etwas fehlt."
         },
         "INFO_MANQUANTE": {
           "label": "Angaben fehlen",

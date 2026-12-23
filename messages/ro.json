@@ -1524,15 +1524,31 @@
       "download": "Descărcare",
       "helpTitle": "O întrebare despre cererea dvs.?",
       "helpBody": "Scrieți-ne în cererea respectivă. Dacă este urgent, sunați-ne sau contactați-ne pe WhatsApp.",
+      "actionNeeded": "{n, plural, one {O cerere așteaptă ceva de la dvs.} few {# cereri așteaptă ceva de la dvs.} other {# de cereri așteaptă ceva de la dvs.}}",
+      "nothingToDo": "Nu aveți nimic de făcut pentru moment",
+      "past": "{n, plural, one {O cerere anterioară} few {# cereri anterioare} other {# de cereri anterioare}}",
+      "startsIn": "{n, plural, one {Începe peste o zi} few {Începe peste # zile} other {Începe peste # de zile}}",
+      "endsIn": "{n, plural, one {Se încheie peste o zi} few {Se încheie peste # zile} other {Se încheie peste # de zile}}",
+      "received": "primit, mulțumim",
+      "etapes": {
+        "titre": "Stadiul cererii",
+        "recue": "Cerere primită",
+        "traitement": "Procesare",
+        "pret": "Contract gata",
+        "faite": "finalizat",
+        "enCours": "În curs",
+        "agir": "Acțiune necesară",
+        "aVenir": "urmează"
+      },
       "conversation": {
         "title": "Mesaje",
-        "open": "Scrieți echipei noastre",
+        "empty": "O întrebare despre această cerere? Echipa noastră vă răspunde aici.",
         "label": "Mesajul dvs.",
         "send": "Trimiteți",
         "you": "Dvs.",
         "addDocument": "Atașați un document",
         "sendThis": "Trimiteți acest document",
-        "uploading": "Se trimite…",
+        "uploading": "Se trimite",
         "formats": "PDF, JPG, PNG sau HEIC, maximum 15 MB.",
         "errors": {
           "failed": "Trimiterea nu a reușit. Încercați din nou.",
@@ -1551,7 +1567,7 @@
         },
         "EN_TRAITEMENT": {
           "label": "În curs de procesare",
-          "description": "Echipa noastră se ocupă de cererea dvs."
+          "description": "Echipa noastră se ocupă de cererea dvs. Vă scriem prin e-mail dacă ne lipsește ceva."
         },
         "INFO_MANQUANTE": {
           "label": "Informații lipsă",

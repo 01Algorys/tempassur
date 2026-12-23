@@ -1613,15 +1613,31 @@
       "download": "Télécharger",
       "helpTitle": "Une question sur votre dossier ?",
       "helpBody": "Écrivez-nous dans la demande concernée. Si c'est urgent, appelez-nous ou contactez-nous sur WhatsApp.",
+      "actionNeeded": "{n, plural, one {Une demande attend une action de votre part} other {# demandes attendent une action de votre part}}",
+      "nothingToDo": "Rien à faire de votre côté pour le moment",
+      "past": "{n, plural, one {Une demande passée} other {# demandes passées}}",
+      "startsIn": "{n, plural, one {Commence dans # jour} other {Commence dans # jours}}",
+      "endsIn": "{n, plural, one {Fin dans # jour} other {Fin dans # jours}}",
+      "received": "bien reçu",
+      "etapes": {
+        "titre": "Avancement de la demande",
+        "recue": "Demande reçue",
+        "traitement": "Traitement",
+        "pret": "Contrat prêt",
+        "faite": "terminé",
+        "enCours": "En cours",
+        "agir": "Action requise",
+        "aVenir": "à venir"
+      },
       "conversation": {
         "title": "Messages",
-        "open": "Écrire à notre équipe",
+        "empty": "Une question sur cette demande ? Notre équipe vous répond ici.",
         "label": "Votre message",
         "send": "Envoyer",
         "you": "Vous",
         "addDocument": "Joindre un document",
         "sendThis": "Envoyer ce document",
-        "uploading": "Envoi en cours…",
+        "uploading": "Envoi en cours",
         "formats": "PDF, JPG, PNG ou HEIC, 15 Mo maximum.",
         "errors": {
           "failed": "L'envoi n'a pas fonctionné. Réessayez.",
@@ -1640,7 +1656,7 @@
         },
         "EN_TRAITEMENT": {
           "label": "En cours de traitement",
-          "description": "Notre équipe s'occupe de votre dossier."
+          "description": "Notre équipe s'occupe de votre dossier. Nous vous écrivons par e-mail s'il nous manque quelque chose."
         },
         "INFO_MANQUANTE": {
           "label": "Information manquante",
