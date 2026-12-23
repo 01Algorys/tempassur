@@ -6,7 +6,8 @@ import type Stripe from "stripe"
 import { Container } from "@/components/shared/container"
 import { TelLink } from "@/components/shared/tel-link"
 import { WhatsappButton } from "@/components/shared/whatsapp-button"
-import { redirect } from "@/i18n/navigation"
+import { Button } from "@/components/ui/button"
+import { Link, redirect } from "@/i18n/navigation"
 import { fulfillContract } from "@/lib/contract-fulfillment"
 import { getStripe } from "@/lib/stripe"
 import { siteConfig } from "@/lib/site"
@@ -158,6 +159,12 @@ export default async function MerciPage({ params, searchParams }: MerciPageProps
         <p className="text-balance leading-relaxed text-foreground/80">
           {t.rich("nextStep", { b: (chunks) => <strong>{chunks}</strong> })}
         </p>
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-border p-5">
+          <p className="text-sm leading-relaxed text-foreground/80">{t("followUp")}</p>
+          <Button asChild variant="outline">
+            <Link href="/mon-compte" prefetch={false}>{t("followUpCta")}</Link>
+          </Button>
+        </div>
         <div className="rounded-2xl border border-border bg-surface p-5 text-sm leading-relaxed text-muted-foreground">
           <p>
             <strong className="text-navy">{t("urgentHeading")}</strong>{" "}

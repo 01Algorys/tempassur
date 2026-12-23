@@ -140,21 +140,18 @@
       "submit": "Senden"
     },
     "login": {
-      "successMessage": "Sie sind angemeldet. Weiterleitung zu Ihrem Kundenbereich...",
-      "emailLabel": "E-Mail",
+      "emailLabel": "Für Ihren Antrag verwendete E-Mail-Adresse",
       "emailPlaceholder": "jeanne@beispiel.com",
-      "passwordLabel": "Passwort",
-      "submit": "Anmelden"
-    },
-    "register": {
-      "successMessage": "Konto erstellt! Prüfen Sie Ihr E-Mail-Postfach, um Ihre Adresse zu bestätigen und Ihr erstes Angebot zu erhalten.",
-      "fullNameLabel": "Vollständiger Name",
-      "fullNamePlaceholder": "Jeanne Dupont",
-      "emailLabel": "E-Mail",
-      "emailPlaceholder": "jeanne@beispiel.com",
-      "passwordLabel": "Passwort",
-      "confirmPasswordLabel": "Passwort bestätigen",
-      "submit": "Konto erstellen"
+      "sendCode": "Code erhalten",
+      "codeSent": "Falls ein Antrag mit <email></email> besteht, wurde Ihnen soeben ein 6-stelliger Code gesendet. Bitte sehen Sie auch im Spam-Ordner nach.",
+      "codeLabel": "6-stelliger Code",
+      "submit": "Anmelden",
+      "resend": "Neuen Code senden",
+      "changeEmail": "Adresse ändern",
+      "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "invalidCode": "Dieser Code ist falsch oder abgelaufen.",
+      "tooMany": "Zu viele Versuche. Versuchen Sie es in 15 Minuten erneut.",
+      "unavailable": "Der Dienst ist vorübergehend nicht verfügbar. Versuchen Sie es in einigen Minuten erneut."
     }
   },
   "paymentHelp": {
@@ -1382,7 +1379,9 @@
       "checkEmail": "<b>Prüfen Sie Ihr E-Mail-Postfach</b> (auch den Spam-Ordner): Sie erhalten in den nächsten Minuten einen sicheren Link, um <b>Ihre Dokumente elektronisch zu unterschreiben</b>.",
       "nextStep": "<b>Nächster Schritt: Unterschreiben Sie die per E-Mail erhaltenen Dokumente</b>, damit die Deckung in Kraft tritt.",
       "urgentHeading": "Versicherungsbeginn steht kurz bevor oder liegt bereits zurück?",
-      "urgentBody": "Wenn Sie die E-Mail nicht erhalten haben, kontaktieren Sie uns sofort, um die Bearbeitung zu beschleunigen: <b>WhatsApp (empfohlen)</b> oder Telefon:"
+      "urgentBody": "Wenn Sie die E-Mail nicht erhalten haben, kontaktieren Sie uns sofort, um die Bearbeitung zu beschleunigen: <b>WhatsApp (empfohlen)</b> oder Telefon:",
+      "followUp": "Verfolgen Sie Ihren Antrag und finden Sie Ihre Dokumente in Ihrem Kundenkonto, mit Ihrer E-Mail-Adresse.",
+      "followUpCta": "Meinen Antrag verfolgen"
     },
     "notFound": {
       "title": "Hoppla, diese Seite existiert nicht.",
@@ -1507,31 +1506,75 @@
     },
     "monCompte": {
       "metaTitle": "Mein Konto",
-      "metaDescription": "Melden Sie sich an oder erstellen Sie ein Konto, um Ihre Verträge zu verwalten.",
-      "heroTitle": "Mein Konto",
-      "heroDescription": "Melden Sie sich an, um Ihre Verträge zu verwalten, oder erstellen Sie in wenigen Sekunden ein Konto.",
-      "login": "Anmelden",
-      "register": "Konto erstellen"
+      "metaDescription": "Verfolgen Sie Ihre Anträge auf Kurzzeitversicherung und laden Sie Ihre Verträge herunter.",
+      "title": "Mein Konto",
+      "hello": "Guten Tag {prenom}",
+      "signOut": "Abmelden",
+      "emptyTitle": "Noch kein Antrag",
+      "emptyBody": "Wir haben keinen TempAssur-Antrag mit dieser E-Mail-Adresse gefunden.",
+      "newRequest": "Antrag stellen",
+      "contract": "Vertrag",
+      "request": "Antrag",
+      "plate": "Kennzeichen",
+      "period": "Gewünschter Zeitraum",
+      "amount": "Betrag",
+      "createdOn": "Antrag vom {date}",
+      "toProvide": "Noch einzusendende Dokumente",
+      "refused": "abgelehnt, bitte erneut senden",
+      "files": "Ihre Dokumente",
+      "noFiles": "Ihr Vertrag erscheint hier, sobald unser Team ihn hinzugefügt hat.",
+      "invoice": "Rechnung {numero}",
+      "download": "Herunterladen",
+      "helpTitle": "Eine Frage zu Ihrem Antrag?",
+      "helpBody": "Schreiben Sie uns und geben Sie die Referenz Ihres Antrags an.",
+      "unavailableTitle": "Ihre Anträge sind vorübergehend nicht verfügbar",
+      "unavailableBody": "Versuchen Sie es in einigen Minuten erneut. Ihre Anträge sind nicht verloren.",
+      "statut": {
+        "RECUE": {
+          "label": "Antrag erhalten",
+          "description": "Wir haben Ihren Antrag erhalten. Unterschreiben Sie die per E-Mail erhaltenen Dokumente, falls noch nicht geschehen."
+        },
+        "EN_TRAITEMENT": {
+          "label": "In Bearbeitung",
+          "description": "Unser Team bearbeitet Ihren Antrag."
+        },
+        "INFO_MANQUANTE": {
+          "label": "Angaben fehlen",
+          "description": "Uns fehlt noch etwas, um fortzufahren. Kontaktieren Sie uns, um es zu senden."
+        },
+        "PAIEMENT": {
+          "label": "Zahlung ausstehend",
+          "description": "Wir warten auf Ihre Zahlung, um fortzufahren."
+        },
+        "PRET": {
+          "label": "Vertrag bereit",
+          "description": "Ihr Antrag ist bearbeitet."
+        },
+        "EXPIRE": {
+          "label": "Beendet",
+          "description": "Der Zeitraum dieses Vertrags ist abgelaufen."
+        },
+        "RESILIE": {
+          "label": "Gekündigt",
+          "description": "Dieser Vertrag wurde beendet."
+        },
+        "NON_FINALISEE": {
+          "label": "Antrag nicht abgeschlossen",
+          "description": "Dieser Antrag hat den Zahlungsschritt nicht erreicht."
+        }
+      }
     },
     "login": {
-      "metaTitle": "Anmeldung",
-      "metaDescription": "Melden Sie sich bei Ihrem TempAssur-Konto an, um Ihre Verträge und Bescheinigungen zu verwalten.",
-      "title": "Willkommen zurück",
-      "description": "Melden Sie sich an, um Ihre Verträge zu verwalten, Ihre Bescheinigungen wiederzufinden und Ihre Leistungen zu verfolgen.",
-      "footerText": "Sie haben noch kein Konto?",
-      "footerLinkLabel": "Konto erstellen"
-    },
-    "register": {
-      "metaTitle": "Konto erstellen",
-      "metaDescription": "Erstellen Sie kostenlos Ihr TempAssur-Konto, um ein sofortiges Angebot zu erhalten und Ihre Verträge online zu verwalten.",
-      "title": "Erstellen Sie Ihr Konto",
-      "description": "Schließen Sie sich den Fahrern an, die ihre Kurzzeitversicherung online mit TempAssur verwalten.",
-      "footerText": "Sie haben bereits ein Konto?",
-      "footerLinkLabel": "Anmelden"
+      "metaTitle": "Anmelden",
+      "metaDescription": "Melden Sie sich in Ihrem TempAssur-Konto an, um Ihren Antrag zu verfolgen und Ihren Vertrag herunterzuladen.",
+      "title": "Ihr Kundenkonto",
+      "description": "Verfolgen Sie Ihren Antrag und laden Sie Ihren Vertrag herunter. Ihr Konto besteht bereits, wenn Sie mit dieser E-Mail-Adresse einen Antrag gestellt haben.",
+      "footerText": "Noch kein Antrag?",
+      "footerLinkLabel": "Online versichern"
     }
   },
   "authShell": {
-    "dataPrivacy": "Ihre Daten sind durchgängig verschlüsselt und werden ohne Ihre Zustimmung niemals weitergegeben."
+    "dataPrivacy": "Anmeldung mit einem Code per E-Mail: kein Passwort nötig."
   },
   "faq": {
     "meta": {

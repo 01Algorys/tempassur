@@ -140,21 +140,18 @@
       "submit": "Trimite"
     },
     "login": {
-      "successMessage": "Sunteți conectat(ă). Redirecționare către contul dvs...",
-      "emailLabel": "E-mail",
+      "emailLabel": "Adresa de e-mail folosită pentru cerere",
       "emailPlaceholder": "ana@exemplu.com",
-      "passwordLabel": "Parolă",
-      "submit": "Conectare"
-    },
-    "register": {
-      "successMessage": "Cont creat! Verificați căsuța de e-mail pentru a confirma adresa și a obține prima dvs. ofertă.",
-      "fullNameLabel": "Nume complet",
-      "fullNamePlaceholder": "Ana Popescu",
-      "emailLabel": "E-mail",
-      "emailPlaceholder": "ana@exemplu.com",
-      "passwordLabel": "Parolă",
-      "confirmPasswordLabel": "Confirmați parola",
-      "submit": "Creează contul"
+      "sendCode": "Primesc codul",
+      "codeSent": "Dacă există o cerere cu <email></email>, tocmai v-am trimis un cod din 6 cifre. Verificați și folderul de spam.",
+      "codeLabel": "Cod din 6 cifre",
+      "submit": "Conectare",
+      "resend": "Trimite alt cod",
+      "changeEmail": "Schimbă adresa",
+      "invalidEmail": "Introduceți o adresă de e-mail validă.",
+      "invalidCode": "Acest cod este greșit sau a expirat.",
+      "tooMany": "Prea multe încercări. Reîncercați peste 15 minute.",
+      "unavailable": "Serviciul este momentan indisponibil. Reîncercați peste câteva minute."
     }
   },
   "paymentHelp": {
@@ -1379,7 +1376,9 @@
       "checkEmail": "<b>Verificați-vă căsuța de e-mail</b> (inclusiv folderul de spam): veți primi în următoarele minute un link securizat pentru a <b>semna electronic documentele</b>.",
       "nextStep": "<b>Următorul pas: semnați documentele primite prin e-mail</b> pentru ca garanția să intre în vigoare.",
       "urgentHeading": "Ora de intrare în vigoare este iminentă sau deja trecută?",
-      "urgentBody": "Dacă nu ați primit e-mailul, contactați-ne imediat pentru a accelera procesarea: <b>WhatsApp (recomandat)</b> sau telefon:"
+      "urgentBody": "Dacă nu ați primit e-mailul, contactați-ne imediat pentru a accelera procesarea: <b>WhatsApp (recomandat)</b> sau telefon:",
+      "followUp": "Urmăriți cererea și găsiți documentele în contul dvs., cu adresa de e-mail.",
+      "followUpCta": "Urmăresc cererea"
     },
     "notFound": {
       "title": "Ups, această pagină nu există.",
@@ -1504,31 +1503,75 @@
     },
     "monCompte": {
       "metaTitle": "Contul meu",
-      "metaDescription": "Conectați-vă sau creați un cont pentru a vă gestiona contractele.",
-      "heroTitle": "Contul meu",
-      "heroDescription": "Conectați-vă pentru a vă gestiona contractele sau creați un cont în câteva secunde.",
-      "login": "Conectare",
-      "register": "Creează un cont"
+      "metaDescription": "Urmăriți cererile de asigurare temporară și descărcați contractele.",
+      "title": "Contul meu",
+      "hello": "Bună ziua, {prenom}",
+      "signOut": "Deconectare",
+      "emptyTitle": "Nicio cerere momentan",
+      "emptyBody": "Nu am găsit nicio cerere TempAssur cu această adresă de e-mail.",
+      "newRequest": "Faceți o cerere",
+      "contract": "Contract",
+      "request": "Cerere",
+      "plate": "Număr de înmatriculare",
+      "period": "Perioada solicitată",
+      "amount": "Sumă",
+      "createdOn": "Cerere din {date}",
+      "toProvide": "Documente de trimis",
+      "refused": "refuzat, de retrimis",
+      "files": "Documentele dvs.",
+      "noFiles": "Contractul va apărea aici imediat ce echipa noastră îl adaugă.",
+      "invoice": "Factura {numero}",
+      "download": "Descărcare",
+      "helpTitle": "O întrebare despre cererea dvs.?",
+      "helpBody": "Scrieți-ne și menționați referința cererii.",
+      "unavailableTitle": "Cererile dvs. sunt momentan indisponibile",
+      "unavailableBody": "Reîncercați peste câteva minute. Cererile dvs. nu s-au pierdut.",
+      "statut": {
+        "RECUE": {
+          "label": "Cerere primită",
+          "description": "Am primit cererea dvs. Semnați documentele primite prin e-mail, dacă nu ați făcut-o deja."
+        },
+        "EN_TRAITEMENT": {
+          "label": "În curs de procesare",
+          "description": "Echipa noastră se ocupă de cererea dvs."
+        },
+        "INFO_MANQUANTE": {
+          "label": "Informații lipsă",
+          "description": "Ne lipsește ceva pentru a continua. Contactați-ne pentru a ni-l trimite."
+        },
+        "PAIEMENT": {
+          "label": "În așteptarea plății",
+          "description": "Așteptăm plata pentru a continua."
+        },
+        "PRET": {
+          "label": "Contract gata",
+          "description": "Cererea dvs. a fost procesată."
+        },
+        "EXPIRE": {
+          "label": "Încheiat",
+          "description": "Perioada acestui contract a trecut."
+        },
+        "RESILIE": {
+          "label": "Reziliat",
+          "description": "Acest contract a luat sfârșit."
+        },
+        "NON_FINALISEE": {
+          "label": "Cerere nefinalizată",
+          "description": "Această cerere nu a ajuns la plată."
+        }
+      }
     },
     "login": {
       "metaTitle": "Conectare",
-      "metaDescription": "Conectați-vă la contul dvs. TempAssur pentru a vă gestiona contractele și certificatele de asigurare.",
-      "title": "Bine ați revenit",
-      "description": "Conectați-vă pentru a vă gestiona contractele, a regăsi certificatele de asigurare și a urmări garanțiile.",
-      "footerText": "Nu aveți un cont?",
-      "footerLinkLabel": "Creează un cont"
-    },
-    "register": {
-      "metaTitle": "Creează un cont",
-      "metaDescription": "Creați-vă gratuit contul TempAssur pentru a obține o ofertă instantanee și a vă gestiona contractele online.",
-      "title": "Creați-vă contul",
-      "description": "Alăturați-vă conducătorilor auto care își gestionează asigurarea temporară online cu TempAssur.",
-      "footerText": "Aveți deja un cont?",
-      "footerLinkLabel": "Conectare"
+      "metaDescription": "Conectați-vă la contul TempAssur pentru a urmări cererea și a descărca contractul.",
+      "title": "Contul dvs.",
+      "description": "Urmăriți cererea și descărcați contractul. Contul există deja dacă ați făcut o cerere cu această adresă de e-mail.",
+      "footerText": "Nicio cerere încă?",
+      "footerLinkLabel": "Asigurați-vă online"
     }
   },
   "authShell": {
-    "dataPrivacy": "Datele dvs. sunt criptate integral și nu sunt niciodată partajate fără consimțământul dvs."
+    "dataPrivacy": "Conectare cu un cod trimis pe e-mail: nicio parolă de reținut."
   },
   "faq": {
     "meta": {

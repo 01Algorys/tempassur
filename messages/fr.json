@@ -140,21 +140,18 @@
       "submit": "Envoyer"
     },
     "login": {
-      "successMessage": "Vous êtes connecté(e). Redirection vers votre espace...",
-      "emailLabel": "E-mail",
+      "emailLabel": "Adresse e-mail utilisée pour votre demande",
       "emailPlaceholder": "jeanne@exemple.com",
-      "passwordLabel": "Mot de passe",
-      "submit": "Se connecter"
-    },
-    "register": {
-      "successMessage": "Compte créé ! Vérifiez votre boîte mail pour confirmer votre adresse et obtenir votre premier devis.",
-      "fullNameLabel": "Nom complet",
-      "fullNamePlaceholder": "Jeanne Dupont",
-      "emailLabel": "E-mail",
-      "emailPlaceholder": "jeanne@exemple.com",
-      "passwordLabel": "Mot de passe",
-      "confirmPasswordLabel": "Confirmer le mot de passe",
-      "submit": "Créer le compte"
+      "sendCode": "Recevoir mon code",
+      "codeSent": "Si une demande existe avec <email></email>, un code à 6 chiffres vient de vous être envoyé. Pensez à regarder dans les spams.",
+      "codeLabel": "Code à 6 chiffres",
+      "submit": "Se connecter",
+      "resend": "Renvoyer un code",
+      "changeEmail": "Changer d'adresse",
+      "invalidEmail": "Indiquez une adresse e-mail valide.",
+      "invalidCode": "Ce code est incorrect ou a expiré.",
+      "tooMany": "Trop d'essais. Réessayez dans 15 minutes.",
+      "unavailable": "Le service est momentanément indisponible. Réessayez dans quelques minutes."
     }
   },
   "paymentHelp": {
@@ -1468,7 +1465,9 @@
       "checkEmail": "<b>Vérifiez votre boîte mail</b> (y compris les spams) : vous allez recevoir dans les prochaines minutes un lien sécurisé pour <b>signer électroniquement vos documents</b>.",
       "nextStep": "<b>Prochaine étape : signez les documents reçus par e-mail</b> pour que la garantie entre en vigueur.",
       "urgentHeading": "Heure d'effet imminente ou déjà passée ?",
-      "urgentBody": "Si vous n'avez pas reçu l'e-mail, contactez-nous immédiatement pour accélérer le traitement : <b>WhatsApp (recommandé)</b> ou téléphone :"
+      "urgentBody": "Si vous n'avez pas reçu l'e-mail, contactez-nous immédiatement pour accélérer le traitement : <b>WhatsApp (recommandé)</b> ou téléphone :",
+      "followUp": "Suivez votre demande et retrouvez vos documents dans votre espace client, avec votre adresse e-mail.",
+      "followUpCta": "Suivre ma demande"
     },
     "notFound": {
       "title": "Oups, cette page n'existe pas.",
@@ -1593,31 +1592,75 @@
     },
     "monCompte": {
       "metaTitle": "Mon compte",
-      "metaDescription": "Connectez-vous ou créez un compte pour gérer vos contrats.",
-      "heroTitle": "Mon compte",
-      "heroDescription": "Connectez-vous pour gérer vos contrats, ou créez un compte en quelques secondes.",
-      "login": "Se connecter",
-      "register": "Créer un compte"
+      "metaDescription": "Suivez vos demandes d'assurance temporaire et téléchargez vos contrats.",
+      "title": "Mon compte",
+      "hello": "Bonjour {prenom}",
+      "signOut": "Se déconnecter",
+      "emptyTitle": "Aucune demande pour le moment",
+      "emptyBody": "Nous n'avons trouvé aucune demande TempAssur avec cette adresse e-mail.",
+      "newRequest": "Faire une demande",
+      "contract": "Contrat",
+      "request": "Demande",
+      "plate": "Immatriculation",
+      "period": "Période demandée",
+      "amount": "Montant",
+      "createdOn": "Demande du {date}",
+      "toProvide": "Documents à nous envoyer",
+      "refused": "refusé, à renvoyer",
+      "files": "Vos documents",
+      "noFiles": "Votre contrat apparaîtra ici dès que notre équipe l'aura ajouté.",
+      "invoice": "Facture {numero}",
+      "download": "Télécharger",
+      "helpTitle": "Une question sur votre dossier ?",
+      "helpBody": "Écrivez-nous en indiquant la référence de votre demande.",
+      "unavailableTitle": "Vos dossiers sont momentanément indisponibles",
+      "unavailableBody": "Réessayez dans quelques minutes. Vos demandes ne sont pas perdues.",
+      "statut": {
+        "RECUE": {
+          "label": "Demande reçue",
+          "description": "Nous avons bien reçu votre demande. Signez les documents reçus par e-mail si ce n'est pas déjà fait."
+        },
+        "EN_TRAITEMENT": {
+          "label": "En cours de traitement",
+          "description": "Notre équipe s'occupe de votre dossier."
+        },
+        "INFO_MANQUANTE": {
+          "label": "Information manquante",
+          "description": "Il nous manque un élément pour avancer. Contactez-nous pour nous l'envoyer."
+        },
+        "PAIEMENT": {
+          "label": "En attente de paiement",
+          "description": "Nous attendons votre paiement pour continuer."
+        },
+        "PRET": {
+          "label": "Contrat prêt",
+          "description": "Votre dossier est traité."
+        },
+        "EXPIRE": {
+          "label": "Terminé",
+          "description": "La période de ce contrat est passée."
+        },
+        "RESILIE": {
+          "label": "Résilié",
+          "description": "Ce contrat a pris fin."
+        },
+        "NON_FINALISEE": {
+          "label": "Demande non finalisée",
+          "description": "Cette demande n'est pas allée jusqu'au paiement."
+        }
+      }
     },
     "login": {
       "metaTitle": "Connexion",
-      "metaDescription": "Connectez-vous à votre compte TempAssur pour gérer vos contrats et attestations.",
-      "title": "Bon retour",
-      "description": "Connectez-vous pour gérer vos contrats, retrouver vos attestations et suivre vos garanties.",
-      "footerText": "Vous n'avez pas de compte ?",
-      "footerLinkLabel": "Créer un compte"
-    },
-    "register": {
-      "metaTitle": "Créer un compte",
-      "metaDescription": "Créez gratuitement votre compte TempAssur pour obtenir un devis instantané et gérer vos contrats en ligne.",
-      "title": "Créez votre compte",
-      "description": "Rejoignez les conducteurs qui gèrent leur assurance temporaire en ligne avec TempAssur.",
-      "footerText": "Vous avez déjà un compte ?",
-      "footerLinkLabel": "Se connecter"
+      "metaDescription": "Connectez-vous à votre espace client TempAssur pour suivre votre demande et télécharger votre contrat.",
+      "title": "Votre espace client",
+      "description": "Suivez votre demande et téléchargez votre contrat. Votre espace existe déjà si vous avez fait une demande avec cette adresse e-mail.",
+      "footerText": "Pas encore de demande ?",
+      "footerLinkLabel": "M'assurer en ligne"
     }
   },
   "authShell": {
-    "dataPrivacy": "Vos données sont chiffrées de bout en bout et ne sont jamais partagées sans votre consentement."
+    "dataPrivacy": "Connexion par code envoyé à votre adresse e-mail : aucun mot de passe à retenir."
   },
   "faq": {
     "meta": {

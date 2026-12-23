@@ -164,6 +164,8 @@ export interface DocumentRecord {
   note: string | null
   libelleAutre: string | null
   statutDocument: string
+  // Partagé avec le client dans son espace TempAssur.
+  visibleClient?: boolean
   createdAt: string
   clientId: string | null
   contratId: string | null
