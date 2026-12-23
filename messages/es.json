@@ -1524,7 +1524,41 @@
       "invoice": "Factura {numero}",
       "download": "Descargar",
       "helpTitle": "¿Una pregunta sobre su solicitud?",
-      "helpBody": "Escríbanos indicando la referencia de su solicitud.",
+      "helpBody": "Escríbanos en la solicitud correspondiente. Si es urgente, llámenos o contáctenos por WhatsApp.",
+      "actionNeeded": "{n, plural, one {Una solicitud necesita algo de usted} other {# solicitudes necesitan algo de usted}}",
+      "nothingToDo": "No tiene que hacer nada por ahora",
+      "past": "{n, plural, one {Una solicitud anterior} other {# solicitudes anteriores}}",
+      "startsIn": "{n, plural, one {Empieza en # día} other {Empieza en # días}}",
+      "endsIn": "{n, plural, one {Termina en # día} other {Termina en # días}}",
+      "received": "recibido, gracias",
+      "etapes": {
+        "titre": "Avance de su solicitud",
+        "recue": "Solicitud recibida",
+        "traitement": "Tramitación",
+        "pret": "Contrato listo",
+        "faite": "terminado",
+        "enCours": "En curso",
+        "agir": "Acción necesaria",
+        "aVenir": "pendiente"
+      },
+      "conversation": {
+        "title": "Mensajes",
+        "empty": "¿Una pregunta sobre esta solicitud? Nuestro equipo le responde aquí.",
+        "label": "Su mensaje",
+        "send": "Enviar",
+        "you": "Usted",
+        "addDocument": "Adjuntar un documento",
+        "sendThis": "Enviar este documento",
+        "uploading": "Enviando",
+        "formats": "PDF, JPG, PNG o HEIC, 15 MB como máximo.",
+        "errors": {
+          "failed": "El envío no ha funcionado. Inténtelo de nuevo.",
+          "tooMany": "Demasiados envíos. Inténtelo de nuevo en unos minutos.",
+          "tooBig": "Este archivo supera los 15 MB.",
+          "badFile": "Este archivo no se acepta. Envíe un PDF o una foto.",
+          "session": "Su sesión ha terminado. Vuelva a iniciar sesión."
+        }
+      },
       "unavailableTitle": "Sus solicitudes no están disponibles en este momento",
       "unavailableBody": "Vuelva a intentarlo en unos minutos. Sus solicitudes no se han perdido.",
       "statut": {
@@ -1534,11 +1568,11 @@
         },
         "EN_TRAITEMENT": {
           "label": "En curso",
-          "description": "Nuestro equipo está tramitando su solicitud."
+          "description": "Nuestro equipo se ocupa de su solicitud. Le escribiremos por correo si nos falta algo."
         },
         "INFO_MANQUANTE": {
           "label": "Falta información",
-          "description": "Nos falta algo para avanzar. Contáctenos para enviárnoslo."
+          "description": "Nos falta un elemento para avanzar. Envíelo aquí o escríbanos."
         },
         "PAIEMENT": {
           "label": "Pendiente de pago",

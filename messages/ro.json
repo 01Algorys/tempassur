@@ -1523,7 +1523,41 @@
       "invoice": "Factura {numero}",
       "download": "Descărcare",
       "helpTitle": "O întrebare despre cererea dvs.?",
-      "helpBody": "Scrieți-ne și menționați referința cererii.",
+      "helpBody": "Scrieți-ne în cererea respectivă. Dacă este urgent, sunați-ne sau contactați-ne pe WhatsApp.",
+      "actionNeeded": "{n, plural, one {O cerere așteaptă ceva de la dvs.} few {# cereri așteaptă ceva de la dvs.} other {# de cereri așteaptă ceva de la dvs.}}",
+      "nothingToDo": "Nu aveți nimic de făcut pentru moment",
+      "past": "{n, plural, one {O cerere anterioară} few {# cereri anterioare} other {# de cereri anterioare}}",
+      "startsIn": "{n, plural, one {Începe peste o zi} few {Începe peste # zile} other {Începe peste # de zile}}",
+      "endsIn": "{n, plural, one {Se încheie peste o zi} few {Se încheie peste # zile} other {Se încheie peste # de zile}}",
+      "received": "primit, mulțumim",
+      "etapes": {
+        "titre": "Stadiul cererii",
+        "recue": "Cerere primită",
+        "traitement": "Procesare",
+        "pret": "Contract gata",
+        "faite": "finalizat",
+        "enCours": "În curs",
+        "agir": "Acțiune necesară",
+        "aVenir": "urmează"
+      },
+      "conversation": {
+        "title": "Mesaje",
+        "empty": "O întrebare despre această cerere? Echipa noastră vă răspunde aici.",
+        "label": "Mesajul dvs.",
+        "send": "Trimiteți",
+        "you": "Dvs.",
+        "addDocument": "Atașați un document",
+        "sendThis": "Trimiteți acest document",
+        "uploading": "Se trimite",
+        "formats": "PDF, JPG, PNG sau HEIC, maximum 15 MB.",
+        "errors": {
+          "failed": "Trimiterea nu a reușit. Încercați din nou.",
+          "tooMany": "Prea multe trimiteri. Încercați din nou peste câteva minute.",
+          "tooBig": "Acest fișier depășește 15 MB.",
+          "badFile": "Acest fișier nu este acceptat. Trimiteți un PDF sau o fotografie.",
+          "session": "Sesiunea s-a încheiat. Conectați-vă din nou."
+        }
+      },
       "unavailableTitle": "Cererile dvs. sunt momentan indisponibile",
       "unavailableBody": "Reîncercați peste câteva minute. Cererile dvs. nu s-au pierdut.",
       "statut": {
@@ -1533,11 +1567,11 @@
         },
         "EN_TRAITEMENT": {
           "label": "În curs de procesare",
-          "description": "Echipa noastră se ocupă de cererea dvs."
+          "description": "Echipa noastră se ocupă de cererea dvs. Vă scriem prin e-mail dacă ne lipsește ceva."
         },
         "INFO_MANQUANTE": {
           "label": "Informații lipsă",
-          "description": "Ne lipsește ceva pentru a continua. Contactați-ne pentru a ni-l trimite."
+          "description": "Ne lipsește un element pentru a continua. Trimiteți-l aici sau scrieți-ne."
         },
         "PAIEMENT": {
           "label": "În așteptarea plății",

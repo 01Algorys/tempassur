@@ -11,6 +11,8 @@ const CRM_API_URL = process.env.CRM_API_URL
 const ALLOWED_PREFIXES = [
   "devis",
   "contrats",
+  // Messages des clients (espace client TempAssur).
+  "messages",
   "emails",
   "activity-logs",
   "settings",

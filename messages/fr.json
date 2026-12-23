@@ -1612,7 +1612,41 @@
       "invoice": "Facture {numero}",
       "download": "Télécharger",
       "helpTitle": "Une question sur votre dossier ?",
-      "helpBody": "Écrivez-nous en indiquant la référence de votre demande.",
+      "helpBody": "Écrivez-nous dans la demande concernée. Si c'est urgent, appelez-nous ou contactez-nous sur WhatsApp.",
+      "actionNeeded": "{n, plural, one {Une demande attend une action de votre part} other {# demandes attendent une action de votre part}}",
+      "nothingToDo": "Rien à faire de votre côté pour le moment",
+      "past": "{n, plural, one {Une demande passée} other {# demandes passées}}",
+      "startsIn": "{n, plural, one {Commence dans # jour} other {Commence dans # jours}}",
+      "endsIn": "{n, plural, one {Fin dans # jour} other {Fin dans # jours}}",
+      "received": "bien reçu",
+      "etapes": {
+        "titre": "Avancement de la demande",
+        "recue": "Demande reçue",
+        "traitement": "Traitement",
+        "pret": "Contrat prêt",
+        "faite": "terminé",
+        "enCours": "En cours",
+        "agir": "Action requise",
+        "aVenir": "à venir"
+      },
+      "conversation": {
+        "title": "Messages",
+        "empty": "Une question sur cette demande ? Notre équipe vous répond ici.",
+        "label": "Votre message",
+        "send": "Envoyer",
+        "you": "Vous",
+        "addDocument": "Joindre un document",
+        "sendThis": "Envoyer ce document",
+        "uploading": "Envoi en cours",
+        "formats": "PDF, JPG, PNG ou HEIC, 15 Mo maximum.",
+        "errors": {
+          "failed": "L'envoi n'a pas fonctionné. Réessayez.",
+          "tooMany": "Trop d'envois. Réessayez dans quelques minutes.",
+          "tooBig": "Ce fichier dépasse 15 Mo.",
+          "badFile": "Ce fichier n'est pas accepté. Envoyez un PDF ou une photo.",
+          "session": "Votre session est terminée. Reconnectez-vous."
+        }
+      },
       "unavailableTitle": "Vos dossiers sont momentanément indisponibles",
       "unavailableBody": "Réessayez dans quelques minutes. Vos demandes ne sont pas perdues.",
       "statut": {
@@ -1622,11 +1656,11 @@
         },
         "EN_TRAITEMENT": {
           "label": "En cours de traitement",
-          "description": "Notre équipe s'occupe de votre dossier."
+          "description": "Notre équipe s'occupe de votre dossier. Nous vous écrivons par e-mail s'il nous manque quelque chose."
         },
         "INFO_MANQUANTE": {
           "label": "Information manquante",
-          "description": "Il nous manque un élément pour avancer. Contactez-nous pour nous l'envoyer."
+          "description": "Il nous manque un élément pour avancer. Envoyez-le ici ou écrivez-nous."
         },
         "PAIEMENT": {
           "label": "En attente de paiement",

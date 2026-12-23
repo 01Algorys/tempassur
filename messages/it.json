@@ -1526,7 +1526,41 @@
       "invoice": "Fattura {numero}",
       "download": "Scarica",
       "helpTitle": "Una domanda sulla tua richiesta?",
-      "helpBody": "Scrivici indicando il riferimento della richiesta.",
+      "helpBody": "Scrivici nella richiesta interessata. Se è urgente, chiamaci o contattaci su WhatsApp.",
+      "actionNeeded": "{n, plural, one {Una richiesta aspetta qualcosa da te} other {# richieste aspettano qualcosa da te}}",
+      "nothingToDo": "Per ora non devi fare nulla",
+      "past": "{n, plural, one {Una richiesta passata} other {# richieste passate}}",
+      "startsIn": "{n, plural, one {Inizia tra # giorno} other {Inizia tra # giorni}}",
+      "endsIn": "{n, plural, one {Termina tra # giorno} other {Termina tra # giorni}}",
+      "received": "ricevuto, grazie",
+      "etapes": {
+        "titre": "Avanzamento della richiesta",
+        "recue": "Richiesta ricevuta",
+        "traitement": "In lavorazione",
+        "pret": "Contratto pronto",
+        "faite": "completato",
+        "enCours": "In corso",
+        "agir": "Serve una tua azione",
+        "aVenir": "da fare"
+      },
+      "conversation": {
+        "title": "Messaggi",
+        "empty": "Una domanda su questa richiesta? Il nostro team ti risponde qui.",
+        "label": "Il tuo messaggio",
+        "send": "Invia",
+        "you": "Tu",
+        "addDocument": "Allega un documento",
+        "sendThis": "Invia questo documento",
+        "uploading": "Invio in corso",
+        "formats": "PDF, JPG, PNG o HEIC, massimo 15 MB.",
+        "errors": {
+          "failed": "L'invio non è riuscito. Riprova.",
+          "tooMany": "Troppi invii. Riprova tra qualche minuto.",
+          "tooBig": "Questo file supera i 15 MB.",
+          "badFile": "Questo file non è accettato. Invia un PDF o una foto.",
+          "session": "La sessione è terminata. Accedi di nuovo."
+        }
+      },
       "unavailableTitle": "Le tue richieste non sono al momento disponibili",
       "unavailableBody": "Riprova tra qualche minuto. Le tue richieste non sono andate perse.",
       "statut": {
@@ -1536,11 +1570,11 @@
         },
         "EN_TRAITEMENT": {
           "label": "In lavorazione",
-          "description": "Il nostro team si sta occupando della tua richiesta."
+          "description": "Il nostro team sta seguendo la tua richiesta. Ti scriviamo via e-mail se ci manca qualcosa."
         },
         "INFO_MANQUANTE": {
           "label": "Informazione mancante",
-          "description": "Ci manca qualcosa per proseguire. Contattaci per inviarcelo."
+          "description": "Ci manca un elemento per procedere. Invialo qui o scrivici."
         },
         "PAIEMENT": {
           "label": "In attesa di pagamento",

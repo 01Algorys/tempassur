@@ -24,6 +24,11 @@ interface ContratLite {
   createdAt: string
   client?: { nom?: string; prenom?: string } | null
 }
+interface MessageLite {
+  numero: string | null
+  client?: { nom?: string; prenom?: string } | null
+  dernier: { id: string; deClient: boolean; contenu: string; date: string }
+}
 interface EmailLite {
   id: string
   recipient: string
@@ -64,9 +69,12 @@ export async function GET(req: NextRequest) {
         if (closed) return
         const pollStart = new Date()
         try {
-          const [devis, contrats, emails, payments] = await Promise.all([
+          const [devis, contrats, messages, emails, payments] = await Promise.all([
             crmAdminJson<DevisLite[]>("/api/devis", token).catch(() => []),
             crmAdminJson<ContratLite[]>("/api/contrats", token).catch(() => []),
+            crmAdminJson<{ conversations: MessageLite[] }>("/api/messages?attente=1", token)
+              .then((r) => r.conversations)
+              .catch(() => []),
             crmAdminJson<{ emails: EmailLite[] }>("/api/emails", token)
               .then((r) => r.emails)
               .catch(() => []),
@@ -97,6 +105,18 @@ export async function GET(req: NextRequest) {
                 title: "Nouveau contrat",
                 message: `${c.numero} — ${name}`,
                 createdAt: c.createdAt,
+              })
+            }
+          }
+          for (const m of messages) {
+            if (m.dernier.deClient && new Date(m.dernier.date) > since) {
+              const name = [m.client?.prenom, m.client?.nom].filter(Boolean).join(" ") || "Client"
+              send("notification", {
+                id: `message-${m.dernier.id}`,
+                type: "client_message",
+                title: "Message d'un client",
+                message: `${name}${m.numero ? ` — ${m.numero}` : ""}`,
+                createdAt: m.dernier.date,
               })
             }
           }

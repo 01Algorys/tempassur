@@ -24,6 +24,16 @@ export interface FichierClient {
   date: string
 }
 
+export interface MessageClient {
+  id: string
+  deClient: boolean
+  contenu: string
+  date: string
+  // Fichier envoyé par le client ; `fichierId` seulement s'il peut encore le rouvrir.
+  piece: boolean
+  fichierId: string | null
+}
+
 export interface DossierClient {
   id: string
   genre: "contrat" | "demande"
@@ -35,8 +45,10 @@ export interface DossierClient {
   dateFin: string | null
   montant: number | null
   creeLe: string
-  aFournir: { nom: string; refuse: boolean }[]
+  // `id` : demande de l'équipe à laquelle le fichier envoyé répondra.
+  aFournir: { id: string | null; nom: string; refuse: boolean }[]
   fichiers: FichierClient[]
+  messages: MessageClient[]
 }
 
 export interface EspaceClient {
@@ -57,6 +69,25 @@ export async function appelerEspace(chemin: "code" | "connexion", corps: Record<
     cache: "no-store",
     signal: AbortSignal.timeout(15_000),
   })
+}
+
+/** Transmet au CRM une action du client connecté, avec sa session. */
+export async function relayerEspace(req: NextRequest, chemin: "messages" | "depot"): Promise<{ statut: number; corps: unknown }> {
+  const jeton = req.cookies.get(ESPACE_COOKIE)?.value
+  if (!jeton) return { statut: 401, corps: null }
+  try {
+    const res = await fetch(`${process.env.CRM_API_URL}/api/espace-client/${chemin}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${jeton}` },
+      body: await req.text(),
+      cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
+    })
+    return { statut: res.status >= 500 ? 502 : res.status, corps: await res.json().catch(() => null) }
+  } catch (err) {
+    console.error(`[espace-client] ${chemin}`, err instanceof Error ? err.message : err)
+    return { statut: 502, corps: null }
+  }
 }
 
 /** Adresse IP du visiteur : le CRM ne voit que celle du serveur et en a besoin pour limiter les essais. */

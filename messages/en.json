@@ -1523,7 +1523,41 @@
       "invoice": "Invoice {numero}",
       "download": "Download",
       "helpTitle": "A question about your request?",
-      "helpBody": "Write to us and mention your request reference.",
+      "helpBody": "Write to us in the request concerned. If it is urgent, call us or contact us on WhatsApp.",
+      "actionNeeded": "{n, plural, one {One request needs something from you} other {# requests need something from you}}",
+      "nothingToDo": "Nothing for you to do right now",
+      "past": "{n, plural, one {One past request} other {# past requests}}",
+      "startsIn": "{n, plural, one {Starts in # day} other {Starts in # days}}",
+      "endsIn": "{n, plural, one {Ends in # day} other {Ends in # days}}",
+      "received": "received, thank you",
+      "etapes": {
+        "titre": "Progress of your request",
+        "recue": "Request received",
+        "traitement": "Processing",
+        "pret": "Contract ready",
+        "faite": "done",
+        "enCours": "In progress",
+        "agir": "Action needed",
+        "aVenir": "to come"
+      },
+      "conversation": {
+        "title": "Messages",
+        "empty": "A question about this request? Our team answers you here.",
+        "label": "Your message",
+        "send": "Send",
+        "you": "You",
+        "addDocument": "Attach a document",
+        "sendThis": "Send this document",
+        "uploading": "Sending",
+        "formats": "PDF, JPG, PNG or HEIC, 15 MB maximum.",
+        "errors": {
+          "failed": "Sending did not work. Please try again.",
+          "tooMany": "Too many attempts. Try again in a few minutes.",
+          "tooBig": "This file is larger than 15 MB.",
+          "badFile": "This file is not accepted. Send a PDF or a photo.",
+          "session": "Your session has ended. Please sign in again."
+        }
+      },
       "unavailableTitle": "Your requests are temporarily unavailable",
       "unavailableBody": "Try again in a few minutes. Your requests are not lost.",
       "statut": {
@@ -1533,11 +1567,11 @@
         },
         "EN_TRAITEMENT": {
           "label": "In progress",
-          "description": "Our team is working on your request."
+          "description": "Our team is working on your request. We will e-mail you if we need anything."
         },
         "INFO_MANQUANTE": {
           "label": "Information missing",
-          "description": "We need something from you to continue. Contact us to send it."
+          "description": "We need something from you to move forward. Send it here or write to us."
         },
         "PAIEMENT": {
           "label": "Awaiting payment",

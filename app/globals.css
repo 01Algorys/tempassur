@@ -173,3 +173,101 @@
     background-size: 40px 40px;
   }
 }
+
+/* Espace client : mouvements courts, une seule courbe. Le mouvement continu est réservé au traitement en cours. */
+@keyframes espace-monte {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes espace-trait {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes espace-pose {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes espace-coche {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes espace-halo {
+  from {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes espace-passage {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@keyframes espace-orbite {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes espace-fondu {
+  from {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .espace-monte {
+    animation: espace-monte 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .espace-trait {
+    animation: espace-trait 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .espace-pose {
+    animation: espace-pose 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .espace-coche {
+    stroke-dasharray: 1;
+    animation: espace-coche 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
+  }
+  .espace-halo {
+    animation: espace-halo 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .espace-passage {
+    animation: espace-passage 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  [dir="rtl"] .espace-passage {
+    animation-direction: reverse;
+  }
+  .espace-orbite {
+    animation: espace-orbite 2.4s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .espace-monte,
+    .espace-pose {
+      animation: espace-fondu 300ms;
+    }
+    .espace-trait,
+    .espace-coche,
+    .espace-halo,
+    .espace-orbite {
+      animation: none;
+    }
+    .espace-halo,
+    .espace-passage {
+      display: none;
+    }
+  }
+}

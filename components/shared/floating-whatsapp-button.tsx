@@ -1,11 +1,17 @@
+"use client"
+
 import { MessageCircle } from "lucide-react"
 import { useTranslations } from "next-intl"
 
+import { usePathname } from "@/i18n/navigation"
 import { whatsappUrl } from "@/lib/site"
 
 // Bouton WhatsApp flottant mobile, visible sur toutes les pages (dossier §2.1).
 export function FloatingWhatsappButton() {
   const t = useTranslations("common")
+  // Dans l'espace client, il recouvrirait la conversation ; WhatsApp y est proposé en bas de page.
+  const pathname = usePathname()
+  if (pathname === "/mon-compte") return null
 
   return (
     <a
