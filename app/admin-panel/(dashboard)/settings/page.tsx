@@ -14,8 +14,11 @@ import { Badge } from "@/components/ui/badge"
 import { Checkbox } from "@/components/ui/checkbox"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { PERMISSIONS } from "@/lib/admin/permissions"
+import { PERMISSIONS, PERMISSIONS_PROPOSEES, TELEPHONIE_ACTIVE } from "@/lib/admin/permissions"
 import { SourcesSettings } from "@/components/admin/sources-settings"
+import { ConseilSettings } from "@/components/admin/conseil/conseil-settings"
+import { SignaturesEmailSettings } from "@/components/admin/courrier/signatures-email-settings"
+import { TelephonieSettings } from "@/components/admin/telephonie/telephonie-settings"
 
 interface GeneralSettings {
   platformName?: string
@@ -110,17 +113,32 @@ function SettingsInner() {
       {message ? <p className="text-sm text-muted-foreground">{message}</p> : null}
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList>
+        <TabsList className="max-w-full flex-wrap justify-start group-data-horizontal/tabs:h-auto">
           <TabsTrigger value="general">Général</TabsTrigger>
           <TabsTrigger value="email">Email</TabsTrigger>
           <TabsTrigger value="security">Sécurité</TabsTrigger>
           <TabsTrigger value="sources">Sources</TabsTrigger>
+          <TabsTrigger value="signatures">Signatures email</TabsTrigger>
+          <TabsTrigger value="conseil">Devoir de conseil</TabsTrigger>
+          {TELEPHONIE_ACTIVE ? <TabsTrigger value="telephonie">Téléphonie</TabsTrigger> : null}
           {isSuper ? <TabsTrigger value="admins">Administrateurs</TabsTrigger> : null}
         </TabsList>
 
         <TabsContent value="sources">
           <SourcesSettings />
         </TabsContent>
+
+        <TabsContent value="signatures">
+          <SignaturesEmailSettings />
+        </TabsContent>
+        <TabsContent value="conseil">
+          <ConseilSettings />
+        </TabsContent>
+        {TELEPHONIE_ACTIVE ? (
+          <TabsContent value="telephonie">
+            <TelephonieSettings />
+          </TabsContent>
+        ) : null}
 
         <TabsContent value="general">
           <Card>
@@ -296,7 +314,7 @@ function ChangePasswordCard() {
 
 type AccessType = "full" | "limited"
 
-const ALL_PERMISSIONS = PERMISSIONS.map((p) => p.key as string)
+const ALL_PERMISSIONS = PERMISSIONS_PROPOSEES.map((p) => p.key as string)
 
 function accessLabel(a: AdminUser): string {
   if (a.role === "SUPER_ADMIN") return "Accès complet"
@@ -351,7 +369,7 @@ function AccessEditor({
             </div>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            {PERMISSIONS.map((p) => (
+            {PERMISSIONS_PROPOSEES.map((p) => (
               <Label key={p.key} htmlFor={`${idPrefix}-${p.key}`} className="flex cursor-pointer items-center gap-2 font-normal">
                 <Checkbox id={`${idPrefix}-${p.key}`} checked={permissions.includes(p.key)} onCheckedChange={(v) => toggle(p.key, v === true)} />
                 {p.label}

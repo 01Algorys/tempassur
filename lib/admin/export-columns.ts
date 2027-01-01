@@ -1,11 +1,16 @@
 import {
   CATEGORIE_LABELS,
+  ASSURE_DIFFERENT,
+  CLES_ASSURE,
   allDetailFields,
+  type FieldDef,
   formatDetailValue,
   natureRemunerationLabel,
   sousCategorieLabel,
   type Categorie,
 } from "@/lib/admin/categories"
+import { ancienneValeur } from "@/lib/admin/anciennes-valeurs"
+import { paysLabel } from "@/lib/admin/pays"
 import { DEVIS_PIPELINE_LABELS } from "@/lib/admin/labels"
 import { siteLabel, sourceAffiche } from "@/lib/admin/sites"
 import { ORIGINE_WEB_FIELDS, origineCanalLabel } from "@/lib/admin/origine-web"
@@ -21,7 +26,7 @@ import {
   type TacheRecord,
 } from "@/lib/admin/crm-types"
 import { tacheTypeAffiche } from "@/lib/admin/tache-types"
-import { brancheLabel, distributeurLabel, produitsLabels } from "@/lib/admin/branches"
+import { assureurLabel, brancheLabel, distributeurLabel, produitsLabels } from "@/lib/admin/branches"
 
 // Colonnes proposées dans la modale d'export. "Tout sélectionner" = toutes ces
 // colonnes, qui couvrent chaque champ de l'enregistrement : champs propres,
@@ -36,6 +41,9 @@ export interface ExportColumn<T> {
 
 const date = (v: string | null | undefined) => (v ? new Date(v).toLocaleDateString("fr-FR") : "")
 const dateTime = (v: string | null | undefined) => (v ? new Date(v).toLocaleString("fr-FR") : "")
+// Effet, début, fin : heure de Paris rangée telle quelle par le CRM.
+const dateContrat = (v: string | null | undefined) => (v ? new Date(v).toLocaleDateString("fr-FR", { timeZone: "UTC" }) : "")
+const dateTimeContrat = (v: string | null | undefined) => (v ? new Date(v).toLocaleString("fr-FR", { timeZone: "UTC" }) : "")
 const yesNo = (v: boolean | null | undefined) => (v === undefined || v === null ? "" : v ? "Oui" : "Non")
 
 export function clientColumns<T>(get: (row: T) => ClientRecord | null | undefined, group = "Client"): ExportColumn<T>[] {
@@ -73,13 +81,13 @@ export function clientColumns<T>(get: (row: T) => ClientRecord | null | undefine
     c("pays", "Pays", (x) => x.pays),
     c("nationalite", "Nationalité", (x) => x.nationalite),
     c("dateNaissance", "Date de naissance", (x) => date(x.dateNaissance)),
-    c("paysNaissance", "Pays de naissance", (x) => x.paysNaissance),
-    c("paysResidence", "Pays de résidence", (x) => x.paysResidence),
+    c("paysNaissance", "Pays de naissance", (x) => paysLabel(x.paysNaissance)),
+    c("paysResidence", "Pays de résidence", (x) => paysLabel(x.paysResidence)),
     c("territoireResidence", "Territoire de résidence", (x) => x.territoireResidence),
     c("siteOrigine", "Source du client", (x) => (x.siteOrigine ? siteLabel(x.siteOrigine) : "")),
     c("conformiteStatut", "Conformité", (x) => conformiteLabel(x.conformiteStatut)),
     c("numeroPermis", "N° de permis", (x) => x.numeroPermis),
-    c("paysPermis", "Pays du permis", (x) => x.paysPermis),
+    c("paysPermis", "Pays du permis", (x) => paysLabel(x.paysPermis)),
     c("dateObtentionPermis", "Date d'obtention du permis", (x) => date(x.dateObtentionPermis)),
     c("isVip", "VIP", (x) => yesNo(x.isVip)),
     c("notes", "Notes", (x) => x.notes),
@@ -87,7 +95,15 @@ export function clientColumns<T>(get: (row: T) => ClientRecord | null | undefine
   ]
 }
 
-function detailColumns<T extends { categorie: string | null; details: Record<string, unknown> | null }>(rows: T[]): ExportColumn<T>[] {
+// Dans un fichier, un titre de colonne se lit sans la section du formulaire.
+function titreDetail(f: FieldDef): string {
+  if (f.ancien) return `${f.label} (ancienne valeur)`
+  if (CLES_ASSURE.includes(f.key)) return `Assuré : ${f.label}`
+  // Même clé en assurance temporaire (« Usage déclaré ») et en assurance moto (« Usage principal »).
+  return f.key === "usage" ? "Usage" : f.label
+}
+
+function detailColumns<T extends DevisRecord | ContratRecord>(rows: T[]): ExportColumn<T>[] {
   const known = allDetailFields()
   const knownKeys = new Set(known.map((f) => f.key))
   const extraKeys = new Set<string>()
@@ -96,13 +112,14 @@ function detailColumns<T extends { categorie: string | null; details: Record<str
   return [
     ...known.map((f) => ({
       key: `details.${f.key}`,
-      label: f.label,
+      label: titreDetail(f),
       group: "Détails",
-      value: (row: T) => formatDetailValue(f, row.details?.[f.key]),
+      // Ancien champ en double : rempli seulement quand il dit autre chose que la valeur gardée.
+      value: (row: T) => (f.ancien ? ancienneValeur(f, row.details, row.client) : formatDetailValue(f, row.details?.[f.key])),
     })),
     ...[...extraKeys].map((key) => ({
       key: `details.${key}`,
-      label: key,
+      label: key === ASSURE_DIFFERENT ? "Assuré différent du souscripteur" : key,
       group: "Détails",
       value: (row: T) => formatDetailValue(undefined, row.details?.[key]),
     })),
@@ -156,6 +173,7 @@ export function devisColumns(rows: DevisRecord[]): ExportColumn<DevisRecord>[] {
     { key: "produit", label: "Produits", group: "Général", value: (r) => produitsLabels(r).join(" / ") },
     { key: "produitDistributeur", label: "Produit distributeur", group: "Général", value: (r) => r.produitDistributeur ?? "" },
     { key: "distributeur", label: "Distributeur", group: "Général", value: (r) => distributeurLabel(r) },
+    { key: "assureur", label: "Assureur", group: "Général", value: (r) => assureurLabel(r.assureur) },
     { key: "dateRelance", label: "Date de relance", group: "Général", value: (r) => date(r.dateRelance) },
     { key: "motifPerte", label: "Motif de perte", group: "Général", value: (r) => r.motifPerte ?? "" },
     { key: "contratId", label: "Transformé en contrat", group: "Général", value: (r) => yesNo(!!r.contratId) },
@@ -179,14 +197,15 @@ export function contratColumns(rows: ContratRecord[]): ExportColumn<ContratRecor
     { key: "produit", label: "Produits", group: "Général", value: (r) => produitsLabels(r).join(" / ") },
     { key: "produitDistributeur", label: "Produit distributeur", group: "Général", value: (r) => r.produitDistributeur ?? "" },
     { key: "distributeur", label: "Distributeur", group: "Général", value: (r) => distributeurLabel(r) },
+    { key: "assureur", label: "Assureur", group: "Général", value: (r) => assureurLabel(r.assureur) },
     { key: "marque", label: "Marque", group: "Général", value: (r) => r.marque ?? "" },
     { key: "modele", label: "Modèle", group: "Général", value: (r) => r.modele ?? "" },
     { key: "immatriculation", label: "Immatriculation", group: "Général", value: (r) => r.immatriculation ?? "" },
     { key: "dateSouscription", label: "Date de souscription", group: "Dates", value: (r) => date(r.dateSouscription) },
-    { key: "dateEffet", label: "Date d'effet", group: "Dates", value: (r) => dateTime(r.dateEffet) },
+    { key: "dateEffet", label: "Date d'effet", group: "Dates", value: (r) => dateTimeContrat(r.dateEffet) },
     { key: "dureeJours", label: "Durée (jours)", group: "Dates", value: (r) => r.dureeJours ?? "" },
-    { key: "dateDebut", label: "Date de début", group: "Dates", value: (r) => date(r.dateDebut) },
-    { key: "dateFin", label: "Date de fin", group: "Dates", value: (r) => date(r.dateFin) },
+    { key: "dateDebut", label: "Date de début", group: "Dates", value: (r) => dateContrat(r.dateDebut) },
+    { key: "dateFin", label: "Date de fin", group: "Dates", value: (r) => dateContrat(r.dateFin) },
     { key: "dateResiliation", label: "Date de résiliation", group: "Dates", value: (r) => date(r.dateResiliation) },
     { key: "motifResiliation", label: "Motif de résiliation", group: "Dates", value: (r) => r.motifResiliation ?? "" },
     { key: "dateRappel", label: "Date de rappel", group: "Dates", value: (r) => date(r.dateRappel) },

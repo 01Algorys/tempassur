@@ -14,14 +14,18 @@ import { StatusBadge } from "@/components/admin/status-badge"
 import { DetailField, DetailSectionLabel } from "@/components/admin/detail-field"
 import { ClientPhoneFields } from "@/components/admin/client-phones"
 import { LinkClientDialog } from "@/components/admin/link-client-dialog"
+import { MessageOrigine } from "@/components/admin/documents-card"
 import { DossierDetails } from "@/components/admin/dossier-details"
 import { ConfirmDialog, ensureOk } from "@/components/admin/confirm-dialog"
 import { RELATION_BADGE } from "@/components/admin/clients-list-view"
 import { SiteBadge } from "@/components/admin/site-badge"
 import { ConformiteBadge } from "@/components/admin/conformite-badge"
 import { ConformiteCard } from "@/components/admin/conformite-card"
+import { ReprisesCard } from "@/components/admin/reprises-card"
+import { AppelsCard } from "@/components/admin/telephonie/appels-card"
 import { withReturn } from "@/lib/admin/return-path"
-import { CATEGORIE_LABELS, CATEGORIE_OPTIONS, sousCategorieLabel, type Categorie } from "@/lib/admin/categories"
+import { TELEPHONIE_ACTIVE } from "@/lib/admin/permissions"
+import { CATEGORIE_LABELS, CATEGORIE_OPTIONS, sousCategorieLabel, territoireLabel, type Categorie } from "@/lib/admin/categories"
 import { DEVIS_PIPELINE_LABELS, DEVIS_PIPELINE_BADGE, currencyFmt, dateFmt, dateTimeFmt } from "@/lib/admin/labels"
 import {
   allEmails,
@@ -34,6 +38,7 @@ import {
   type DocumentRecord,
 } from "@/lib/admin/crm-types"
 import { brancheLabel } from "@/lib/admin/branches"
+import { paysLabel } from "@/lib/admin/pays"
 
 interface ClientDetail extends ClientRecord {
   contrats: ContratRecord[]
@@ -66,7 +71,7 @@ function ClientInfo({ client }: { client: ClientRecord }) {
         </>
       ) : null}
       <DetailField label="Date de naissance" value={dateFmt(client.dateNaissance)} />
-      <DetailField label="Pays de naissance" value={d(client.paysNaissance)} />
+      <DetailField label="Pays de naissance" value={d(paysLabel(client.paysNaissance))} />
       <DetailField label="Nationalité" value={d(client.nationalite)} />
       <DetailField label="VIP" value={client.isVip ? "Oui" : "Non"} />
       <DetailSectionLabel>Coordonnées</DetailSectionLabel>
@@ -74,10 +79,10 @@ function ClientInfo({ client }: { client: ClientRecord }) {
       <DetailField label="Emails" value={allEmails(client).join("\n") || "—"} />
       <DetailField label="Adresse" value={[client.adresse, client.codePostal, client.ville].filter(Boolean).join(", ") || "—"} full />
       <DetailField label="Pays" value={d(client.pays)} />
-      <DetailField label="Résidence" value={[client.paysResidence, client.territoireResidence].filter(Boolean).join(" — ") || "—"} />
+      <DetailField label="Résidence" value={[paysLabel(client.paysResidence), territoireLabel(client.territoireResidence)].filter(Boolean).join(" — ") || "—"} />
       <DetailSectionLabel>Permis</DetailSectionLabel>
       <DetailField label="N° de permis" value={d(client.numeroPermis)} />
-      <DetailField label="Pays du permis" value={d(client.paysPermis)} />
+      <DetailField label="Pays du permis" value={d(paysLabel(client.paysPermis))} />
       <DetailField label="Obtenu le" value={dateFmt(client.dateObtentionPermis)} />
       <DetailSectionLabel>Suivi</DetailSectionLabel>
       <DetailField label="Source" value={<SiteBadge site={client.siteOrigine} />} />
@@ -228,7 +233,7 @@ export function ClientDetailView({ id }: { id: string }) {
         <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-400">{message}</p>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader><CardTitle>Fiche client</CardTitle></CardHeader>
           <ClientInfo client={client} />
@@ -236,6 +241,8 @@ export function ClientDetailView({ id }: { id: string }) {
 
         <div className="space-y-4 self-start">
           <ConformiteCard clientId={client.id} onChecked={reload} />
+
+          <ReprisesCard clientId={client.id} onChanged={reload} />
 
           <Card>
             <CardHeader><CardTitle>Documents ({client.documents.length})</CardTitle></CardHeader>
@@ -249,15 +256,20 @@ export function ClientDetailView({ id }: { id: string }) {
                     href={proxiedFileUrl(doc.url)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 rounded-md px-2 py-1 hover:bg-muted"
+                    className="block rounded-md px-2 py-1 hover:bg-muted"
                   >
-                    <span className="truncate">{doc.typeDocumentRef?.nom ?? doc.nom}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground">{dateFmt(doc.createdAt)}</span>
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="truncate">{doc.typeDocumentRef?.nom ?? doc.nom}</span>
+                      <span className="shrink-0 text-xs text-muted-foreground">{dateFmt(doc.createdAt)}</span>
+                    </span>
+                    <MessageOrigine doc={doc} />
                   </a>
                 ))
               )}
             </CardContent>
           </Card>
+
+          {TELEPHONIE_ACTIVE ? <AppelsCard clientId={client.id} /> : null}
         </div>
       </div>
 
@@ -567,7 +579,7 @@ export function ClientDetailView({ id }: { id: string }) {
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         title={isProspect ? "Supprimer le prospect" : "Supprimer le client"}
-        description={`Supprimer définitivement ${clientFullName(client) || "cette fiche"} ? Cette action est irréversible.`}
+        description={`Supprimer définitivement ${clientFullName(client) || "cette fiche"} ?${TELEPHONIE_ACTIVE ? " Ses appels, leurs notes et leurs enregistrements sont effacés aussi." : ""} Cette action est irréversible.`}
         confirmLabel="Supprimer"
         destructive
         onConfirm={async () => {

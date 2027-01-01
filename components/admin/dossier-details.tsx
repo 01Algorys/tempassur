@@ -4,6 +4,7 @@ import { SiteBadge } from "@/components/admin/site-badge"
 import { VehicleDetailsCard } from "@/components/admin/vehicle-details-card"
 import { OrigineWebCard } from "@/components/admin/origine-web-card"
 import {
+  ASSURE_DIFFERENT,
   CATEGORIES,
   CATEGORIE_LABELS,
   allDetailFields,
@@ -13,9 +14,11 @@ import {
   type Categorie,
   type FieldDef,
 } from "@/lib/admin/categories"
-import { DEVIS_PIPELINE_LABELS, currencyFmt, dateFmt, dateTimeFmt } from "@/lib/admin/labels"
-import type { ContratRecord, DevisRecord } from "@/lib/admin/crm-types"
-import { brancheLabel, distributeurLabel, produitsLabels } from "@/lib/admin/branches"
+import { DEVIS_PIPELINE_LABELS, currencyFmt, dateFmt, dateHeureContratFmt, dateTimeFmt } from "@/lib/admin/labels"
+import { CHAMPS_ANCIENS, ancienneValeur } from "@/lib/admin/anciennes-valeurs"
+import { paysLabel } from "@/lib/admin/pays"
+import type { ClientRecord, ContratRecord, DevisRecord } from "@/lib/admin/crm-types"
+import { assureurLabel, brancheLabel, distributeurLabel, produitsLabels } from "@/lib/admin/branches"
 
 const money = (v: number | null | undefined) => (v === null || v === undefined ? "—" : currencyFmt(v))
 const dash = (v: unknown) => (v === null || v === undefined || v === "" ? "—" : String(v))
@@ -29,18 +32,31 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
   const details = record.details ?? {}
   const categorie = record.categorie as Categorie | null
 
+  // Contrat : date, heure et durée sont dans ses colonnes (bloc Dates), pas une seconde fois ici.
+  const datesAilleurs = !!contrat?.dateEffet
   const catFields: FieldDef[] = categorie
-    ? CATEGORIES[categorie].fields.filter((f) => !f.showIf || f.showIf(details, record.sousCategorie ?? ""))
+    ? CATEGORIES[categorie].fields.filter(
+        (f) =>
+          !f.ancien &&
+          !(datesAilleurs && f.section === "Durée & effet") &&
+          (!f.showIf || f.showIf(details, record.sousCategorie ?? "")),
+      )
     : []
+  const anciennes = CHAMPS_ANCIENS.map((f) => ({ f, valeur: ancienneValeur(f, details, record.client) })).filter((a) => a.valeur)
   const knownKeys = new Set(allDetailFields().map((f) => f.key))
-  const shownKeys = new Set(catFields.map((f) => f.key))
+  const shownKeys = new Set([
+    ...catFields.map((f) => f.key),
+    ...CHAMPS_ANCIENS.map((f) => f.key),
+    ...(datesAilleurs ? ["dateEffet", "heureEffet", "duree"] : []),
+    ASSURE_DIFFERENT,
+  ])
   const extraKeys = Object.keys(details).filter((k) => !shownKeys.has(k) && details[k] !== "" && details[k] !== null)
   const sections = [...new Set(catFields.map((f) => f.section))]
 
   const valueOf = (f: FieldDef) => {
     if (contrat && f.contratColumn) {
       const v = contrat[f.contratColumn]
-      if (f.contratColumn === "dateEffet") return v ? dateTimeFmt(v as string) : formatDetailValue(f, details[f.key]) || "—"
+      if (f.contratColumn === "dateEffet") return v ? dateHeureContratFmt(v as string) : formatDetailValue(f, details[f.key]) || "—"
       if (v !== null && v !== undefined && v !== "") return String(v)
     }
     return formatDetailValue(f, details[f.key]) || "—"
@@ -49,8 +65,8 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
   const hasStructured = !!categorie || Object.keys(details).length > 0
 
   return (
-    <>
-      <Card className="lg:col-span-2">
+    <div className="space-y-4 self-start lg:col-span-2">
+      <Card>
         <CardHeader><CardTitle>Détails du {kind === "devis" ? "devis" : "contrat"}</CardTitle></CardHeader>
         <CardContent className="grid grid-cols-2 gap-4 text-sm">
           <DetailSectionLabel>Général</DetailSectionLabel>
@@ -74,6 +90,7 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
           <DetailField label={produitsLabels(record).length > 1 ? "Produits" : "Produit"} value={produitsLabels(record).join("\n") || "—"} />
           <DetailField label="Produit distributeur" value={dash(record.produitDistributeur)} />
           <DetailField label="Distributeur" value={distributeurLabel(record) || "—"} />
+          {record.assureur ? <DetailField label="Assureur" value={assureurLabel(record.assureur)} /> : null}
           <DetailField label="Source" value={<SiteBadge site={record.siteOrigine} autre={record.sourceAutre} className="max-w-full" />} />
           {devis ? (
             <>
@@ -89,10 +106,12 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
             <>
               <DetailSectionLabel>Dates</DetailSectionLabel>
               <DetailField label="Souscrit le" value={dateFmt(contrat.dateSouscription)} />
-              <DetailField label="Date d'effet" value={dateTimeFmt(contrat.dateEffet)} />
+              <DetailField label="Date d'effet" value={dateHeureContratFmt(contrat.dateEffet)} />
               <DetailField label="Durée" value={contrat.dureeJours ? `${contrat.dureeJours} jours` : "—"} />
-              <DetailField label="Date de début" value={dateFmt(contrat.dateDebut)} />
-              <DetailField label="Date de fin" value={dateFmt(contrat.dateFin)} />
+              {categorie !== "TEMPASSUR" || contrat.dateDebut !== contrat.dateEffet ? (
+                <DetailField label="Date de début" value={dateHeureContratFmt(contrat.dateDebut)} />
+              ) : null}
+              <DetailField label="Date de fin" value={dateHeureContratFmt(contrat.dateFin)} />
               <DetailField label="Date de rappel" value={dateFmt(contrat.dateRappel)} />
               <DetailField label="Résilié le" value={dateFmt(contrat.dateResiliation)} />
               <DetailField label="Motif de résiliation" value={dash(contrat.motifResiliation)} />
@@ -112,6 +131,8 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
           <DetailField label="Honoraires" value={money(record.honoraires)} />
           <DetailField label="Nature de rémunération" value={natureRemunerationLabel(record.natureRemuneration) || "—"} />
 
+          {categorie === "TEMPASSUR" && record.client ? <SouscripteurSection client={record.client} /> : null}
+
           {sections.map((section) => (
             <SectionFields key={section} title={section} fields={catFields.filter((f) => f.section === section)} valueOf={valueOf} />
           ))}
@@ -129,6 +150,15 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
             </>
           ) : null}
 
+          {anciennes.length > 0 ? (
+            <>
+              <DetailSectionLabel>Anciennes valeurs</DetailSectionLabel>
+              {anciennes.map(({ f, valeur }) => (
+                <DetailField key={f.key} label={`${f.label} (ancienne valeur)`} value={valeur} />
+              ))}
+            </>
+          ) : null}
+
           <DetailSectionLabel>Note</DetailSectionLabel>
           <DetailField label="Note" value={dash(devis ? devis.notes : contrat?.notesInternes)} full />
         </CardContent>
@@ -138,6 +168,21 @@ export function DossierDetails({ kind, record }: { kind: "devis" | "contrat"; re
 
       {/* Dossiers créés avant la migration : seul le texte libre existe. */}
       {!hasStructured && record.besoinsExprimes ? <VehicleDetailsCard besoinsExprimes={record.besoinsExprimes} /> : null}
+    </div>
+  )
+}
+
+// Identité et permis viennent de la fiche client : une seule valeur, la même que dans le formulaire.
+function SouscripteurSection({ client }: { client: ClientRecord }) {
+  return (
+    <>
+      <DetailSectionLabel>Souscripteur et permis</DetailSectionLabel>
+      <DetailField label="Date de naissance" value={dateFmt(client.dateNaissance)} />
+      <DetailField label="Pays de naissance" value={dash(paysLabel(client.paysNaissance))} />
+      <DetailField label="Pays de résidence" value={dash(paysLabel(client.paysResidence))} />
+      <DetailField label="N° de permis" value={dash(client.numeroPermis)} />
+      <DetailField label="Date d'obtention du permis" value={dateFmt(client.dateObtentionPermis)} />
+      <DetailField label="Pays du permis" value={dash(paysLabel(client.paysPermis))} />
     </>
   )
 }

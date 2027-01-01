@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { EmailsAVerifier } from "@/components/admin/courrier/emails-a-verifier"
 import { Card, CardContent } from "@/components/ui/card"
 import { crmAdminJson } from "@/lib/admin/crm-client"
 import { clientFullName, type ClientRecord } from "@/lib/admin/crm-types"
@@ -16,11 +17,11 @@ interface ConversationResume {
   id: string
   numero: string | null
   client: Pick<ClientRecord, "nom" | "prenom" | "raisonSociale">
-  dernier: { deClient: boolean; auteurNom: string | null; contenu: string; piece: boolean; date: string }
+  dernier: { deClient: boolean; auteurNom: string | null; contenu: string; piece: boolean; echec?: boolean; date: string }
   aTraiter: number
 }
 
-// Messages envoyés par les clients depuis leur espace : ceux qui attendent une réponse d'abord.
+// Messages des clients, reçus dans leur espace ou par email : ceux qui attendent une réponse d'abord.
 export default async function MessagesPage() {
   const denied = await pageAccessDenied()
   if (denied) return denied
@@ -36,10 +37,11 @@ export default async function MessagesPage() {
           {aTraiter === 0 ? "Aucun message en attente." : aTraiter === 1 ? "1 dossier attend une réponse." : `${aTraiter} dossiers attendent une réponse.`}
         </p>
       </div>
+      <EmailsAVerifier />
       <Card>
         <CardContent className="space-y-2">
           {conversations.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Les messages envoyés par les clients depuis leur espace TempAssur apparaîtront ici.</p>
+            <p className="text-sm text-muted-foreground">Les messages échangés avec les clients apparaîtront ici.</p>
           ) : (
             conversations.map((c) => (
               <Link
@@ -53,11 +55,12 @@ export default async function MessagesPage() {
                     <span className="ml-2 font-normal text-muted-foreground">{c.numero ?? (c.genre === "contrat" ? "Contrat" : "Devis")}</span>
                   </span>
                   <span className="block truncate text-muted-foreground">
-                    {c.dernier.deClient ? (c.dernier.piece ? "Document reçu : " : "") : `${c.dernier.auteurNom ?? "Équipe"} : `}
+                    {c.dernier.deClient ? (c.dernier.piece ? "Document reçu : " : "") : `${c.dernier.auteurNom ?? "Équipe"} : ${c.dernier.piece ? "document envoyé, " : ""}`}
                     {c.dernier.contenu}
                   </span>
                 </span>
                 <span className="text-xs text-muted-foreground">{dateTimeFmt(c.dernier.date)}</span>
+                {c.dernier.echec ? <span className="text-xs font-medium text-destructive">Email non envoyé</span> : null}
                 {c.aTraiter > 0 ? (
                   <span className="rounded-full bg-orange px-2 py-0.5 text-xs font-semibold text-orange-foreground">À traiter</span>
                 ) : null}

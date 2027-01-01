@@ -39,7 +39,7 @@ export async function fulfillContract(params: FulfillContractParams): Promise<Fu
 
   let dateEffet: string | undefined
   if (params.dateEffet && params.heureEffet) {
-    const parsed = new Date(`${params.dateEffet}T${params.heureEffet}`)
+    const parsed = new Date(`${params.dateEffet}T${params.heureEffet}Z`)
     if (Number.isNaN(parsed.getTime())) {
       return { success: false, error: "invalid_date_effet" }
     }

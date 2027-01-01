@@ -14,6 +14,7 @@ import {
   CreditCard,
   Mail,
   MessageSquare,
+  Phone,
   BarChart3,
   ScrollText,
   DatabaseBackup,
@@ -21,11 +22,11 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { hasPermission, type AdminAccess, type Permission } from "@/lib/admin/permissions"
+import { TELEPHONIE_ACTIVE, hasPermission, type AdminAccess, type Permission } from "@/lib/admin/permissions"
 
 /** Entrées du menu accessibles à ce compte. */
 export function navItemsFor(access: AdminAccess) {
-  return ADMIN_NAV_ITEMS.filter((item) => hasPermission(access, item.perm, ...(item.ou ?? [])))
+  return ADMIN_NAV_ITEMS.filter((item) => (TELEPHONIE_ACTIVE || item.perm !== "appels") && hasPermission(access, item.perm, ...(item.ou ?? [])))
 }
 
 export const ADMIN_NAV_ITEMS: { href: string; label: string; icon: LucideIcon; exact?: boolean; perm: Permission; ou?: Permission[] }[] = [
@@ -35,6 +36,7 @@ export const ADMIN_NAV_ITEMS: { href: string; label: string; icon: LucideIcon; e
   { href: "/admin-panel/quotes", label: "Devis", icon: FileText, perm: "devis" },
   { href: "/admin-panel/contracts", label: "Contrats", icon: FileSignature, perm: "contrats" },
   { href: "/admin-panel/messages", label: "Messages", icon: MessageSquare, perm: "contrats", ou: ["devis"] },
+  { href: "/admin-panel/appels", label: "Appels", icon: Phone, perm: "appels" },
   { href: "/admin-panel/partenaires", label: "Partenaires", icon: Handshake, perm: "partenaires" },
   { href: "/admin-panel/taches", label: "Tâches", icon: ListTodo, perm: "taches" },
   { href: "/admin-panel/documents", label: "Documents", icon: FolderOpen, perm: "documents" },

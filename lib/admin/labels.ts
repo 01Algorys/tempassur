@@ -90,11 +90,12 @@ export function currencyFmt(value: number): string {
   return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value)
 }
 
+// Jour à Paris, comme dans les formulaires, quel que soit le fuseau de l'ordinateur.
 export function dateFmt(value: string | Date | null | undefined): string {
   if (!value) return "—"
   const d = typeof value === "string" ? new Date(value) : value
   if (Number.isNaN(d.getTime())) return "—"
-  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" })
+  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric", timeZone: "Europe/Paris" })
 }
 
 export function dateTimeFmt(value: string | Date | null | undefined): string {
@@ -102,4 +103,18 @@ export function dateTimeFmt(value: string | Date | null | undefined): string {
   const d = typeof value === "string" ? new Date(value) : value
   if (Number.isNaN(d.getTime())) return "—"
   return d.toLocaleString("fr-FR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
+}
+
+// Dates d'effet, de début et de fin d'un contrat : le CRM range l'heure de Paris telle quelle, comme si
+// elle était en UTC. On les affiche donc en UTC, quel que soit le fuseau de l'ordinateur.
+export function dateContratFmt(value: string | Date | null | undefined): string {
+  const d = value ? new Date(value) : null
+  if (!d || Number.isNaN(d.getTime())) return "—"
+  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })
+}
+
+export function dateHeureContratFmt(value: string | Date | null | undefined): string {
+  const d = value ? new Date(value) : null
+  if (!d || Number.isNaN(d.getTime())) return "—"
+  return d.toLocaleString("fr-FR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })
 }

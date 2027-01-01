@@ -16,11 +16,11 @@ import { ConfirmDialog, ensureOk } from "@/components/admin/confirm-dialog"
 import { ExportDialog } from "@/components/admin/export-dialog"
 import { ClientPicker } from "@/components/admin/client-picker"
 import { DossierPicker, type DossierLink } from "@/components/admin/tache-form-dialog"
-import { EditNoteDialog, UploadDocumentDialog } from "@/components/admin/documents-card"
+import { EditNoteDialog, PieceConservee, UploadDocumentDialog, type AdminDocument } from "@/components/admin/documents-card"
 import { DateRangeFilter, EMPTY_RANGE, applyRange, type DateRange } from "@/components/admin/date-range-filter"
 import { CATEGORIE_OPTIONS } from "@/lib/admin/categories"
 import { documentColumns } from "@/lib/admin/export-columns"
-import { clientFullName, proxiedFileUrl, type ClientRecord, type DocumentRecord, type Reference } from "@/lib/admin/crm-types"
+import { clientFullName, proxiedFileUrl, type ClientRecord, type Reference } from "@/lib/admin/crm-types"
 import { dateFmt, formatFileSize } from "@/lib/admin/labels"
 import { cn } from "@/lib/utils"
 
@@ -92,7 +92,7 @@ function ChooseOwnerDialog({
 }
 
 export default function DocumentsPage() {
-  const [documents, setDocuments] = useState<DocumentRecord[]>([])
+  const [documents, setDocuments] = useState<AdminDocument[]>([])
   const [types, setTypes] = useState<Reference[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -111,8 +111,8 @@ export default function DocumentsPage() {
   const [zipping, setZipping] = useState(false)
   const [ownerOpen, setOwnerOpen] = useState(false)
   const [uploadOwner, setUploadOwner] = useState<{ clientId?: string; contratId?: string; devisId?: string } | null>(null)
-  const [editing, setEditing] = useState<DocumentRecord | null>(null)
-  const [deleting, setDeleting] = useState<DocumentRecord | null>(null)
+  const [editing, setEditing] = useState<AdminDocument | null>(null)
+  const [deleting, setDeleting] = useState<AdminDocument | null>(null)
   const [exportOpen, setExportOpen] = useState(false)
 
   useEffect(() => {
@@ -154,7 +154,7 @@ export default function DocumentsPage() {
     }
   }, [page, filterParams, reloadKey])
 
-  async function loadAllRows(): Promise<DocumentRecord[]> {
+  async function loadAllRows(): Promise<AdminDocument[]> {
     const params = filterParams()
     params.set("all", "1")
     const res = await ensureOk(await fetch(`/api/admin/crm/documents?${params.toString()}`), "Échec du chargement.")
@@ -319,7 +319,7 @@ export default function DocumentsPage() {
                         <span className="block truncate text-xs text-muted-foreground">{d.nom}</span>
                       </td>
                       <td className="px-3 py-2.5 text-muted-foreground">
-                        {d.typeDocumentRef?.nom ?? (d.type.startsWith("audio/") ? "Audio" : "—")}
+                        {d.typeDocumentRef?.nom ?? (d.type.startsWith("audio/") ? "Audio" : d.nature === "CONTRAT" ? "Contrat" : "—")}
                         {d.libelleAutre && d.libelleAutre !== "Audio" ? <span className="block text-xs">{d.libelleAutre}</span> : null}
                       </td>
                       <td className="px-3 py-2.5">
@@ -346,7 +346,7 @@ export default function DocumentsPage() {
                       <td className="px-3 py-2.5 text-muted-foreground">{formatFileSize(d.taille)}</td>
                       <td className="px-3 py-2.5 text-muted-foreground">{dateFmt(d.createdAt)}</td>
                       <td className="px-3 py-2.5">
-                        <div className="flex justify-end gap-1">
+                        <div className="flex items-center justify-end gap-1">
                           <Button variant="ghost" size="icon-sm" asChild>
                             <a href={proxiedFileUrl(d.url, name)} aria-label="Télécharger">
                               <Download className="size-4" />
@@ -355,9 +355,13 @@ export default function DocumentsPage() {
                           <Button variant="ghost" size="icon-sm" onClick={() => setEditing(d)} aria-label="Modifier la note">
                             <Pencil className="size-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon-sm" onClick={() => setDeleting(d)} aria-label="Supprimer">
-                            <Trash2 className="text-destructive" />
-                          </Button>
+                          {d.verrouille ? (
+                            <PieceConservee />
+                          ) : (
+                            <Button variant="ghost" size="icon-sm" onClick={() => setDeleting(d)} aria-label="Supprimer">
+                              <Trash2 className="text-destructive" />
+                            </Button>
+                          )}
                         </div>
                       </td>
                     </tr>

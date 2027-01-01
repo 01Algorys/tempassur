@@ -27,11 +27,11 @@ export interface FichierClient {
 export interface MessageClient {
   id: string
   deClient: boolean
-  contenu: string
   date: string
-  // Fichier envoyé par le client ; `fichierId` seulement s'il peut encore le rouvrir.
-  piece: boolean
-  fichierId: string | null
+  // Vide si le message ne contient que des fichiers.
+  texte: string
+  // `id` : null si le fichier ne peut plus être ouvert.
+  fichiers: { id: string | null; nom: string; taille: number | null }[]
 }
 
 export interface DossierClient {

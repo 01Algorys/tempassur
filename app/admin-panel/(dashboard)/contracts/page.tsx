@@ -18,7 +18,7 @@ import { DateRangeFilter, EMPTY_RANGE, applyRange, type DateRange } from "@/comp
 import { CATEGORIE_LABELS, CATEGORIE_OPTIONS, sousCategorieLabel, type Categorie } from "@/lib/admin/categories"
 import { contratColumns } from "@/lib/admin/export-columns"
 import { clientFullName, type ContratRecord, type Reference } from "@/lib/admin/crm-types"
-import { currencyFmt, dateFmt } from "@/lib/admin/labels"
+import { currencyFmt, dateContratFmt, dateFmt } from "@/lib/admin/labels"
 import { SiteBadge } from "@/components/admin/site-badge"
 import { siteLabel, type SiteStat } from "@/lib/admin/sites"
 import { useSources } from "@/lib/admin/use-sources"
@@ -251,8 +251,8 @@ export default function ContractsPage() {
                     <td className="px-3 py-2.5 font-medium text-foreground">
                       {c.encaissement !== null ? currencyFmt(c.encaissement) : "—"}
                     </td>
-                    <td className="px-3 py-2.5 text-muted-foreground">{dateFmt(c.dateDebut)}</td>
-                    <td className="px-3 py-2.5 text-muted-foreground">{dateFmt(c.dateFin)}</td>
+                    <td className="px-3 py-2.5 text-muted-foreground">{dateContratFmt(c.dateDebut)}</td>
+                    <td className="px-3 py-2.5 text-muted-foreground">{dateContratFmt(c.dateFin)}</td>
                     <td className="px-3 py-2.5">
                       <ContratStatutControl
                         contratId={c.id}

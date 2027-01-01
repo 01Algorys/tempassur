@@ -1,10 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
-import { FileText, Send } from "lucide-react"
+import { FileText, Paperclip, Send, X } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
-import { EnvoyerDocument, erreurDepuis, poster, type ErreurEnvoi } from "@/components/account/envoyer-document"
+import { ACCEPTES, Avancement, envoyerFichiers, erreurDepuis, FICHIERS_MAX, poster, type ErreurEnvoi } from "@/components/account/envoyer-document"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { useRouter } from "@/i18n/navigation"
@@ -17,9 +17,12 @@ export function Conversation({ dossier }: { dossier: Pick<DossierClient, "id" | 
   const router = useRouter()
   const { messages } = dossier
   const [texte, setTexte] = useState("")
+  const [fichiers, setFichiers] = useState<File[]>([])
+  const [part, setPart] = useState(0)
   const [occupe, setOccupe] = useState(false)
   const [erreur, setErreur] = useState<ErreurEnvoi | null>(null)
   const fil = useRef<HTMLOListElement>(null)
+  const parcourir = useRef<HTMLInputElement>(null)
   // Le serveur ne connaît pas le fuseau du client : heure UTC au premier rendu, puis heure locale.
   const [fuseau, setFuseau] = useState<string | undefined>("UTC")
   useEffect(() => setFuseau(undefined), [])
@@ -28,16 +31,23 @@ export function Conversation({ dossier }: { dossier: Pick<DossierClient, "id" | 
     if (fil.current) fil.current.scrollTop = fil.current.scrollHeight
   }, [messages.length])
 
+  async function ecrire(contenu: string): Promise<ErreurEnvoi | null> {
+    const res = await poster("messages", { genre: dossier.genre, id: dossier.id, contenu }).catch(() => null)
+    return res?.ok ? null : !res || res.status === 422 ? "failed" : erreurDepuis(res.status)
+  }
+
   async function envoyer(e: FormEvent) {
     e.preventDefault()
     const contenu = texte.trim()
-    if (!contenu || occupe) return
+    if ((!contenu && fichiers.length === 0) || occupe) return
     setOccupe(true)
     setErreur(null)
-    const res = await poster("messages", { genre: dossier.genre, id: dossier.id, contenu }).catch(() => null)
+    setPart(0)
+    const echec = fichiers.length > 0 ? await envoyerFichiers(dossier, { fichiers, contenu }, setPart) : await ecrire(contenu)
     setOccupe(false)
-    if (!res?.ok) return setErreur(!res || res.status === 422 ? "failed" : erreurDepuis(res.status))
+    if (echec) return setErreur(echec)
     setTexte("")
+    setFichiers([])
     router.refresh()
   }
 
@@ -59,22 +69,23 @@ export function Conversation({ dossier }: { dossier: Pick<DossierClient, "id" | 
                   m.deClient ? "rounded-ee-md bg-[#1f55c4] text-white" : "rounded-es-md border border-border bg-white text-foreground"
                 )}
               >
-                {m.piece ? (
-                  <span className="flex items-center gap-2">
+                {m.texte ? (
+                  <span dir="auto" className="block whitespace-pre-line">
+                    {m.texte}
+                  </span>
+                ) : null}
+                {m.fichiers.map((f, i) => (
+                  <span key={i} className={cn("flex items-center gap-2", (m.texte || i > 0) && "mt-1.5")}>
                     <FileText className="size-4 shrink-0" />
-                    {m.fichierId ? (
-                      <a href={`/api/espace-client/fichiers/document/${m.fichierId}`} download className="underline underline-offset-2">
-                        <bdi>{m.contenu}</bdi>
+                    {f.id ? (
+                      <a href={`/api/espace-client/fichiers/document/${f.id}`} download className="min-w-0 underline underline-offset-2">
+                        <bdi>{f.nom}</bdi>
                       </a>
                     ) : (
-                      <bdi>{m.contenu}</bdi>
+                      <bdi className="min-w-0">{f.nom}</bdi>
                     )}
                   </span>
-                ) : (
-                  <span dir="auto" className="block whitespace-pre-line">
-                    {m.contenu}
-                  </span>
-                )}
+                ))}
               </div>
               <span className="px-1 text-xs text-muted-foreground">
                 <bdi>{m.deClient ? t("you") : "TempAssur"}</bdi> · <bdi><time dateTime={m.date}>{quand(m.date)}</time></bdi>
@@ -97,20 +108,56 @@ export function Conversation({ dossier }: { dossier: Pick<DossierClient, "id" | 
           placeholder={t("label")}
           className="bg-white"
           value={texte}
+          disabled={occupe}
           onChange={(e) => setTexte(e.target.value)}
         />
+        <input
+          ref={parcourir}
+          type="file"
+          multiple
+          accept={ACCEPTES}
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden
+          onChange={(e) => {
+            const tous = [...fichiers, ...(e.target.files ?? [])]
+            e.target.value = ""
+            setErreur(tous.length > FICHIERS_MAX ? "tooManyFiles" : null)
+            setFichiers(tous.slice(0, FICHIERS_MAX))
+          }}
+        />
+        {fichiers.length > 0 ? (
+          <ul className="flex flex-col gap-1.5">
+            {fichiers.map((f, i) => (
+              <li key={i} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-white py-1 ps-3 pe-1 text-sm">
+                <bdi className="min-w-0 break-words">{f.name}</bdi>
+                <Button type="button" variant="ghost" size="icon-sm" disabled={occupe} aria-label={t("removeFile", { nom: f.name })} onClick={() => setFichiers(fichiers.filter((_, j) => j !== i))}>
+                  <X />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {erreur ? (
           <p role="alert" className="espace-monte text-sm font-medium text-destructive">
             {t(`errors.${erreur}`)}
           </p>
         ) : null}
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <EnvoyerDocument dossier={dossier} libelle={t("addDocument")} />
-          <Button type="submit" className="h-10 px-4" disabled={occupe || !texte.trim()}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {occupe && fichiers.length > 0 ? (
+            <Avancement part={part} className="h-10 w-44" />
+          ) : (
+            <Button type="button" variant="outline" className="h-10" disabled={occupe || fichiers.length >= FICHIERS_MAX} onClick={() => parcourir.current?.click()}>
+              <Paperclip className="size-4" />
+              {t("addDocument")}
+            </Button>
+          )}
+          <Button type="submit" className="h-10 px-4" disabled={occupe || (!texte.trim() && fichiers.length === 0)}>
             <Send className={cn("size-4 transition-transform duration-500 rtl:-scale-x-100", occupe && "translate-x-1 -translate-y-1 opacity-60")} />
             {t("send")}
           </Button>
         </div>
+        <p className="text-xs text-muted-foreground">{t("formats")}</p>
       </form>
     </section>
   )

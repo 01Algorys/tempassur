@@ -26,6 +26,7 @@ const ACTION_LABELS: Record<string, string> = {
   ADMIN_USER_DELETED: "Compte admin supprimé",
   SETTINGS_UPDATED: "Paramètres modifiés",
   ASSISTANT_IA: "Question à l'assistant IA",
+  ENREGISTREMENT_APPEL_SUPPRIME: "Enregistrement d'appel supprimé",
 }
 
 const ACTION_BADGE: Record<string, string> = {

@@ -7,6 +7,7 @@ import { AdminAccessDenied } from "@/components/admin/access-denied"
 import { crmAdminJson } from "@/lib/admin/crm-client"
 import { AdminSidebar } from "@/components/admin/sidebar"
 import { AdminTopbar } from "@/components/admin/topbar"
+import { Telephone } from "@/components/admin/telephonie/telephone"
 import { AdminInactivityWatcher } from "@/components/admin/inactivity-watcher"
 
 export default async function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
@@ -38,15 +39,18 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-surface">
-      <AdminSidebar access={access} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <AdminTopbar user={{ ...session, role: access.role }} access={access} />
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
-          {allowed ? children : <AdminAccessDenied access={access} firstName={session.firstName} isHome={pathname === "/admin-panel"} />}
-        </main>
+    <Telephone>
+      <div className="flex h-screen overflow-hidden bg-surface">
+        <AdminSidebar access={access} />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <AdminTopbar user={{ ...session, role: access.role }} access={access} />
+          {/* relative : sans lui, les champs masqués (sr-only) des cartes allongent la fenêtre, qui défile dans le vide. */}
+          <main className="relative flex-1 overflow-y-auto p-4 lg:p-6">
+            {allowed ? children : <AdminAccessDenied access={access} firstName={session.firstName} isHome={pathname === "/admin-panel"} />}
+          </main>
+        </div>
+        <AdminInactivityWatcher timeoutMs={idleTimeoutMs} />
       </div>
-      <AdminInactivityWatcher timeoutMs={idleTimeoutMs} />
-    </div>
+    </Telephone>
   )
 }

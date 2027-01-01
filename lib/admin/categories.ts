@@ -1,4 +1,5 @@
-import { getCountryLabel, getCountryOptions } from "@/lib/countries"
+import { paysLabel } from "@/lib/admin/pays"
+import type { ClientRecord } from "@/lib/admin/crm-types"
 import { MOTIF_SOUSCRIPTION_LABELS_FR, MOTIF_SOUSCRIPTION_VALUES } from "@/lib/motif-souscription"
 import { TIER_LABELS } from "@/lib/admin/labels"
 import { getPricingConfig } from "@/lib/pricing"
@@ -13,7 +14,7 @@ const isVehicleSlug = (s: string): s is VehicleSlug => (VEHICLE_SLUGS as readonl
 
 export type Categorie = "TEMPASSUR" | "VITRE_ASSUR" | "AUTRE"
 
-export type FieldType = "text" | "textarea" | "number" | "date" | "time" | "boolean" | "select"
+export type FieldType = "text" | "textarea" | "number" | "date" | "time" | "boolean" | "select" | "pays"
 
 export interface Option {
   value: string
@@ -32,6 +33,11 @@ export interface FieldDef {
   // wn-conseil-web-app) plutôt qu'à une clé de `details`.
   contratColumn?: "marque" | "modele" | "immatriculation" | "dateEffet" | "dureeJours"
   full?: boolean
+  // Nécessaire pour envoyer le devoir de conseil (le dossier s'enregistre sans).
+  requis?: boolean
+  // Ancien champ, plus proposé à la saisie. `client` : colonne de la fiche client qui garde la valeur.
+  // Ce qui est déjà enregistré reste en base et s'affiche comme « ancienne valeur » s'il diffère.
+  ancien?: { client?: keyof ClientRecord }
 }
 
 export interface CategorieDef {
@@ -51,13 +57,7 @@ export const CATEGORIE_LABELS: Record<Categorie, string> = {
 
 const opts = (labels: string[]): Option[] => labels.map((l) => ({ value: l, label: l }))
 
-// « OTHER » reste en fin de liste pour afficher les anciens dossiers qui le contiennent.
-const COUNTRY_OPTIONS: Option[] = [
-  ...getCountryOptions("fr").map((c) => ({ value: c.code, label: getCountryLabel(c.code, "fr", c.code) })),
-  { value: "OTHER", label: "Autre pays (ancienne valeur)" },
-]
-
-const TERRITORY_OPTIONS: Option[] = [
+export const TERRITORY_OPTIONS: Option[] = [
   { value: "metropole", label: "France métropolitaine" },
   { value: "guadeloupe", label: "Guadeloupe" },
   { value: "martinique", label: "Martinique" },
@@ -68,6 +68,12 @@ const TERRITORY_OPTIONS: Option[] = [
   { value: "saint-barthelemy", label: "Saint-Barthélemy" },
   { value: "saint-pierre-et-miquelon", label: "Saint-Pierre-et-Miquelon" },
 ]
+
+export const territoireLabel = (valeur: string | null | undefined) =>
+  TERRITORY_OPTIONS.find((t) => t.value === valeur)?.label ?? valeur ?? ""
+
+/** Usage refusé par les assureurs temporaires : le devoir de conseil ne peut pas partir. */
+export const USAGE_TRANSPORT = "transport-livraison"
 
 const tierOptions = (values: string[]): Option[] => values.map((v) => ({ value: v, label: TIER_LABELS[v] ?? v }))
 
@@ -84,7 +90,40 @@ export const TEMPASSUR_SOUS_CATEGORIES: Option[] = [
   { value: "assurance-frontiere", label: "Assurance frontière" },
 ]
 
+// Assuré / conducteur qui n'est pas le souscripteur (cas exceptionnel) : clés lues par le devoir de
+// conseil, voir wane-conseil-api lib/conseil-champs.ts.
+export const ASSURE_DIFFERENT = "assureDifferent"
+const assure = (key: string, label: string, type: FieldType, requis = true): FieldDef => ({
+  key,
+  label,
+  type,
+  section: "Assuré / conducteur",
+  showIf: (d) => d[ASSURE_DIFFERENT] === true,
+  requis,
+})
+
+const ancien = (key: string, label: string, type: FieldType, client: keyof ClientRecord, options?: Option[]): FieldDef => ({
+  key,
+  label,
+  type,
+  options,
+  section: "Anciennes valeurs",
+  ancien: { client },
+})
+
 const TEMPASSUR_FIELDS: FieldDef[] = [
+  {
+    key: "ptacTier",
+    label: "Poids (PTAC)",
+    type: "select",
+    options: [
+      { value: "moins-3500kg", label: "3,5 t ou moins" },
+      { value: "plus-3500kg", label: "Plus de 3,5 t" },
+    ],
+    section: "Véhicule",
+    // Le tarif ne dépend du poids que pour les camping-cars ; le devoir de conseil en a besoin aussi pour les remorques.
+    showIf: (_d, s) => isVehicleSlug(s) && (getPricingConfig(s).needsPtacTier || s === "remorques"),
+  },
   {
     key: "cvTier",
     label: "Puissance fiscale",
@@ -94,14 +133,6 @@ const TEMPASSUR_FIELDS: FieldDef[] = [
     showIf: (_d, s) => isVehicleSlug(s) && getPricingConfig(s).needsCvTier,
   },
   {
-    key: "ptacTier",
-    label: "PTAC",
-    type: "select",
-    options: tierOptions(["moins-3500kg", "plus-3500kg"]),
-    section: "Véhicule",
-    showIf: (_d, s) => isVehicleSlug(s) && getPricingConfig(s).needsPtacTier,
-  },
-  {
     key: "quadSubtype",
     label: "Type de quadricycle",
     type: "select",
@@ -109,11 +140,10 @@ const TEMPASSUR_FIELDS: FieldDef[] = [
     section: "Véhicule",
     showIf: (_d, s) => isVehicleSlug(s) && getPricingConfig(s).needsQuadSubtype,
   },
-  { key: "marque", label: "Marque", type: "text", section: "Véhicule", contratColumn: "marque" },
-  { key: "modele", label: "Modèle", type: "text", section: "Véhicule", contratColumn: "modele" },
-  { key: "immatriculation", label: "Immatriculation", type: "text", section: "Véhicule", contratColumn: "immatriculation" },
-  { key: "dateMiseEnCirculation", label: "1ère mise en circulation", type: "date", section: "Véhicule" },
-  { key: "paysImmatriculation", label: "Pays d'immatriculation", type: "select", options: COUNTRY_OPTIONS, section: "Véhicule" },
+  { key: "marque", label: "Marque", type: "text", section: "Véhicule", contratColumn: "marque", requis: true },
+  { key: "modele", label: "Modèle", type: "text", section: "Véhicule", contratColumn: "modele", requis: true },
+  { key: "immatriculation", label: "Immatriculation", type: "text", section: "Véhicule", contratColumn: "immatriculation", requis: true },
+  { key: "paysImmatriculation", label: "Pays d'immatriculation", type: "pays", section: "Véhicule", requis: true },
   {
     key: "territoireImmatriculation",
     label: "Territoire d'immatriculation",
@@ -122,6 +152,7 @@ const TEMPASSUR_FIELDS: FieldDef[] = [
     section: "Véhicule",
     showIf: (d) => d.paysImmatriculation === "FR",
   },
+  { key: "dateMiseEnCirculation", label: "1ère mise en circulation", type: "date", section: "Véhicule" },
   { key: "carteGriseBarree", label: "Carte grise barrée", type: "boolean", section: "Véhicule" },
   { key: "estVehiculeLocation", label: "Véhicule de location", type: "boolean", section: "Véhicule" },
   {
@@ -132,45 +163,61 @@ const TEMPASSUR_FIELDS: FieldDef[] = [
     showIf: (d) => d.estVehiculeLocation === true,
   },
 
-  { key: "duree", label: "Durée (jours)", type: "number", section: "Durée & effet", contratColumn: "dureeJours" },
   { key: "dateEffet", label: "Date d'effet", type: "date", section: "Durée & effet", contratColumn: "dateEffet" },
   { key: "heureEffet", label: "Heure d'effet", type: "time", section: "Durée & effet" },
-
-  { key: "optionAssistance", label: "Option assistance", type: "boolean", section: "Options" },
-  { key: "optionGarantieConducteur", label: "Option garantie conducteur", type: "boolean", section: "Options" },
-  { key: "optionExtensionTn", label: "Option extension territoriale", type: "boolean", section: "Options" },
-
-  { key: "paysResidence", label: "Pays de résidence", type: "select", options: COUNTRY_OPTIONS, section: "Conducteur" },
-  {
-    key: "territoireResidence",
-    label: "Territoire de résidence",
-    type: "select",
-    options: TERRITORY_OPTIONS,
-    section: "Conducteur",
-    showIf: (d) => d.paysResidence === "FR",
-  },
-  { key: "dateNaissance", label: "Date de naissance du conducteur", type: "date", section: "Conducteur" },
-  { key: "paysNaissance", label: "Pays de naissance", type: "select", options: COUNTRY_OPTIONS, section: "Conducteur" },
-  { key: "numeroPermis", label: "N° de permis", type: "text", section: "Conducteur" },
-  { key: "dateObtentionPermis", label: "Date d'obtention du permis", type: "date", section: "Conducteur" },
-  { key: "paysObtentionPermis", label: "Pays d'obtention du permis", type: "select", options: COUNTRY_OPTIONS, section: "Conducteur" },
+  { key: "duree", label: "Durée (jours)", type: "number", section: "Durée & effet", contratColumn: "dureeJours" },
 
   {
     key: "motifSouscription",
     label: "Motif de souscription",
     type: "select",
     options: MOTIF_SOUSCRIPTION_VALUES.map((v) => ({ value: v, label: MOTIF_SOUSCRIPTION_LABELS_FR[v] })),
-    section: "Souscription",
+    section: "Besoins",
+    requis: true,
   },
   {
     key: "motifSouscriptionAutre",
     label: "Motif (précision)",
     type: "text",
-    section: "Souscription",
+    section: "Besoins",
     showIf: (d) => d.motifSouscription === "autre",
   },
-  { key: "autresInformations", label: "Autres informations", type: "textarea", section: "Souscription", full: true },
+  {
+    key: "usage",
+    label: "Usage déclaré",
+    type: "select",
+    options: [
+      { value: "prive-pro-occasionnel", label: "Privé ou professionnel occasionnel" },
+      { value: USAGE_TRANSPORT, label: "Tournées, livraison, transport de personnes ou de marchandises" },
+    ],
+    section: "Besoins",
+    requis: true,
+  },
+  { key: "optionAssistance", label: "Option assistance", type: "boolean", section: "Besoins" },
+  { key: "optionGarantieConducteur", label: "Option garantie conducteur", type: "boolean", section: "Besoins" },
+  { key: "autresInformations", label: "Autres informations", type: "textarea", section: "Besoins", full: true },
+
+  assure("assureNom", "Nom", "text"),
+  assure("assurePrenom", "Prénom", "text"),
+  assure("assureDateNaissance", "Date de naissance", "date"),
+  assure("assurePaysNaissance", "Pays de naissance", "pays", false),
+  assure("assurePaysResidence", "Pays de résidence", "pays"),
+  assure("assureNumeroPermis", "N° de permis", "text"),
+  assure("assureDateObtentionPermis", "Date d'obtention du permis", "date"),
+  assure("assurePaysPermis", "Pays du permis", "pays"),
+
+  ancien("dateNaissance", "Date de naissance du conducteur", "date", "dateNaissance"),
+  ancien("paysNaissance", "Pays de naissance", "pays", "paysNaissance"),
+  ancien("paysResidence", "Pays de résidence", "pays", "paysResidence"),
+  ancien("territoireResidence", "Territoire de résidence", "select", "territoireResidence", TERRITORY_OPTIONS),
+  ancien("numeroPermis", "N° de permis", "text", "numeroPermis"),
+  ancien("dateObtentionPermis", "Date d'obtention du permis", "date", "dateObtentionPermis"),
+  ancien("paysObtentionPermis", "Pays d'obtention du permis", "pays", "paysPermis"),
+  { key: "optionExtensionTn", label: "Option extension territoriale", type: "boolean", section: "Anciennes valeurs", ancien: {} },
 ]
+
+/** Clés d'un assuré / conducteur différent, effacées quand il redevient le souscripteur. */
+export const CLES_ASSURE = [ASSURE_DIFFERENT, ...TEMPASSUR_FIELDS.filter((f) => f.section === "Assuré / conducteur").map((f) => f.key)]
 
 // --- Vitre Assur : questions du formulaire de devis du site vitre-assur ------
 
@@ -263,6 +310,7 @@ export function sousCategorieLabel(categorie: string | null | undefined, sousCat
 export function formatDetailValue(field: FieldDef | undefined, value: unknown): string {
   if (value === null || value === undefined || value === "") return ""
   if (field?.type === "boolean" || typeof value === "boolean") return value ? "Oui" : "Non"
+  if (field?.type === "pays") return paysLabel(String(value))
   if (field?.type === "select") return field.options?.find((o) => o.value === value)?.label ?? String(value)
   if (field?.type === "date" && typeof value === "string") {
     const d = new Date(value)

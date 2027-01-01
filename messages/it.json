@@ -1552,14 +1552,16 @@
         "addDocument": "Allega un documento",
         "sendThis": "Invia questo documento",
         "uploading": "Invio in corso",
-        "formats": "PDF, JPG, PNG o HEIC, massimo 15 MB.",
+        "formats": "PDF, foto, Word o Excel. Massimo 15 MB per file, 10 file e 50 MB per invio.",
         "errors": {
           "failed": "L'invio non è riuscito. Riprova.",
           "tooMany": "Troppi invii. Riprova tra qualche minuto.",
-          "tooBig": "Questo file supera i 15 MB.",
-          "badFile": "Questo file non è accettato. Invia un PDF o una foto.",
-          "session": "La sessione è terminata. Accedi di nuovo."
-        }
+          "tooBig": "Un file supera i 15 MB oppure l'invio supera i 50 MB in totale.",
+          "badFile": "Un file non è accettato. Invia un PDF, una foto, un file Word o Excel.",
+          "session": "La sessione è terminata. Accedi di nuovo.",
+          "tooManyFiles": "Massimo 10 file per invio."
+        },
+        "removeFile": "Rimuovi {nom}"
       },
       "unavailableTitle": "Le tue richieste non sono al momento disponibili",
       "unavailableBody": "Riprova tra qualche minuto. Le tue richieste non sono andate perse.",

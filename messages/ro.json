@@ -1549,14 +1549,16 @@
         "addDocument": "Atașați un document",
         "sendThis": "Trimiteți acest document",
         "uploading": "Se trimite",
-        "formats": "PDF, JPG, PNG sau HEIC, maximum 15 MB.",
+        "formats": "PDF, fotografie, Word sau Excel. Maximum 15 MB pe fișier, 10 fișiere și 50 MB la o trimitere.",
         "errors": {
           "failed": "Trimiterea nu a reușit. Încercați din nou.",
           "tooMany": "Prea multe trimiteri. Încercați din nou peste câteva minute.",
-          "tooBig": "Acest fișier depășește 15 MB.",
-          "badFile": "Acest fișier nu este acceptat. Trimiteți un PDF sau o fotografie.",
-          "session": "Sesiunea s-a încheiat. Conectați-vă din nou."
-        }
+          "tooBig": "Un fișier depășește 15 MB sau trimiterea depășește 50 MB în total.",
+          "badFile": "Un fișier nu este acceptat. Trimiteți un PDF, o fotografie, un fișier Word sau Excel.",
+          "session": "Sesiunea s-a încheiat. Conectați-vă din nou.",
+          "tooManyFiles": "Maximum 10 fișiere la o trimitere."
+        },
+        "removeFile": "Eliminați {nom}"
       },
       "unavailableTitle": "Cererile dvs. sunt momentan indisponibile",
       "unavailableBody": "Reîncercați peste câteva minute. Cererile dvs. nu s-au pierdut.",
