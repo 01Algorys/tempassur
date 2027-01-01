@@ -9,6 +9,8 @@ import { clientFullName, type DevisRecord, type DocumentRecord, type TacheRecord
 import { StatusBadge } from "@/components/admin/status-badge"
 import { DocumentsCard } from "@/components/admin/documents-card"
 import { MessagesClientCard } from "@/components/admin/messages-client-card"
+import { ConseilCard } from "@/components/admin/conseil/conseil-card"
+import { SignaturesCard } from "@/components/admin/signature/signatures-card"
 import { DossierDetails } from "@/components/admin/dossier-details"
 import { DossierDetailActions } from "@/components/admin/dossier-detail-actions"
 import { DossierClientCard } from "@/components/admin/dossier-client-card"
@@ -87,7 +89,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
         </div>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <DossierDetails kind="devis" record={devis} />
 
         <div className="space-y-4 self-start">
@@ -96,10 +98,13 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <DocumentsCard documents={documents} devisId={devis.id} audio />
         <TachesCard taches={devis.taches} link={{ kind: "devis", id: devis.id, numero: devis.numero, client: devis.client }} />
       </div>
+
+      <ConseilCard genre="demande" id={devis.id} />
+      <SignaturesCard genre="demande" id={devis.id} />
 
       <MessagesClientCard genre="demande" id={devis.id} />
 

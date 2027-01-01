@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import { Download, Eye, EyeOff, FileText, Mic, Pencil, Trash2, Upload } from "lucide-react"
+import { Download, Eye, EyeOff, FileText, Lock, Mic, Pencil, Trash2, Upload } from "lucide-react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -12,14 +12,15 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
+import { CaseContrat } from "@/components/admin/case-contrat"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { ConfirmDialog, ensureOk } from "@/components/admin/confirm-dialog"
 import { CloudBackupBadge, CloudBackupSummary } from "@/components/admin/document-cloud-backup"
-import { oversizedFiles, oversizedMessage, uploadAdminDocuments } from "@/lib/admin/upload-documents"
-import { DOCUMENT_STATUS_LABELS, DOCUMENT_STATUS_BADGE, formatFileSize, dateTimeFmt } from "@/lib/admin/labels"
+import { estAutre, oversizedFiles, oversizedMessage, uploadAdminDocuments } from "@/lib/admin/upload-documents"
+import { DOCUMENT_STATUS_LABELS, DOCUMENT_STATUS_BADGE, formatFileSize, dateFmt, dateTimeFmt } from "@/lib/admin/labels"
 import { proxiedFileUrl, type DocumentRecord, type Reference } from "@/lib/admin/crm-types"
 
-// Kept for existing imports (pages typed their documents with this name).
+// `verrouille` : pièce à conserver (signature, devoir de conseil), que le CRM refuse de supprimer.
 export type AdminDocument = DocumentRecord
 
 export const isAudio = (doc: Pick<DocumentRecord, "type">) => doc.type?.startsWith("audio/")
@@ -38,6 +39,40 @@ function ownerFormData(owner: Owner) {
   return formData
 }
 
+/** Type d'un document, avec sa précision quand c'est « Autre » : seule, cette réponse n'apprend rien. */
+function ChoixType({ types, typeId, precision, onType, onPrecision }: { types: Reference[]; typeId: string; precision: string; onType: (id: string) => void; onPrecision: (v: string) => void }) {
+  return (
+    <div className="space-y-1.5">
+      <Label htmlFor="document-type">Catégorie</Label>
+      <Select value={typeId || "__none"} onValueChange={(v) => onType(v === "__none" ? "" : v)}>
+        <SelectTrigger id="document-type" className="w-full"><SelectValue /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="__none">Non classé</SelectItem>
+          {types.map((t) => (
+            <SelectItem key={t.id} value={t.id}>{t.nom}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      {estAutre(types, typeId) ? (
+        <Input aria-label="Précisez le type de document" placeholder="Précisez, par exemple : relevé bancaire" maxLength={60} value={precision} onChange={(e) => onPrecision(e.target.value)} />
+      ) : null}
+    </div>
+  )
+}
+
+/** Types de document proposés par le CRM, lus à l'ouverture d'une fenêtre. */
+function useTypes(open: boolean): Reference[] {
+  const [types, setTypes] = useState<Reference[]>([])
+  useEffect(() => {
+    if (!open) return
+    fetch("/api/admin/crm/documents?full=1&page=1&pageSize=1")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => data && setTypes(data.types ?? []))
+      .catch(() => {})
+  }, [open])
+  return types
+}
+
 // Modale d'envoi : catégorie (type de document) + note, un ou plusieurs fichiers.
 export function UploadDocumentDialog({
   open,
@@ -52,25 +87,25 @@ export function UploadDocumentDialog({
   accept?: string
   onUploaded: () => void
 }) {
-  const [types, setTypes] = useState<Reference[]>([])
+  const types = useTypes(open)
   const [typeId, setTypeId] = useState("")
+  const [precision, setPrecision] = useState("")
   const [note, setNote] = useState("")
   const [files, setFiles] = useState<File[]>([])
   const [visibleClient, setVisibleClient] = useState(false)
+  const [estContrat, setEstContrat] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!open) return
     setTypeId("")
+    setPrecision("")
     setNote("")
     setFiles([])
     setVisibleClient(false)
+    setEstContrat(false)
     setError(null)
-    fetch("/api/admin/crm/documents?full=1&page=1&pageSize=1")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => data && setTypes(data.types ?? []))
-      .catch(() => {})
   }, [open])
 
   async function handleUpload() {
@@ -82,7 +117,9 @@ export function UploadDocumentDialog({
       if (typeId) formData.append("typeDocumentId", typeId)
       if (note.trim()) formData.append("note", note.trim())
       if (visibleClient) formData.append("visibleClient", "1")
+      if (estContrat) formData.append("nature", "CONTRAT")
       if (accept === "audio/*") formData.append("libelleAutre", "Audio")
+      else if (estAutre(types, typeId) && precision.trim()) formData.append("libelleAutre", precision.trim())
       for (const f of files) formData.append("file", f)
       const res = await uploadAdminDocuments(formData)
       await ensureOk(res, "Échec de l'envoi du document.")
@@ -117,31 +154,21 @@ export function UploadDocumentDialog({
             />
             <p className="text-xs text-muted-foreground">40 Mo maximum par fichier.</p>
           </div>
-          {accept === "audio/*" ? null : (
-            <div className="space-y-1.5">
-              <Label>Catégorie</Label>
-              <Select value={typeId || "__none"} onValueChange={(v) => setTypeId(v === "__none" ? "" : v)}>
-                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="__none">Non classé</SelectItem>
-                  {types.map((t) => (
-                    <SelectItem key={t.id} value={t.id}>{t.nom}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          )}
+          {accept === "audio/*" ? null : <ChoixType types={types} typeId={typeId} precision={precision} onType={setTypeId} onPrecision={setPrecision} />}
           <div className="space-y-1.5">
             <Label>Note</Label>
             <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
           </div>
           {accept === "audio/*" || !(owner.contratId || owner.devisId) ? null : (
-            <Label className="flex items-center gap-2 font-normal">
-              <Checkbox checked={visibleClient} onCheckedChange={(v) => setVisibleClient(v === true)} />
-              Visible par le client dans son espace TempAssur
-            </Label>
+            <>
+              <CaseContrat checked={estContrat} onChange={setEstContrat} />
+              <Label className="flex items-center gap-2 font-normal">
+                <Checkbox checked={visibleClient} onCheckedChange={(v) => setVisibleClient(v === true)} />
+                Visible par le client dans son espace TempAssur
+              </Label>
+            </>
           )}
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Annuler</Button>
@@ -163,26 +190,44 @@ export function EditNoteDialog({
   onOpenChange: (open: boolean) => void
   onSaved: () => void
 }) {
+  const types = useTypes(!!document && !isAudio(document))
+  const [typeId, setTypeId] = useState("")
+  const [precision, setPrecision] = useState("")
   const [note, setNote] = useState("")
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     setNote(document?.note ?? "")
+    setTypeId(document?.typeDocumentRef?.id ?? "")
+    setPrecision(document?.libelleAutre ?? "")
     setError(null)
   }, [document])
 
+  const ref = document?.typeDocumentRef
+  // Un type désactivé depuis n'est plus dans la liste, mais reste celui de ce document.
+  const choix = ref && !types.some((t) => t.id === ref.id) ? [ref, ...types] : types
+
   async function handleSave() {
     if (!document) return
+    const typeChange = typeId !== (ref?.id ?? "")
+    // La précision de « Autre » ne décrit plus rien une fois le document classé, et le CRM la lirait encore.
+    const quitteAutre = typeChange && estAutre(choix, ref?.id) && !estAutre(choix, typeId)
     setSaving(true)
     setError(null)
     try {
       const res = await fetch(`/api/admin/crm/documents/${document.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ note: note.trim() || null }),
+        // Le type n'est envoyé que s'il a changé : le libellé d'un document déjà classé reste en place.
+        body: JSON.stringify({
+          note: note.trim() || null,
+          ...(typeChange ? { typeDocumentId: typeId || null } : {}),
+          ...(quitteAutre ? { libelleAutre: null } : {}),
+          ...(estAutre(choix, typeId) && precision.trim() !== (document.libelleAutre ?? "") ? { libelleAutre: precision.trim() || null } : {}),
+        }),
       })
-      await ensureOk(res, "Échec de l'enregistrement de la note.")
+      await ensureOk(res, "Échec de l'enregistrement.")
       onSaved()
       onOpenChange(false)
     } catch (err) {
@@ -196,9 +241,13 @@ export function EditNoteDialog({
     <Dialog open={!!document} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Note du document</DialogTitle>
+          <DialogTitle>Modifier le document</DialogTitle>
         </DialogHeader>
-        <Textarea rows={4} value={note} onChange={(e) => setNote(e.target.value)} />
+        {document && !isAudio(document) ? <ChoixType types={choix} typeId={typeId} precision={precision} onType={setTypeId} onPrecision={setPrecision} /> : null}
+        <div className="space-y-1.5">
+          <Label htmlFor="document-note">Note</Label>
+          <Textarea id="document-note" rows={4} value={note} onChange={(e) => setNote(e.target.value)} />
+        </div>
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Annuler</Button>
@@ -235,9 +284,8 @@ function useDocumentActions(onChange: () => void) {
 }
 
 // Partage d'un document avec le client (espace client TempAssur). Rien n'est partagé par défaut.
-function PartageClientButton({ doc, onChange }: { doc: DocumentRecord; onChange: () => void }) {
+function PartageClientButton({ doc, onChange, onRefus }: { doc: DocumentRecord; onChange: () => void; onRefus: (message: string | null) => void }) {
   const [saving, setSaving] = useState(false)
-  const [error, setError] = useState(false)
   const visible = !!doc.visibleClient
   const action = visible ? "Ne plus montrer au client" : "Montrer au client"
 
@@ -246,23 +294,51 @@ function PartageClientButton({ doc, onChange }: { doc: DocumentRecord; onChange:
       variant={visible ? "secondary" : "ghost"}
       size="sm"
       disabled={saving}
-      title={error ? "Échec de l'enregistrement, réessayez." : `${action} dans son espace TempAssur`}
+      title={`${action} dans son espace TempAssur`}
       aria-pressed={visible}
       onClick={async () => {
         setSaving(true)
-        const res = await fetch(`/api/admin/crm/documents/${doc.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ visibleClient: !visible }),
-        }).catch(() => null)
-        setSaving(false)
-        setError(!res?.ok)
-        if (res?.ok) onChange()
+        onRefus(null)
+        try {
+          const res = await fetch(`/api/admin/crm/documents/${doc.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ visibleClient: !visible }),
+          })
+          await ensureOk(res, "Le partage n'a pas été enregistré. Réessayez.")
+          onChange()
+        } catch (err) {
+          // Le CRM explique son refus, par exemple un contrat pas encore signé.
+          onRefus(err instanceof Error ? err.message : "Le partage n'a pas été enregistré. Réessayez.")
+        } finally {
+          setSaving(false)
+        }
       }}
     >
       {visible ? <Eye className="text-emerald-600" /> : <EyeOff className="text-muted-foreground" />}
-      <span className={error ? "text-destructive" : undefined}>{error ? "Échec" : visible ? "Visible client" : "Interne"}</span>
+      {visible ? "Visible client" : "Interne"}
     </Button>
+  )
+}
+
+// À la place du bouton de suppression, pour les documents que le CRM garde comme preuve.
+export function PieceConservee() {
+  return (
+    <span title="Ce document sert de preuve : il ne peut pas être supprimé." className="inline-flex items-center gap-1 text-xs whitespace-nowrap text-muted-foreground">
+      <Lock className="size-3.5" /> À conserver
+    </span>
+  )
+}
+
+// Message qui a apporté ou envoyé ce fichier.
+export function MessageOrigine({ doc }: { doc: DocumentRecord }) {
+  const m = doc.messageOrigine
+  if (!m) return null
+  return (
+    <p className="mt-1 text-xs break-words text-muted-foreground">
+      Message du {dateFmt(m.le)}, {m.auteur}
+      {m.extrait ? ` : « ${m.extrait} »` : ""}
+    </p>
   )
 }
 
@@ -272,23 +348,24 @@ function DocumentRow({
   onEditNote,
   onDelete,
 }: {
-  doc: DocumentRecord
+  doc: AdminDocument
   onChange: () => void
   onEditNote: () => void
   onDelete: () => void
 }) {
   const name = doc.nomAffiche ?? doc.nom
+  const [refus, setRefus] = useState<string | null>(null)
   return (
     <div className="rounded-lg border border-border px-3 py-2.5 text-sm">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         {isAudio(doc) ? (
           <Mic className="size-4.5 shrink-0 text-muted-foreground" />
         ) : (
           <FileText className="size-4.5 shrink-0 text-muted-foreground" />
         )}
-        <a href={proxiedFileUrl(doc.url)} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1">
+        <a href={proxiedFileUrl(doc.url)} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 basis-40">
           <p className="truncate font-medium text-foreground">
-            {doc.typeDocumentRef?.nom ?? (isAudio(doc) ? "Audio" : "Document")}
+            {doc.typeDocumentRef?.nom ?? (isAudio(doc) ? "Audio" : doc.nature === "CONTRAT" ? "Contrat" : "Document")}
             {doc.libelleAutre && doc.libelleAutre !== "Audio" ? ` — ${doc.libelleAutre}` : ""}
           </p>
           <p className="truncate text-xs text-muted-foreground">
@@ -302,18 +379,24 @@ function DocumentRow({
             className={DOCUMENT_STATUS_BADGE[doc.statutDocument]}
           />
         )}
-        {isAudio(doc) || !(doc.contratId || doc.devisId) ? null : <PartageClientButton doc={doc} onChange={onChange} />}
+        {isAudio(doc) || !(doc.contratId || doc.devisId) ? null : <PartageClientButton doc={doc} onChange={onChange} onRefus={setRefus} />}
         <CloudBackupBadge doc={doc} />
         <a href={proxiedFileUrl(doc.url, name)} aria-label="Télécharger">
           <Download className="size-4 shrink-0 text-muted-foreground hover:text-foreground" />
         </a>
-        <Button variant="ghost" size="icon-sm" onClick={onEditNote} aria-label="Modifier la note">
+        <Button variant="ghost" size="icon-sm" onClick={onEditNote} aria-label="Modifier le type ou la note">
           <Pencil className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={onDelete} aria-label="Supprimer">
-          <Trash2 className="text-destructive" />
-        </Button>
+        {doc.verrouille ? (
+          <PieceConservee />
+        ) : (
+          <Button variant="ghost" size="icon-sm" onClick={onDelete} aria-label="Supprimer">
+            <Trash2 className="text-destructive" />
+          </Button>
+        )}
       </div>
+      <MessageOrigine doc={doc} />
+      {refus ? <p role="alert" className="mt-1.5 text-xs text-destructive">{refus}</p> : null}
       {isAudio(doc) ? <audio controls preload="none" src={proxiedFileUrl(doc.url)} className="mt-2 h-9 w-full" /> : null}
       {doc.note ? <p className="mt-1.5 whitespace-pre-line text-xs text-foreground">{doc.note}</p> : null}
     </div>
@@ -327,7 +410,7 @@ export function DocumentsCard({
   clientId,
   audio = false,
 }: {
-  documents: DocumentRecord[]
+  documents: AdminDocument[]
   // Où rattacher les nouveaux documents (au moins un des trois).
   contratId?: string
   devisId?: string

@@ -26,6 +26,9 @@ interface EmailRow {
 
 const PAGE_SIZE = 25
 
+// Le journal n'a ni leurs fichiers, ni leurs liens, ni leur adresse d'envoi : ils se renvoient depuis le dossier.
+const NON_RENVOYABLES = ["MESSAGE_DOSSIER", "CONSEIL", "SIGNATURE"]
+
 export default function EmailsPage() {
   const [emails, setEmails] = useState<EmailRow[]>([])
   const [total, setTotal] = useState(0)
@@ -204,9 +207,13 @@ export default function EmailsPage() {
               </div>
               {selected.error ? <p className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{selected.error}</p> : null}
               <EmailPreview id={selected.id} />
-              <Button size="sm" onClick={() => handleResend(selected.id)} disabled={resending}>
-                <Send /> {resending ? "Envoi..." : "Renvoyer cet email"}
-              </Button>
+              {NON_RENVOYABLES.includes(selected.type) ? (
+                <p className="text-sm text-muted-foreground">Cet email se renvoie depuis le dossier du client.</p>
+              ) : (
+                <Button size="sm" onClick={() => handleResend(selected.id)} disabled={resending}>
+                  <Send /> {resending ? "Envoi..." : "Renvoyer cet email"}
+                </Button>
+              )}
             </div>
           ) : null}
         </DialogContent>

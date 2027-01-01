@@ -1549,14 +1549,16 @@
         "addDocument": "Attach a document",
         "sendThis": "Send this document",
         "uploading": "Sending",
-        "formats": "PDF, JPG, PNG or HEIC, 15 MB maximum.",
+        "formats": "PDF, photo, Word or Excel. Up to 15 MB per file, 10 files and 50 MB each time.",
         "errors": {
           "failed": "Sending did not work. Please try again.",
           "tooMany": "Too many attempts. Try again in a few minutes.",
-          "tooBig": "This file is larger than 15 MB.",
-          "badFile": "This file is not accepted. Send a PDF or a photo.",
-          "session": "Your session has ended. Please sign in again."
-        }
+          "tooBig": "A file is larger than 15 MB, or the files exceed 50 MB in total.",
+          "badFile": "A file is not accepted. Send a PDF, a photo, a Word or Excel file.",
+          "session": "Your session has ended. Please sign in again.",
+          "tooManyFiles": "10 files at most each time."
+        },
+        "removeFile": "Remove {nom}"
       },
       "unavailableTitle": "Your requests are temporarily unavailable",
       "unavailableBody": "Try again in a few minutes. Your requests are not lost.",

@@ -9,6 +9,8 @@ export interface Reference {
   couleur?: string | null
   // Produit : branche à laquelle il appartient.
   branche?: string | null
+  // Distributeur : code stable sur lequel reposent les règles (le nom, lui, peut changer).
+  code?: string | null
 }
 
 export interface ClientRecord {
@@ -69,6 +71,8 @@ interface DossierCommon {
   produitAutre?: string | null
   produitDistributeur?: string | null
   distributeurAutre?: string | null
+  // Assureur choisi chez +Simple (WAKAM ou BALCIA).
+  assureur?: string | null
   // Source : code d'un site ou d'un canal hors site — voir lib/admin/sites.ts.
   siteOrigine?: string | null
   // Précision libre quand la source est « Autre ».
@@ -166,6 +170,11 @@ export interface DocumentRecord {
   statutDocument: string
   // Partagé avec le client dans son espace TempAssur.
   visibleClient?: boolean
+  // Pièce à conserver (devoir de conseil, signature) : ne se supprime pas.
+  verrouille?: boolean
+  nature?: string | null
+  // Message qui a apporté ou envoyé ce fichier.
+  messageOrigine?: { le: string; auteur: string; extrait: string } | null
   createdAt: string
   clientId: string | null
   contratId: string | null

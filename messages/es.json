@@ -1550,14 +1550,16 @@
         "addDocument": "Adjuntar un documento",
         "sendThis": "Enviar este documento",
         "uploading": "Enviando",
-        "formats": "PDF, JPG, PNG o HEIC, 15 MB como máximo.",
+        "formats": "PDF, foto, Word o Excel. Máximo 15 MB por archivo, 10 archivos y 50 MB por envío.",
         "errors": {
           "failed": "El envío no ha funcionado. Inténtelo de nuevo.",
           "tooMany": "Demasiados envíos. Inténtelo de nuevo en unos minutos.",
-          "tooBig": "Este archivo supera los 15 MB.",
-          "badFile": "Este archivo no se acepta. Envíe un PDF o una foto.",
-          "session": "Su sesión ha terminado. Vuelva a iniciar sesión."
-        }
+          "tooBig": "Un archivo supera los 15 MB o el envío supera los 50 MB en total.",
+          "badFile": "Un archivo no se acepta. Envíe un PDF, una foto, un archivo Word o Excel.",
+          "session": "Su sesión ha terminado. Vuelva a iniciar sesión.",
+          "tooManyFiles": "10 archivos como máximo por envío."
+        },
+        "removeFile": "Quitar {nom}"
       },
       "unavailableTitle": "Sus solicitudes no están disponibles en este momento",
       "unavailableBody": "Vuelva a intentarlo en unos minutos. Sus solicitudes no se han perdido.",

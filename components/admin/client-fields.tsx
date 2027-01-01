@@ -9,8 +9,12 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { getCountryLabel, getCountryOptions } from "@/lib/countries"
+import { Champ } from "@/components/admin/champ"
+import { BadgeLu } from "@/components/admin/import-documents-badge"
+import { PaysSelect } from "@/components/admin/pays-select"
+import { TERRITORY_OPTIONS } from "@/lib/admin/categories"
 import { dateInputValue } from "@/lib/admin/date-input"
+import { PAYS, codePays } from "@/lib/admin/pays"
 import type { ClientRecord } from "@/lib/admin/crm-types"
 import { SourceSelectItems } from "@/components/admin/source-select-items"
 import { FormGrid, FormSection } from "@/components/admin/form-page"
@@ -122,12 +126,20 @@ export function toClientPayload(values: ClientFormValues) {
   }
 }
 
-const COUNTRY_NAMES = getCountryOptions("fr").map((c) => getCountryLabel(c.code, "fr", ""))
+/** Champs de la fiche réellement modifiés, prêts pour `clientModifie` ; undefined si rien n'a changé. */
+export function clientModifie(client: ClientRecord, values: ClientFormValues) {
+  const avant: Record<string, unknown> = toClientPayload(toClientForm(client))
+  const change = Object.entries(toClientPayload(values)).filter(([cle, v]) => JSON.stringify(v) !== JSON.stringify(avant[cle]))
+  return change.length ? Object.fromEntries(change) : undefined
+}
 
-function Field({ label, children, full }: { label: string; children: React.ReactNode; full?: boolean }) {
+function Field({ label, children, full, lu }: { label: string; children: React.ReactNode; full?: boolean; lu?: keyof ClientFormValues }) {
   return (
     <div className={full ? "space-y-1.5 sm:col-span-full" : "space-y-1.5"}>
-      <Label>{label}</Label>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <Label>{label}</Label>
+        <BadgeLu cle={lu} />
+      </div>
       {children}
     </div>
   )
@@ -158,6 +170,7 @@ function MultiInput({
               type={type}
               value={value}
               placeholder={i === 0 ? "Principal" : "Supplémentaire"}
+              aria-label={`${label}, ${i === 0 ? "principal" : `supplémentaire ${i}`}`}
               onChange={(e) => onChange(list.map((v, j) => (j === i ? e.target.value : v)))}
             />
             {list.length > 1 ? (
@@ -183,10 +196,19 @@ function MultiInput({
   )
 }
 
-// datalist plutôt que Select : les pays sont des textes libres dans le CRM
-// (données importées d'Excel) — on suggère sans imposer.
+// Pays de l'adresse postale : texte libre (données importées d'Excel), on suggère sans imposer.
 function CountryInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return <Input list="admin-countries" value={value} onChange={(e) => onChange(e.target.value)} />
+}
+
+function CountryDatalist() {
+  return (
+    <datalist id="admin-countries">
+      {PAYS.map((p) => (
+        <option key={p.code} value={p.label} />
+      ))}
+    </datalist>
+  )
 }
 
 export function ClientFields({
@@ -244,9 +266,9 @@ export function ClientFields({
               </SelectContent>
             </Select>
           </Field>
-          <Field label="Prénom"><Input {...text("prenom")} /></Field>
-          <Field label="Nom"><Input {...text("nom")} /></Field>
-          {compact ? null : <Field label="Date de naissance"><Input type="date" {...text("dateNaissance")} /></Field>}
+          <Field label="Prénom" lu="prenom"><Input {...text("prenom")} /></Field>
+          <Field label="Nom" lu="nom"><Input {...text("nom")} /></Field>
+          {compact ? null : <Field label="Date de naissance" lu="dateNaissance"><Input type="date" {...text("dateNaissance")} /></Field>}
           {value.type === "PROFESSIONNEL" ? (
             <>
               <Field label="Raison sociale"><Input {...text("raisonSociale")} /></Field>
@@ -265,9 +287,9 @@ export function ClientFields({
           <Field label="Téléphone fixe"><Input type="tel" {...text("telephoneFixe")} /></Field>
           <MultiInput label="Autres téléphones" type="tel" narrow={narrow} values={value.phones} onChange={(v) => set("phones", v)} />
           <MultiInput label="Emails" type="email" narrow={narrow} values={value.emails} onChange={(v) => set("emails", v)} />
-          <Field label="Adresse" full><Input {...text("adresse")} /></Field>
-          <Field label="Code postal"><Input {...text("codePostal")} /></Field>
-          <Field label="Ville"><Input {...text("ville")} /></Field>
+          <Field label="Adresse" full lu="adresse"><Input {...text("adresse")} /></Field>
+          <Field label="Code postal" lu="codePostal"><Input {...text("codePostal")} /></Field>
+          <Field label="Ville" lu="ville"><Input {...text("ville")} /></Field>
           {compact ? null : <Field label="Pays"><CountryInput value={value.pays} onChange={(v) => set("pays", v)} /></Field>}
         </>
       ),
@@ -281,8 +303,8 @@ export function ClientFields({
         fields: (
           <>
             <Field label="Nationalité"><Input {...text("nationalite")} /></Field>
-            <Field label="Pays de naissance"><CountryInput value={value.paysNaissance} onChange={(v) => set("paysNaissance", v)} /></Field>
-            <Field label="Pays de résidence"><CountryInput value={value.paysResidence} onChange={(v) => set("paysResidence", v)} /></Field>
+            <Field label="Pays de naissance"><PaysSelect value={value.paysNaissance} onChange={(v) => set("paysNaissance", v)} /></Field>
+            <Field label="Pays de résidence"><PaysSelect value={value.paysResidence} onChange={(v) => set("paysResidence", v)} /></Field>
             <Field label="Territoire de résidence"><Input {...text("territoireResidence")} /></Field>
           </>
         ),
@@ -291,9 +313,9 @@ export function ClientFields({
         title: "Permis de conduire",
         fields: (
           <>
-            <Field label="N° de permis"><Input {...text("numeroPermis")} /></Field>
-            <Field label="Pays du permis"><CountryInput value={value.paysPermis} onChange={(v) => set("paysPermis", v)} /></Field>
-            <Field label="Date d'obtention du permis"><Input type="date" {...text("dateObtentionPermis")} /></Field>
+            <Field label="N° de permis" lu="numeroPermis"><Input {...text("numeroPermis")} /></Field>
+            <Field label="Pays du permis" lu="paysPermis"><PaysSelect value={value.paysPermis} onChange={(v) => set("paysPermis", v)} /></Field>
+            <Field label="Date d'obtention du permis" lu="dateObtentionPermis"><Input type="date" {...text("dateObtentionPermis")} /></Field>
           </>
         ),
       },
@@ -320,13 +342,7 @@ export function ClientFields({
     )
   }
 
-  const countries = (
-    <datalist id="admin-countries">
-      {COUNTRY_NAMES.map((n) => (
-        <option key={n} value={n} />
-      ))}
-    </datalist>
-  )
+  const countries = <CountryDatalist />
 
   if (layout === "sections") {
     return (
@@ -348,5 +364,113 @@ export function ClientFields({
         <Fragment key={g.title}>{g.fields}</Fragment>
       ))}
     </div>
+  )
+}
+
+type ChampsClientProps = { value: ClientFormValues; onChange: (value: ClientFormValues) => void }
+
+const saisieTexte = ({ value, onChange }: ChampsClientProps, key: keyof ClientFormValues) => ({
+  value: value[key] as string,
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => onChange({ ...value, [key]: e.target.value }),
+})
+
+// Bloc « Souscripteur » du formulaire d'assurance temporaire : la fiche client, affichée et modifiable
+// dans le dossier. La source, le statut et les notes de la fiche ne se changent que sur la fiche.
+export function SouscripteurFields(props: ChampsClientProps) {
+  const { value, onChange } = props
+  const set = <K extends keyof ClientFormValues>(key: K, v: ClientFormValues[K]) => onChange({ ...value, [key]: v })
+  const texte = (key: keyof ClientFormValues) => saisieTexte(props, key)
+  const territoires = TERRITORY_OPTIONS.some((t) => t.value === value.territoireResidence) || !value.territoireResidence
+    ? TERRITORY_OPTIONS
+    : // Texte d'une fiche ancienne : il reste proposé tel quel.
+      [{ value: value.territoireResidence, label: value.territoireResidence }, ...TERRITORY_OPTIONS]
+
+  return (
+    <FormGrid>
+      <CountryDatalist />
+      <Champ label="Souscripteur">
+        {(id) => (
+          <Select value={value.type} onValueChange={(v) => set("type", v as ClientFormValues["type"])}>
+            <SelectTrigger id={id} className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="PARTICULIER">Particulier</SelectItem>
+              <SelectItem value="PROFESSIONNEL">Société</SelectItem>
+            </SelectContent>
+          </Select>
+        )}
+      </Champ>
+      {value.type === "PROFESSIONNEL" ? (
+        <>
+          <Champ label="Raison sociale">{(id) => <Input id={id} {...texte("raisonSociale")} />}</Champ>
+          <Champ label="SIRET">{(id) => <Input id={id} {...texte("siret")} />}</Champ>
+          <Champ label="Secteur d'activité">{(id) => <Input id={id} {...texte("secteurActivite")} />}</Champ>
+        </>
+      ) : null}
+      <Champ label="Civilité">
+        {(id) => (
+          <Select value={value.civilite || "__none"} onValueChange={(v) => set("civilite", v === "__none" ? "" : v)}>
+            <SelectTrigger id={id} className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__none">—</SelectItem>
+              <SelectItem value="M.">M.</SelectItem>
+              <SelectItem value="Mme">Mme</SelectItem>
+            </SelectContent>
+          </Select>
+        )}
+      </Champ>
+      <Champ label="Nom" requis lu="nom">{(id) => <Input id={id} {...texte("nom")} />}</Champ>
+      <Champ label="Prénom" requis lu="prenom">{(id) => <Input id={id} {...texte("prenom")} />}</Champ>
+      <Champ label="Date de naissance" requis lu="dateNaissance">{(id) => <Input id={id} type="date" {...texte("dateNaissance")} />}</Champ>
+      <Champ label="Pays de naissance">
+        {(id) => <PaysSelect id={id} value={value.paysNaissance} onChange={(v) => set("paysNaissance", v)} />}
+      </Champ>
+      <Champ label="Nationalité">{(id) => <Input id={id} {...texte("nationalite")} />}</Champ>
+      <Champ label="Téléphone portable">{(id) => <Input id={id} type="tel" {...texte("telephoneMobile")} />}</Champ>
+      <Champ label="Téléphone fixe">{(id) => <Input id={id} type="tel" {...texte("telephoneFixe")} />}</Champ>
+      <MultiInput label="Autres téléphones" type="tel" narrow values={value.phones} onChange={(v) => set("phones", v)} />
+      <MultiInput label="Emails" type="email" narrow values={value.emails} onChange={(v) => set("emails", v)} />
+      <Champ label="Adresse" full lu="adresse">{(id) => <Input id={id} {...texte("adresse")} />}</Champ>
+      <Champ label="Code postal" lu="codePostal">{(id) => <Input id={id} {...texte("codePostal")} />}</Champ>
+      <Champ label="Ville" lu="ville">{(id) => <Input id={id} {...texte("ville")} />}</Champ>
+      <Champ label="Pays (adresse)">{(id) => <Input id={id} list="admin-countries" {...texte("pays")} />}</Champ>
+      <Champ label="Pays de résidence" requis>
+        {(id) => <PaysSelect id={id} value={value.paysResidence} onChange={(v) => set("paysResidence", v)} />}
+      </Champ>
+      {codePays(value.paysResidence) === "FR" || value.territoireResidence ? (
+        <Champ label="Territoire de résidence">
+          {(id) => (
+            <Select
+              value={value.territoireResidence || "__none"}
+              onValueChange={(v) => set("territoireResidence", v === "__none" ? "" : v)}
+            >
+              <SelectTrigger id={id} className="w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="__none">—</SelectItem>
+                {territoires.map((t) => (
+                  <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+        </Champ>
+      ) : null}
+    </FormGrid>
+  )
+}
+
+/** Permis du souscripteur. `requis` : faux quand le conducteur est une autre personne. */
+export function PermisFields({ requis, ...props }: ChampsClientProps & { requis: boolean }) {
+  return (
+    <FormGrid>
+      <Champ label="N° de permis" requis={requis} lu="numeroPermis">{(id) => <Input id={id} {...saisieTexte(props, "numeroPermis")} />}</Champ>
+      <Champ label="Date d'obtention du permis" requis={requis} lu="dateObtentionPermis">
+        {(id) => <Input id={id} type="date" {...saisieTexte(props, "dateObtentionPermis")} />}
+      </Champ>
+      <Champ label="Pays du permis" requis={requis} lu="paysPermis">
+        {(id) => (
+          <PaysSelect id={id} value={props.value.paysPermis} onChange={(v) => props.onChange({ ...props.value, paysPermis: v })} />
+        )}
+      </Champ>
+    </FormGrid>
   )
 }

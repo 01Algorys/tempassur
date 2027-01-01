@@ -34,7 +34,7 @@ export function OrigineWebCard({ record }: { record: { origineCanal?: string | n
   const o = record.origineWeb
   const capte = !!record.origineCanal
   return (
-    <Card className="lg:col-span-2">
+    <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           Origine web

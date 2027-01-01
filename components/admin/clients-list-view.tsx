@@ -16,6 +16,7 @@ import { ConfirmDialog, ensureOk } from "@/components/admin/confirm-dialog"
 import { ExportDialog } from "@/components/admin/export-dialog"
 import { DateRangeFilter, EMPTY_RANGE, applyRange, type DateRange } from "@/components/admin/date-range-filter"
 import { clientListColumns } from "@/lib/admin/export-columns"
+import { TELEPHONIE_ACTIVE } from "@/lib/admin/permissions"
 import { allEmails, allPhones, clientFullName, type ClientRecord } from "@/lib/admin/crm-types"
 import { dateFmt } from "@/lib/admin/labels"
 import { SourceSelectItems } from "@/components/admin/source-select-items"
@@ -248,7 +249,7 @@ export function ClientsListView({ statutRelation }: { statutRelation: "CLIENT" |
         open={!!deleting}
         onOpenChange={(o) => !o && setDeleting(null)}
         title={isProspects ? "Supprimer le prospect" : "Supprimer le client"}
-        description={deleting ? `Supprimer définitivement ${clientFullName(deleting) || "cette fiche"} ? Cette action est irréversible.` : ""}
+        description={deleting ? `Supprimer définitivement ${clientFullName(deleting) || "cette fiche"} ?${TELEPHONIE_ACTIVE ? " Ses appels, leurs notes et leurs enregistrements sont effacés aussi." : ""} Cette action est irréversible.` : ""}
         confirmLabel="Supprimer"
         destructive
         onConfirm={async () => {

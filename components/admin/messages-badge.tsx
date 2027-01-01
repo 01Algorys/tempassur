@@ -7,7 +7,7 @@ const ACTUALISATION_MS = 60_000
 // Prévient la pastille qu'une conversation vient d'être traitée dans la page.
 export const MESSAGES_CHANGES = "crm:messages"
 
-// Nombre de dossiers dont le client attend une réponse, dans le menu.
+// Dans le menu : dossiers dont le client attend une réponse, et emails reçus à rattacher à la main.
 export function MessagesBadge() {
   const pathname = usePathname()
   const [nombre, setNombre] = useState(0)
@@ -17,8 +17,8 @@ export function MessagesBadge() {
     const lire = async () => {
       if (document.visibilityState !== "visible") return
       const res = await fetch("/api/admin/crm/messages?attente=1").catch(() => null)
-      const data = res?.ok ? ((await res.json().catch(() => null)) as { aTraiter?: number } | null) : null
-      if (actif && typeof data?.aTraiter === "number") setNombre(data.aTraiter)
+      const data = res?.ok ? ((await res.json().catch(() => null)) as { aTraiter?: number; courriers?: number } | null) : null
+      if (actif && typeof data?.aTraiter === "number") setNombre(data.aTraiter + (data.courriers ?? 0))
     }
     void lire()
     const minuterie = setInterval(lire, ACTUALISATION_MS)

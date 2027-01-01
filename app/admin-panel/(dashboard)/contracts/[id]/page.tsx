@@ -10,6 +10,8 @@ import { clientFullName, type ContratRecord, type DocumentRecord, type Reference
 import { StatusBadge } from "@/components/admin/status-badge"
 import { DocumentsCard } from "@/components/admin/documents-card"
 import { MessagesClientCard } from "@/components/admin/messages-client-card"
+import { ConseilCard } from "@/components/admin/conseil/conseil-card"
+import { SignaturesCard } from "@/components/admin/signature/signatures-card"
 import { DossierDetails } from "@/components/admin/dossier-details"
 import { DossierDetailActions } from "@/components/admin/dossier-detail-actions"
 import { DossierClientCard } from "@/components/admin/dossier-client-card"
@@ -103,7 +105,7 @@ export default async function ContractDetailPage({
         </div>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <DossierDetails kind="contrat" record={contrat} />
 
         <div className="space-y-4 self-start">
@@ -113,10 +115,13 @@ export default async function ContractDetailPage({
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <DocumentsCard documents={documents} contratId={contrat.id} audio />
         <TachesCard taches={contrat.taches} link={{ kind: "contrat", id: contrat.id, numero: contrat.numero, client: contrat.client }} />
       </div>
+
+      <ConseilCard genre="contrat" id={contrat.id} />
+      <SignaturesCard genre="contrat" id={contrat.id} />
 
       <MessagesClientCard genre="contrat" id={contrat.id} />
 

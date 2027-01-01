@@ -10,6 +10,10 @@ export function oversizedFiles(files: File[]): File[] {
 export const oversizedMessage = (files: File[]) =>
   `Fichier trop volumineux (40 Mo maximum) : ${files.map((f) => f.name).join(", ")}`
 
+/** « Autre » n'apprend rien du document : sans précision, le CRM ne le montre pas au client avant la signature. */
+export const estAutre = (types: { id: string; nom: string }[], typeId: string | undefined) =>
+  /^autres?$/i.test(types.find((t) => t.id === typeId)?.nom.trim() ?? "")
+
 // Envoie des documents au CRM. Les fichiers partent directement du navigateur vers le
 // CRM avec un jeton de 10 minutes (voir /api/admin/upload-session) ; si cet envoi direct
 // est impossible (réseau, origine non autorisée…), les petits envois passent encore par

@@ -13,6 +13,14 @@ const ALLOWED_PREFIXES = [
   "contrats",
   // Messages des clients (espace client TempAssur).
   "messages",
+  // Devoir de conseil, signatures électroniques et leurs modèles.
+  "conseil",
+  "modeles-conseil",
+  "signatures",
+  // Emails à rattacher, champs en double à trancher, appels.
+  "courrier",
+  "reprises",
+  "appels",
   "emails",
   "activity-logs",
   "settings",

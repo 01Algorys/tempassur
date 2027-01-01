@@ -73,6 +73,15 @@ export const typeVehiculePourProduit = (nom: string | null | undefined) => (nom 
 // L'entrée « Autre » d'une liste de référence ouvre un champ de précision libre.
 export const isAutre = (ref: { nom: string } | null | undefined) => !!ref && ref.nom.trim().toLowerCase() === "autre"
 
+// +Simple travaille avec plusieurs assureurs : lui seul demande de préciser lequel.
+export const demandeAssureur = (distributeur: Reference | null | undefined) => distributeur?.code === "PLUS_SIMPLE"
+export const ASSUREUR_OPTIONS = [
+  { value: "WAKAM", label: "Wakam" },
+  { value: "BALCIA", label: "Balcia" },
+]
+export const assureurLabel = (code: string | null | undefined) =>
+  ASSUREUR_OPTIONS.find((o) => o.value === code)?.label ?? code ?? ""
+
 interface DossierClasse {
   produits?: Reference[]
   produit?: Reference | null

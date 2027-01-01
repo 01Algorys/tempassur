@@ -5,11 +5,16 @@
 // Le CRM applique ces droits à chaque requête ; le panneau s'en sert pour le menu, les pages
 // et ses propres routes (paiements Stripe, envoi de documents).
 
+// Téléphone Ringover (WN-53), reporté : rien n'en apparaît dans le panneau tant que NEXT_PUBLIC_TELEPHONIE ne vaut pas 1.
+export const TELEPHONIE_ACTIVE = process.env.NEXT_PUBLIC_TELEPHONIE === "1"
+
 export const PERMISSIONS = [
   { key: "tableau_de_bord", label: "Vue d'ensemble (chiffres clés)" },
   { key: "clients", label: "Clients et prospects" },
   { key: "devis", label: "Devis (consultation des clients incluse)" },
   { key: "contrats", label: "Contrats (consultation des clients incluse)" },
+  { key: "appels", label: "Appels téléphoniques" },
+  { key: "enregistrements", label: "Écoute des enregistrements d’appels" },
   { key: "taches", label: "Tâches et agenda" },
   { key: "partenaires", label: "Partenaires (distributeurs, conditions, accès extranet)" },
   { key: "documents", label: "Documents" },
@@ -24,6 +29,10 @@ export const PERMISSIONS = [
 ] as const
 
 export type Permission = (typeof PERMISSIONS)[number]["key"]
+
+const TELEPHONIE: Permission[] = ["appels", "enregistrements"]
+/** Rubriques proposées pour un compte. */
+export const PERMISSIONS_PROPOSEES = PERMISSIONS.filter((p) => TELEPHONIE_ACTIVE || !TELEPHONIE.includes(p.key))
 
 export const ADMIN_ROLES = ["SUPER_ADMIN", "ADMIN"] as const
 
@@ -52,6 +61,7 @@ const PAGES: { prefix: string; exact?: boolean; perm: Permission | "super"; ou?:
   // Contrats ou devis : chacun n'y voit que les dossiers de ses rubriques.
   { prefix: "/admin-panel/messages", perm: "contrats", ou: ["devis"] },
   { prefix: "/admin-panel/partenaires", perm: "partenaires" },
+  { prefix: "/admin-panel/appels", perm: "appels" },
   { prefix: "/admin-panel/taches", perm: "taches" },
   { prefix: "/admin-panel/documents", perm: "documents" },
   { prefix: "/admin-panel/invoices", perm: "factures" },
